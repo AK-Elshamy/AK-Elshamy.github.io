@@ -28,11 +28,39 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 720 && !mobileNav.hidden) {
+      if (window.innerWidth > 760 && !mobileNav.hidden) {
         closeMenu();
       }
     });
   }
+
+  // Interactive FAQ Accordion (accessible, single-open behavior)
+  const faqTriggers = Array.from(document.querySelectorAll(".faq-trigger"));
+
+  faqTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const item = trigger.closest(".faq-item");
+      const panel = item ? item.querySelector(".faq-panel") : null;
+      if (!item || !panel) return;
+
+      const isOpen = trigger.getAttribute("aria-expanded") === "true";
+
+      // Close other open FAQ items for a clean, focused reading flow
+      faqTriggers.forEach((otherTrigger) => {
+        if (otherTrigger !== trigger) {
+          const otherItem = otherTrigger.closest(".faq-item");
+          const otherPanel = otherItem ? otherItem.querySelector(".faq-panel") : null;
+          otherTrigger.setAttribute("aria-expanded", "false");
+          if (otherItem) otherItem.classList.remove("is-open");
+          if (otherPanel) otherPanel.hidden = true;
+        }
+      });
+
+      trigger.setAttribute("aria-expanded", String(!isOpen));
+      item.classList.toggle("is-open", !isOpen);
+      panel.hidden = isOpen;
+    });
+  });
 
   // One-click copy email with Clipboard API + fallback
   const copyBtn = document.getElementById("copy-email-btn");
@@ -114,7 +142,7 @@
           }
         });
       },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+      { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
     );
 
     sections.forEach((section) => observer.observe(section));
