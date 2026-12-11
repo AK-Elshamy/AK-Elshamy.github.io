@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed Elshamy — Java &amp; Spring Boot Backend Engineer</title>
+  <meta
+    name="description"
+    content="Freelance Java &amp; Spring Boot Backend Engineer building reliable REST APIs, stateless JWT authentication systems, and production-ready PostgreSQL &amp; MySQL database architectures."
+  />
+  <meta property="og:title" content="Ahmed Elshamy — Java &amp; Spring Boot Backend Engineer" />
+  <meta
+    property="og:description"
+    content="Reliable REST APIs, Spring Security &amp; RBAC, relational database optimization, and Dockerized Spring Boot services."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ak-elshamy.github.io" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Ahmed Elshamy home">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span class="brand-name">Ahmed Elshamy</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#services">Services</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="btn btn-sm btn-outline"
+          href="assets/Ahmed_Elshamy_CV.pdf"
+          download="Ahmed_Elshamy_CV.pdf"
+        >
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Download CV</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path class="menu-line-top" d="M4 7H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path class="menu-line-mid" d="M4 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path class="menu-line-bot" d="M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link" href="#projects">Projects</a>
+        <a class="mobile-nav-link" href="#services">Services</a>
+        <a class="mobile-nav-link" href="#about">About</a>
+        <a class="mobile-nav-link" href="#contact">Contact</a>
+        <a
+          class="btn btn-primary mobile-cv-btn"
+          href="assets/Ahmed_Elshamy_CV.pdf"
+          download="Ahmed_Elshamy_CV.pdf"
+        >
+          Download CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for freelance backend projects</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Java &amp; Spring Boot<br />
+            <span class="hero-title-accent">Backend Engineer</span>
+          </h1>
+
+          <p class="hero-lead">
+            I design and build reliable REST APIs, stateless JWT authentication &amp; RBAC systems,
+            and production-ready PostgreSQL &amp; MySQL database architectures engineered for data
+            integrity and clean maintainability.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span>View Projects</span>
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="assets/Ahmed_Elshamy_CV.pdf"
+              download="Ahmed_Elshamy_CV.pdf"
+            >
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download CV</span>
+            </a>
+          </div>
+
+          <div class="hero-links" aria-label="Direct profile links">
+            <a
+              class="social-link"
+              href="https://github.com/AK-Elshamy"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+            >
+              <svg class="icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              class="social-link"
+              href="https://www.linkedin.com/in/a-elshamy"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+            >
+              <svg class="icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              class="social-link"
+              href="mailto:eng.aalshami@gmail.com"
+              aria-label="Email Ahmed Elshamy"
+            >
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Architecture & API Spec Preview Card (grounded in Cartify repo) -->
+        <aside class="hero-card" aria-label="Backend architecture highlight">
+          <div class="hero-card-header">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mono-label">POST /api/payments/initiate</span>
+            <span class="status-badge">201 Created</span>
+          </div>
+
+          <div class="hero-card-body">
+            <pre class="code-block"><code><span class="code-comment">// Idempotent strategy-based payment initiation</span>
+{
+  <span class="code-key">"orderId"</span>: <span class="code-num">1</span>,
+  <span class="code-key">"paymentMethod"</span>: <span class="code-str">"CARD"</span>,
+  <span class="code-key">"idempotencyKey"</span>: <span class="code-str">"checkout-order-1-attempt-1"</span>,
+  <span class="code-key">"transactionReference"</span>: <span class="code-str">"TXN-89F2A1C4-91B"</span>,
+  <span class="code-key">"status"</span>: <span class="code-str">"PENDING"</span>
+}</code></pre>
+          </div>
+
+          <div class="hero-card-footer">
+            <div class="spec-item">
+              <span class="spec-label">Runtime</span>
+              <span class="spec-value">Java 25 · Spring Boot 4</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Concurrency</span>
+              <span class="spec-value">PESSIMISTIC_WRITE</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Auth</span>
+              <span class="spec-value">Stateless JWT + RBAC</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">01 / Featured Projects</p>
+          <h2 id="projects-title" class="section-title">Production-Minded Backend Systems</h2>
+          <p class="section-subtitle">
+            Open-source Java &amp; Spring Boot backends focused on transactional safety, security,
+            automated testing, and clean layered architecture.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Cartify -->
+          <article class="project-card">
+            <div class="project-card-top">
+              <div class="project-meta">
+                <span class="project-badge">E-Commerce Backend</span>
+                <span class="project-repo mono">cartify-ecommerce-backend</span>
+              </div>
+              <h3 class="project-title">Cartify</h3>
+              <p class="project-description">
+                A layered modular monolith e-commerce REST API built with Java 25, Spring Boot 4,
+                and PostgreSQL 17—engineered to prevent inventory overselling, eliminate duplicate
+                charges, and automate stock rollbacks on failed payment webhooks.
+              </p>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <strong>Concurrency-Safe Checkout:</strong> Uses JPA
+                <code>PESSIMISTIC_WRITE</code> row-level locks (<code>SELECT ... FOR UPDATE</code>)
+                and immutable price/address order snapshots to protect inventory and financial records.
+              </li>
+              <li>
+                <strong>Idempotent Payment &amp; Webhook Engine:</strong> Strategy Pattern
+                (<code>CARD</code>, <code>CASH_ON_DELIVERY</code>) with database-enforced
+                <code>UNIQUE</code> idempotency keys and <code>X-Webhook-Secret</code> verified
+                callbacks that automatically restore stock on failure.
+              </li>
+              <li>
+                <strong>Query &amp; API Hygiene:</strong> Stateless JWT Bearer auth with
+                <code>USER</code>/<code>ADMIN</code> RBAC, <code>@EntityGraph</code> + Java
+                <code>record</code> DTO projections, centralized <code>@RestControllerAdvice</code>,
+                and interactive OpenAPI 3 / Swagger UI.
+              </li>
+              <li>
+                <strong>Hardened Deployment &amp; Tests:</strong> Multi-stage non-root
+                <code>Dockerfile</code>, health-checked <code>docker-compose</code> stack, and
+                11 JUnit 5, Mockito &amp; AssertJ unit tests covering order and payment workflows.
+              </li>
+            </ul>
+
+            <div class="project-card-bottom">
+              <ul class="tag-list" aria-label="Cartify technologies">
+                <li class="tag">Java 25</li>
+                <li class="tag">Spring Boot 4</li>
+                <li class="tag">PostgreSQL 17</li>
+                <li class="tag">Spring Security &amp; JWT</li>
+                <li class="tag">Pessimistic Locking</li>
+                <li class="tag">Docker Compose</li>
+                <li class="tag">OpenAPI 3</li>
+                <li class="tag">JUnit 5 &amp; Mockito</li>
+              </ul>
+
+              <a
+                class="project-link"
+                href="https://github.com/AK-Elshamy/cartify-ecommerce-backend"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>View Source on GitHub</span>
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: WorkFlow -->
+          <article class="project-card">
+            <div class="project-card-top">
+              <div class="project-meta">
+                <span class="project-badge">Task &amp; Project API</span>
+                <span class="project-repo mono">workflow-backend</span>
+              </div>
+              <h3 class="project-title">WorkFlow</h3>
+              <p class="project-description">
+                A structured task and project management REST API built with Java 25, Spring Boot 4,
+                and MySQL 8—organizing projects, memberships, tasks, and comments with strict
+                ownership-based authorization and unit test coverage.
+              </p>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <strong>JWT Auth &amp; Resource-Level RBAC:</strong> Stateless Spring Security and
+                JWT authentication supporting <code>USER</code> and <code>ADMIN</code> roles, with
+                authorization rules enforced by project ownership and membership.
+              </li>
+              <li>
+                <strong>Relational Domain Model:</strong> Spring Data JPA &amp; Hibernate persistence
+                over MySQL 8 across <code>User</code>, <code>Project</code>,
+                <code>ProjectMember</code>, <code>Task</code> (status, priority, assignee), and
+                <code>Comment</code> entities.
+              </li>
+              <li>
+                <strong>Clean Layered Architecture:</strong> Strict separation across REST
+                controllers, DTOs with Jakarta Bean Validation, transactional service logic,
+                repositories, and centralized exception handling.
+              </li>
+              <li>
+                <strong>Automated Testing &amp; Coverage:</strong> Isolated JUnit &amp; Mockito unit
+                tests with JaCoCo reporting—achieving 100% instruction, branch, and line coverage on
+                <code>CommentService</code>.
+              </li>
+            </ul>
+
+            <div class="project-card-bottom">
+              <ul class="tag-list" aria-label="WorkFlow technologies">
+                <li class="tag">Java 25</li>
+                <li class="tag">Spring Boot 4</li>
+                <li class="tag">Spring Security &amp; JWT</li>
+                <li class="tag">RBAC</li>
+                <li class="tag">Spring Data JPA</li>
+                <li class="tag">Hibernate</li>
+                <li class="tag">MySQL 8</li>
+                <li class="tag">JUnit, Mockito &amp; JaCoCo</li>
+              </ul>
+
+              <a
+                class="project-link"
+                href="https://github.com/AK-Elshamy/workflow-backend"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>View Source on GitHub</span>
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Freelance Services Section -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">02 / Freelance Services</p>
+          <h2 id="services-title" class="section-title">Clear, Scoped Backend Deliverables</h2>
+          <p class="section-subtitle">
+            Focused Java &amp; Spring Boot engineering engagements with clean code, clear API
+            contracts, and verifiable test suites.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M8 9L4 12L8 15M16 9L20 12L16 15M13.5 6L10.5 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="service-title">REST API Development</h3>
+            <p class="service-description">
+              Custom, well-documented Spring Boot APIs with clean validation, pagination, global
+              exception handling, and interactive OpenAPI/Swagger specs.
+            </p>
+            <ul class="deliverable-list">
+              <li>Clean DTO contracts &amp; Jakarta Bean Validation</li>
+              <li>Pagination, sorting, filtering &amp; consistent error responses</li>
+              <li>Interactive OpenAPI 3 / Swagger UI documentation</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L5 6V11.5C5 16.05 7.98 20.22 12 21.5C16.02 20.22 19 16.05 19 11.5V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.5 12L11.2 13.7L14.8 10.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Authentication &amp; RBAC Security</h3>
+            <p class="service-description">
+              Stateless JWT authentication, role-based access control, and endpoint protection built
+              with Spring Security best practices.
+            </p>
+            <ul class="deliverable-list">
+              <li>Stateless JWT filter chain &amp; secure password hashing</li>
+              <li>Role-based &amp; resource-ownership authorization rules</li>
+              <li>Webhook signature verification &amp; protected API routes</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <ellipse cx="12" cy="6" rx="7.5" ry="3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M4.5 6V12C4.5 13.66 7.86 15 12 15C16.14 15 19.5 13.66 19.5 12V6" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M4.5 12V18C4.5 19.66 7.86 21 12 21C16.14 21 19.5 19.66 19.5 18V12" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Database Design &amp; Optimization</h3>
+            <p class="service-description">
+              Relational schema modeling for PostgreSQL &amp; MySQL, JPA/Hibernate query tuning,
+              indexing strategies, and ACID transaction safety.
+            </p>
+            <ul class="deliverable-list">
+              <li>Normalized 3NF schemas &amp; historical data snapshotting</li>
+              <li>N+1 query prevention with <code>@EntityGraph</code> &amp; DTO projections</li>
+              <li>Row-level locking &amp; idempotency constraints</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Dockerization &amp; Deployment</h3>
+            <p class="service-description">
+              Multi-stage Dockerfiles, health-checked <code>docker-compose</code> environments, and
+              GitHub Actions CI workflows for reproducible builds.
+            </p>
+            <ul class="deliverable-list">
+              <li>Lean multi-stage Docker images with non-root runtime users</li>
+              <li>One-command local/staging stacks with persistent volumes</li>
+              <li>Automated Maven test &amp; build pipelines in GitHub Actions</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Core Stack Section -->
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">03 / About &amp; Core Stack</p>
+          <h2 id="about-title" class="section-title">Engineering Foundations</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bio-card">
+            <h3 class="card-heading">About Ahmed Elshamy</h3>
+            <p>
+              I am a 4th-year Computer Science student at <strong>Benha University</strong>
+              (Faculty of Computers &amp; Artificial Intelligence), specializing in Java backend
+              engineering, clean architecture, and algorithmic problem solving.
+            </p>
+            <p>
+              My focus is building backend systems that hold up beyond happy-path demos—handling
+              concurrent writes safely, enforcing strict authentication and authorization boundaries,
+              modeling clean relational schemas, and backing core business logic with automated
+              unit tests.
+            </p>
+
+            <div class="education-box">
+              <div class="education-meta">
+                <span class="education-label">Education</span>
+                <span class="education-period mono">4th Year · B.Sc.</span>
+              </div>
+              <p class="education-school">Benha University</p>
+              <p class="education-faculty">
+                Faculty of Computers &amp; Artificial Intelligence — Computer Science
+              </p>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h3 class="card-heading">Core Technical Stack</h3>
+
+            <div class="stack-group">
+              <h4 class="stack-group-title">Backend</h4>
+              <ul class="pill-list">
+                <li class="pill">Java 25</li>
+                <li class="pill">Spring Boot 4</li>
+                <li class="pill">Spring Security</li>
+                <li class="pill">JWT &amp; RBAC</li>
+                <li class="pill">REST APIs</li>
+                <li class="pill">Spring Data JPA</li>
+                <li class="pill">Hibernate</li>
+                <li class="pill">Jakarta Validation</li>
+                <li class="pill">OpenAPI 3 / Swagger</li>
+              </ul>
+            </div>
+
+            <div class="stack-group">
+              <h4 class="stack-group-title">Databases</h4>
+              <ul class="pill-list">
+                <li class="pill">PostgreSQL</li>
+                <li class="pill">MySQL</li>
+                <li class="pill">Relational Modeling (3NF)</li>
+                <li class="pill">ACID Transactions</li>
+                <li class="pill">Pessimistic Locking</li>
+                <li class="pill">Query Optimization</li>
+              </ul>
+            </div>
+
+            <div class="stack-group">
+              <h4 class="stack-group-title">DevOps &amp; Testing</h4>
+              <ul class="pill-list">
+                <li class="pill">Docker</li>
+                <li class="pill">Docker Compose</li>
+                <li class="pill">GitHub Actions</li>
+                <li class="pill">Maven</li>
+                <li class="pill">JUnit 5</li>
+                <li class="pill">Mockito</li>
+                <li class="pill">AssertJ</li>
+                <li class="pill">JaCoCo</li>
+                <li class="pill">Git &amp; GitHub</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <p class="eyebrow">04 / Contact</p>
+            <h2 id="contact-title" class="contact-title">
+              Need a reliable Java &amp; Spring Boot backend?
+            </h2>
+            <p class="contact-subtitle">
+              Whether you need a custom REST API, JWT &amp; RBAC security layer, database schema
+              design, or Dockerized deployment, send over your project scope and timeline.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <div class="email-copy-box">
+              <span class="email-address mono" id="email-text">eng.aalshami@gmail.com</span>
+              <button
+                class="btn btn-primary btn-copy"
+                id="copy-email-btn"
+                type="button"
+                data-email="eng.aalshami@gmail.com"
+              >
+                <svg class="icon-sm copy-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="9" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M13 7V5.2C13 4.21 12.19 3.4 11.2 3.4H5.8C4.81 3.4 4 4.21 4 5.2V11.8C4 12.79 4.81 13.6 5.8 13.6H7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span class="copy-label">Copy Email</span>
+              </button>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+
+            <div class="contact-links">
+              <a class="btn btn-secondary" href="mailto:eng.aalshami@gmail.com">
+                Send Email Directly
+              </a>
+              <a
+                class="btn btn-outline"
+                href="https://www.linkedin.com/in/a-elshamy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a
+                class="btn btn-outline"
+                href="https://github.com/AK-Elshamy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">AE</span>
+        <span class="footer-copy">&copy; <span id="year">2026</span> Ahmed Elshamy. All rights reserved.</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/AK-Elshamy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/a-elshamy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:eng.aalshami@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
