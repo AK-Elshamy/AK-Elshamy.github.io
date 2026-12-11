@@ -211,8 +211,15 @@ pre,
 }
 
 .mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background-color: #FFFFFF;
   border-top: 1px solid var(--border-subtle);
-  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 16px 36px -8px rgba(10, 37, 64, 0.16);
 }
 
 .mobile-nav-inner {
@@ -735,6 +742,18 @@ pre,
   color: var(--text-heading);
 }
 
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.project-docs-btn {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
 .project-link {
   display: inline-flex;
   align-items: center;
@@ -1248,6 +1267,12 @@ pre,
 }
 
 @media (max-width: 760px) {
+  .site-header {
+    background-color: #FFFFFF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .site-nav,
   .header-actions .btn {
     display: none;

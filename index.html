@@ -312,17 +312,31 @@
                   <li class="tag">OpenAPI 3</li>
                 </ul>
 
-                <a
-                  class="project-link"
-                  href="https://github.com/AK-Elshamy/cartify-ecommerce-backend"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>View Source on GitHub</span>
-                  <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </a>
+                <div class="project-actions">
+                  <a
+                    class="project-link"
+                    href="https://github.com/AK-Elshamy/cartify-ecommerce-backend"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>View Source on GitHub</span>
+                    <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+
+                  <a
+                    class="btn btn-sm btn-outline project-docs-btn"
+                    href="https://ak-elshamy.github.io/cartify-ecommerce-backend/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Live API Docs</span>
+                    <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -364,8 +378,8 @@
                   <code>Task</code>, and <code>Comment</code> entities.
                 </li>
                 <li>
-                  <strong>Automated Testing:</strong> Comprehensive JUnit &amp; Mockito unit test
-                  suite with JaCoCo reporting (100% coverage on <code>CommentService</code>).
+                  <strong>Automated Testing:</strong> JUnit &amp; Mockito unit tests with JaCoCo
+                  coverage on <code>CommentService</code>.
                 </li>
               </ul>
 
@@ -525,18 +539,12 @@
                 </div>
                 <h3 class="project-title">spring-transactional-inbox</h3>
                 <p class="project-description">
-                  Contributed backend reliability features to an open-source Spring Boot library
-                  implementing the Transactional Inbox pattern for resilient event-driven messaging
-                  across Kafka and RabbitMQ.
+                  Opened a pull request to an open-source Spring Boot library implementing the
+                  Transactional Inbox pattern for Kafka and RabbitMQ (under review).
                 </p>
               </div>
 
               <ul class="feature-list">
-                <li>
-                  <strong>Transactional Inbox Pattern:</strong> Implemented reliable event handling
-                  to prevent inconsistent side effects during out-of-order or delayed message
-                  processing.
-                </li>
                 <li>
                   <strong>Early Order Cancellation Flows:</strong> Added cancellation-state guards
                   so confirmation notifications are cleanly skipped when an order is already
@@ -779,7 +787,7 @@
                 Schema changes are managed safely using versioned migrations (such as Liquibase)
                 rather than destructive auto-DDL in production. On the security side, I use
                 Spring Security with stateless JWT tokens, BCrypt password hashing, role-based
-                access control (RBAC), strict resource-ownership checks, and zero hardcoded secrets.
+                access control (RBAC), and strict resource-ownership checks.
               </p>
             </div>
           </div>
@@ -832,7 +840,7 @@
           <div class="about-bio-card">
             <h3 class="card-heading">About Ahmed Elshamy</h3>
             <p>
-              I am a 4th-year Computer Science student at <strong>Benha University</strong>
+              I am a 4th-year Information Systems student at <strong>Benha University</strong>
               (Faculty of Computers &amp; Artificial Intelligence), specializing in Java backend
               architecture, clean API design, and algorithmic problem solving
               (<strong>Codeforces</strong> / <strong>LeetCode</strong>).
@@ -851,7 +859,7 @@
               </div>
               <p class="education-school">Benha University</p>
               <p class="education-faculty">
-                Faculty of Computers &amp; Artificial Intelligence — Computer Science
+                Faculty of Computers &amp; Artificial Intelligence — Information Systems
               </p>
             </div>
           </div>
