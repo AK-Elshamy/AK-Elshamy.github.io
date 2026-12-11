@@ -7,20 +7,41 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Mobile navigation toggle
+  // Mobile navigation toggle & backdrop scrim
   const menuToggle = document.querySelector(".menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
+  const mobileScrim = document.getElementById("mobile-nav-scrim");
 
   if (menuToggle && mobileNav) {
+    const openMenu = () => {
+      mobileNav.hidden = false;
+      menuToggle.setAttribute("aria-expanded", "true");
+      if (mobileScrim) mobileScrim.classList.add("is-open");
+    };
+
     const closeMenu = () => {
       mobileNav.hidden = true;
       menuToggle.setAttribute("aria-expanded", "false");
+      if (mobileScrim) mobileScrim.classList.remove("is-open");
     };
 
     menuToggle.addEventListener("click", () => {
       const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-      mobileNav.hidden = isExpanded;
-      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      if (isExpanded) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    if (mobileScrim) {
+      mobileScrim.addEventListener("click", closeMenu);
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !mobileNav.hidden) {
+        closeMenu();
+      }
     });
 
     mobileNav.querySelectorAll("a").forEach((link) => {

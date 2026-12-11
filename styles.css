@@ -243,6 +243,23 @@ pre,
   justify-content: center;
 }
 
+.mobile-nav-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(10, 37, 64, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.mobile-nav-scrim.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
 /* ==========================================================================
    Buttons
    ========================================================================== */
@@ -1070,6 +1087,35 @@ pre,
   margin: 0 !important;
   font-size: 13.5px !important;
   color: var(--text-body) !important;
+}
+
+.availability-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 16px 0 0 !important;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 13.5px !important;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-heading) !important;
+}
+
+.availability-note-contact {
+  background: var(--bg-primary);
+}
+
+.availability-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px var(--success-soft);
+  flex-shrink: 0;
+  margin-top: 6px;
 }
 
 .stack-group + .stack-group {
