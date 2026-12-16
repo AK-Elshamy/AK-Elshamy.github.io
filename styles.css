@@ -2200,17 +2200,28 @@ html.js-enabled .request-rail {
     display: inline-flex;
   }
 
+  .site-nav {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  html:not(.js-enabled) .header-inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
   html.js-enabled .request-rail {
     display: none;
   }
 }
 
 @media (max-width: 760px) {
-  .arch-diagram-box {
+  .arch-diagram-scroll {
     overflow-x: auto;
   }
 
-  .arch-diagram-box svg {
+  .arch-diagram-scroll svg {
     min-width: 620px;
   }
 
