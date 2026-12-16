@@ -20,6 +20,13 @@
   <meta property="og:image" content="https://ak-elshamy.github.io/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cartify — Spring Boot E-Commerce Backend Case Study" />
+  <meta
+    name="twitter:description"
+    content="Pessimistic row locks (SELECT ... FOR UPDATE), DB-enforced idempotency keys, Strategy-pattern payment gateways, and an 8-thread CI concurrency test against PostgreSQL 17."
+  />
+  <meta name="twitter:image" content="https://ak-elshamy.github.io/assets/og-card.png" />
 
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <script>
@@ -160,7 +167,7 @@
         </div>
         <p class="live-note" style="margin-bottom: 18px;">
           Live Swagger UI runs on a free Render instance that sleeps when idle, so a first load can
-          take up to a minute.
+          take up to two minutes.
         </p>
 
         <ul class="tag-list" aria-label="Cartify technology stack">
@@ -252,9 +259,9 @@
         <h3>Real Payloads, Conflict Response &amp; Locking Code</h3>
         <div class="inspector">
           <div class="inspector-tabs" role="tablist" aria-label="Cartify code and payload inspector">
-            <button type="button" class="inspector-tab" role="tab" id="cartify-tab-req" aria-controls="cartify-panel-req" aria-selected="true">Request</button>
-            <button type="button" class="inspector-tab" role="tab" id="cartify-tab-ok" aria-controls="cartify-panel-ok" aria-selected="false">Success (201)</button>
-            <button type="button" class="inspector-tab" role="tab" id="cartify-tab-err" aria-controls="cartify-panel-err" aria-selected="false">Conflict (409)</button>
+            <button type="button" class="inspector-tab" role="tab" id="cartify-tab-req" aria-controls="cartify-panel-req" aria-selected="true">Request (POST /api/payments/initiate)</button>
+            <button type="button" class="inspector-tab" role="tab" id="cartify-tab-ok" aria-controls="cartify-panel-ok" aria-selected="false">Success 201 (POST /api/payments/initiate)</button>
+            <button type="button" class="inspector-tab" role="tab" id="cartify-tab-err" aria-controls="cartify-panel-err" aria-selected="false">Insufficient Stock (409)</button>
             <button type="button" class="inspector-tab" role="tab" id="cartify-tab-sql" aria-controls="cartify-panel-sql" aria-selected="false">Locking &amp; Unique Key</button>
           </div>
 
@@ -278,10 +285,10 @@ Content-Type: application/json
           </div>
 
           <div class="inspector-panel" role="tabpanel" id="cartify-panel-ok" aria-labelledby="cartify-tab-ok">
-            <p class="panel-fallback-title">Success Response — 201 Created</p>
+            <p class="panel-fallback-title">Success Response — 201 Created (POST /api/payments/initiate)</p>
             <div class="code-shell">
               <div class="code-header">
-                <span class="code-label">201 Created · PaymentDTO.PaymentResponse</span>
+                <span class="code-label">201 Created · POST /api/payments/initiate · PaymentDTO.PaymentResponse</span>
                 <button type="button" class="copy-code-btn js-only">Copy</button>
               </div>
               <pre class="code-block"><code>{
@@ -299,10 +306,10 @@ Content-Type: application/json
           </div>
 
           <div class="inspector-panel" role="tabpanel" id="cartify-panel-err" aria-labelledby="cartify-tab-err">
-            <p class="panel-fallback-title">Conflict Response — 409 InsufficientStockException</p>
+            <p class="panel-fallback-title">409 Conflict — POST /api/orders/checkout (InsufficientStockException)</p>
             <div class="code-shell">
               <div class="code-header">
-                <span class="code-label">409 Conflict · GlobalException.handleInsufficientStockException</span>
+                <span class="code-label">409 Conflict — POST /api/orders/checkout (InsufficientStockException)</span>
                 <button type="button" class="copy-code-btn js-only">Copy</button>
               </div>
               <pre class="code-block"><code>{
@@ -487,7 +494,7 @@ docker compose up --build -d
           </a>
         </p>
         <p class="live-note">
-          Free Render instance sleeps when idle; first load can take up to a minute.
+          Free Render instance sleeps when idle; first load can take up to two minutes.
         </p>
       </div>
     </section>
