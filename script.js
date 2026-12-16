@@ -424,7 +424,7 @@
       status: "200 OK",
       ok: true,
       body: {
-        status: "Available for freelance projects now, and open to full-time roles from September 2027.",
+        status: "Open to backend internships and junior roles now, and full-time roles from June 2027 after graduation.",
         location: "Cairo, Egypt",
         willingToRelocate: true,
         contact: {

@@ -2186,13 +2186,17 @@ html.js-enabled .request-rail {
 }
 
 @media (max-width: 960px) {
-  .site-nav,
-  .header-actions .btn,
+  html.js-enabled .site-nav,
+  html.js-enabled .header-actions .btn,
   html.js-enabled .header-actions .cmd-trigger {
     display: none !important;
   }
 
   .menu-toggle {
+    display: none;
+  }
+
+  html.js-enabled .menu-toggle {
     display: inline-flex;
   }
 
@@ -2202,6 +2206,14 @@ html.js-enabled .request-rail {
 }
 
 @media (max-width: 760px) {
+  .arch-diagram-box {
+    overflow-x: auto;
+  }
+
+  .arch-diagram-box svg {
+    min-width: 620px;
+  }
+
   .hero {
     padding: 46px 0 54px;
   }
