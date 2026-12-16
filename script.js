@@ -4,10 +4,191 @@
   // Enable progressive-enhancement UI only when JS runs
   document.documentElement.classList.add("js-enabled");
 
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
   // Keep footer year accurate
   const yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // 1. Scroll Progress Hairline
+  const progressBar = document.createElement("div");
+  progressBar.className = "scroll-progress";
+  progressBar.setAttribute("aria-hidden", "true");
+  document.body.prepend(progressBar);
+
+  const updateScrollProgress = () => {
+    const docEl = document.documentElement;
+    const maxScroll = docEl.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+  };
+
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+  window.addEventListener("resize", updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  // 2. Silky-Smooth Mouse Wheel & Inertia Scrolling (Lenis with graceful fallback)
+  let lenis = null;
+  if (!prefersReducedMotion && typeof window.Lenis === "function") {
+    try {
+      lenis = new window.Lenis({
+        lerp: 0.085,
+        smoothWheel: true,
+        wheelMultiplier: 0.95
+      });
+
+      lenis.on("scroll", updateScrollProgress);
+
+      const rafLoop = (time) => {
+        lenis.raf(time);
+        window.requestAnimationFrame(rafLoop);
+      };
+      window.requestAnimationFrame(rafLoop);
+    } catch {
+      lenis = null;
+    }
+  }
+
+  const pauseScroll = () => {
+    if (lenis) lenis.stop();
+  };
+
+  const resumeScroll = () => {
+    if (lenis) lenis.start();
+  };
+
+  // Wire Lenis smoothly to all same-page internal anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#") return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      if (lenis) {
+        event.preventDefault();
+        lenis.scrollTo(target, { offset: -76 });
+      }
+    });
+  });
+
+  // 3. Mouse-Reactive Spotlight Cards (rAF-throttled)
+  if (hasFinePointer && !prefersReducedMotion) {
+    const spotlightSelectors = [
+      ".project-card",
+      ".principle-card",
+      ".journey-item",
+      ".timeline-step",
+      ".portrait-card",
+      ".dossier-card",
+      ".diagram-frame",
+      ".arch-diagram-box",
+      ".decision-card",
+      ".panel",
+      ".contact-box"
+    ].join(", ");
+
+    document.querySelectorAll(spotlightSelectors).forEach((card) => {
+      let framePending = false;
+      let latestX = 0;
+      let latestY = 0;
+
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        latestX = event.clientX - rect.left;
+        latestY = event.clientY - rect.top;
+
+        if (!framePending) {
+          framePending = true;
+          window.requestAnimationFrame(() => {
+            card.style.setProperty("--mouse-x", `${latestX}px`);
+            card.style.setProperty("--mouse-y", `${latestY}px`);
+            framePending = false;
+          });
+        }
+      }, { passive: true });
+    });
+
+    // 4. Minimalist Cursor Follower Ring (Desktop Fine Pointer Only)
+    const ring = document.createElement("div");
+    ring.className = "cursor-ring";
+    ring.setAttribute("aria-hidden", "true");
+    document.body.appendChild(ring);
+
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+    let currentScale = 1;
+    let targetScale = 1;
+    let ringVisible = false;
+
+    const interactiveSelector =
+      'a, button, [role="tab"], .project-card, .dossier-card, .timeline-step, .decision-card, .chip';
+
+    document.addEventListener("pointermove", (event) => {
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!ringVisible) {
+        currentX = targetX;
+        currentY = targetY;
+        ringVisible = true;
+        ring.classList.add("is-visible");
+      }
+      const hoveringInteractive = Boolean(event.target && event.target.closest(interactiveSelector));
+      ring.classList.toggle("is-hovering", hoveringInteractive);
+      targetScale = hoveringInteractive ? 1.5 : 1;
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", () => {
+      ringVisible = false;
+      ring.classList.remove("is-visible");
+    });
+
+    const animateRing = () => {
+      if (ringVisible) {
+        currentX += (targetX - currentX) * 0.18;
+        currentY += (targetY - currentY) * 0.18;
+        currentScale += (targetScale - currentScale) * 0.18;
+        ring.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(${currentScale.toFixed(3)})`;
+      }
+      window.requestAnimationFrame(animateRing);
+    };
+    window.requestAnimationFrame(animateRing);
+  }
+
+  // 5. Smooth Scroll-Triggered Stagger Reveals (JS-enabled only, reduced-motion safe)
+  const revealTargets = Array.from(
+    document.querySelectorAll(
+      ".section-header, .project-card, .principle-row, .timeline-step, .panel, .contact-box, .case-section, .decision-card"
+    )
+  );
+
+  if (!prefersReducedMotion && "IntersectionObserver" in window && revealTargets.length > 0) {
+    revealTargets.forEach((el) => {
+      el.classList.add("reveal");
+      const parent = el.parentElement;
+      if (parent && (parent.matches(".projects-grid, .timeline, .principles-list, .decision-grid, .about-grid"))) {
+        const idx = Array.from(parent.children).indexOf(el);
+        el.style.setProperty("--reveal-delay", `${Math.min(idx * 70, 280)}ms`);
+      }
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
+    );
+
+    revealTargets.forEach((el) => revealObserver.observe(el));
   }
 
   // Toast notification helper
@@ -69,6 +250,7 @@
     mobileNav.hidden = true;
     menuToggle.setAttribute("aria-expanded", "false");
     if (mobileScrim) mobileScrim.classList.remove("is-open");
+    resumeScroll();
   };
 
   if (menuToggle && mobileNav) {
@@ -76,6 +258,7 @@
       mobileNav.hidden = false;
       menuToggle.setAttribute("aria-expanded", "true");
       if (mobileScrim) mobileScrim.classList.add("is-open");
+      pauseScroll();
     };
 
     menuToggle.addEventListener("click", () => {
@@ -349,6 +532,7 @@
 
   const openPalette = () => {
     closeMobileMenu();
+    pauseScroll();
     lastFocusedEl = document.activeElement;
     filteredCommands = commands.slice();
     selectedIndex = 0;
@@ -361,6 +545,7 @@
   const closePalette = () => {
     if (backdrop.hidden) return;
     backdrop.hidden = true;
+    resumeScroll();
     if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
       lastFocusedEl.focus();
     }

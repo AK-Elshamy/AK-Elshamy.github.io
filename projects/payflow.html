@@ -178,7 +178,7 @@
             <text x="85" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Transfer Request</text>
             <text x="85" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">fromWallet -&gt; toWallet</text>
 
-            <path d="M162 74H186" stroke="#818CF8" stroke-width="1.6"/>
+            <path class="svg-flow" d="M162 74H186" stroke="#818CF8" stroke-width="1.6"/>
             <polygon points="186,69 194,74 186,79" fill="#818CF8"/>
 
             <rect x="194" y="26" width="176" height="96" rx="6" fill="#0D1119" stroke="#818CF8" stroke-width="1.5"/>
@@ -186,7 +186,7 @@
             <text x="282" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Lock min -&gt; max ID</text>
             <text x="282" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">PESSIMISTIC_WRITE</text>
 
-            <path d="M370 74H394" stroke="#818CF8" stroke-width="1.6"/>
+            <path class="svg-flow" d="M370 74H394" stroke="#818CF8" stroke-width="1.6"/>
             <polygon points="394,69 402,74 394,79" fill="#818CF8"/>
 
             <rect x="402" y="26" width="160" height="96" rx="6" fill="#0D1119" stroke="#232B3A" stroke-width="1.5"/>
@@ -194,7 +194,7 @@
             <text x="482" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Validate &amp; CHECK</text>
             <text x="482" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">Currency + Balance &gt;= 0</text>
 
-            <path d="M562 74H586" stroke="#34D399" stroke-width="1.6"/>
+            <path class="svg-flow" d="M562 74H586" stroke="#34D399" stroke-width="1.6"/>
             <polygon points="586,69 594,74 586,79" fill="#34D399"/>
 
             <rect x="594" y="26" width="158" height="96" rx="6" fill="#0D1119" stroke="#34D399" stroke-width="1.5"/>
@@ -459,6 +459,7 @@ docker run --name payflow-mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=pa
     </div>
   </footer>
 
-  <script src="../script.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="../script.js" defer></script>
 </body>
 </html>
