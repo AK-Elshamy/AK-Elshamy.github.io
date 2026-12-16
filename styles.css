@@ -2200,10 +2200,12 @@ html.js-enabled .request-rail {
     display: inline-flex;
   }
 
-  .site-nav {
+  html:not(.js-enabled) .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 8px;
     flex: 1 1 100%;
     min-width: 0;
-    width: 100%;
   }
 
   html:not(.js-enabled) .header-inner {
