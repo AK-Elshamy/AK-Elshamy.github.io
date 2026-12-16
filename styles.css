@@ -1183,6 +1183,13 @@ pre,
   overflow-x: auto;
 }
 
+.code-block code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
 .spec-table {
   width: 100%;
   border-collapse: collapse;
