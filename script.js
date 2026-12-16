@@ -1,4 +1,3 @@
-// PASTETESTMARK
 (() => {
   "use strict";
 
