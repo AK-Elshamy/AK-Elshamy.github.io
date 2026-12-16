@@ -51,9 +51,19 @@
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="cmd-trigger js-only"
+          data-open-palette
+          aria-label="Open command palette (Ctrl+K)"
+        >
+          <span>Quick jump</span>
+          <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+
         <a
           class="btn btn-sm btn-outline"
-          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -85,7 +95,7 @@
         <a class="mobile-nav-link" href="../index.html#contact">Contact</a>
         <a
           class="btn btn-primary mobile-cv-btn"
-          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -119,7 +129,7 @@
           </a>
         </div>
 
-        <ul class="tag-list" aria-label="WorkFlow technology stack">
+        <ul class="tag-list" aria-label="WorkFlow technology stack" style="margin-top: 18px;">
           <li class="tag">Java 25</li>
           <li class="tag">Spring Boot 4</li>
           <li class="tag">Spring Data JPA</li>
@@ -153,33 +163,142 @@
     <section class="case-section">
       <div class="container container-narrow prose">
         <p class="eyebrow">02 / Architecture</p>
-        <h2>Layered Spring Boot API with stateless JWT security and MySQL 8 persistence</h2>
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th>Layer</th>
-              <th>Responsibility</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Security Layer</strong></td>
-              <td>Stateless JWT authentication with role-based access control (<code>USER</code>, <code>ADMIN</code>) via Spring Security.</td>
-            </tr>
-            <tr>
-              <td><strong>Controller &amp; DTO Layer</strong></td>
-              <td>REST endpoints for authentication, users, projects, tasks, and comments with request validation.</td>
-            </tr>
-            <tr>
-              <td><strong>Service Layer</strong></td>
-              <td>Business rules plus membership and ownership checks before reading or mutating project resources and task assignments.</td>
-            </tr>
-            <tr>
-              <td><strong>Repository &amp; Persistence</strong></td>
-              <td>Spring Data JPA and Hibernate persisting <code>User</code>, <code>Project</code>, <code>ProjectMember</code>, <code>Task</code>, and <code>Comment</code> entities to MySQL 8.</td>
-            </tr>
-          </tbody>
-        </table>
+        <h2>Security and project ownership pipeline</h2>
+
+        <div class="arch-diagram-box">
+          <svg viewBox="0 0 760 156" role="img" aria-label="WorkFlow security and ownership pipeline: HTTP Request, Stateless JWT Auth Filter, RBAC Role Guard, Project Membership Ownership Check, Service and JPA Layer">
+            <rect x="6" y="26" width="124" height="96" rx="6" fill="#0D1119" stroke="#232B3A" stroke-width="1.5"/>
+            <text x="68" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 01</text>
+            <text x="68" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">HTTP Request</text>
+            <text x="68" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">Bearer Token</text>
+
+            <path d="M130 74H148" stroke="#818CF8" stroke-width="1.6"/>
+            <polygon points="148,69 156,74 148,79" fill="#818CF8"/>
+
+            <rect x="156" y="26" width="132" height="96" rx="6" fill="#0D1119" stroke="#818CF8" stroke-width="1.5"/>
+            <text x="222" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 02</text>
+            <text x="222" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">JWT Auth Filter</text>
+            <text x="222" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">STATELESS</text>
+
+            <path d="M288 74H306" stroke="#818CF8" stroke-width="1.6"/>
+            <polygon points="306,69 314,74 306,79" fill="#818CF8"/>
+
+            <rect x="314" y="26" width="128" height="96" rx="6" fill="#0D1119" stroke="#232B3A" stroke-width="1.5"/>
+            <text x="378" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 03</text>
+            <text x="378" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">RBAC Guard</text>
+            <text x="378" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">USER | ADMIN</text>
+
+            <path d="M442 74H460" stroke="#818CF8" stroke-width="1.6"/>
+            <polygon points="460,69 468,74 460,79" fill="#818CF8"/>
+
+            <rect x="468" y="26" width="144" height="96" rx="6" fill="#0D1119" stroke="#818CF8" stroke-width="1.5"/>
+            <text x="540" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 04</text>
+            <text x="540" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Membership Check</text>
+            <text x="540" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">Owner | Member</text>
+
+            <path d="M612 74H630" stroke="#34D399" stroke-width="1.6"/>
+            <polygon points="630,69 638,74 630,79" fill="#34D399"/>
+
+            <rect x="638" y="26" width="116" height="96" rx="6" fill="#0D1119" stroke="#34D399" stroke-width="1.5"/>
+            <text x="696" y="56" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 05</text>
+            <text x="696" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Service &amp; JPA</text>
+            <text x="696" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">MySQL 8</text>
+          </svg>
+          <p class="arch-diagram-caption">
+            Unauthorized callers receive 401 from SecurityConfig; non-members receive 403 AccessDeniedException from the service layer.
+          </p>
+        </div>
+
+        <!-- Tabbed Code & Payload Inspector -->
+        <h3>Real Payloads, Access-Denied Response &amp; Authorization Code</h3>
+        <div class="inspector">
+          <div class="inspector-tabs" role="tablist" aria-label="WorkFlow code and payload inspector">
+            <button type="button" class="inspector-tab" role="tab" id="workflow-tab-req" aria-controls="workflow-panel-req" aria-selected="true">Request</button>
+            <button type="button" class="inspector-tab" role="tab" id="workflow-tab-ok" aria-controls="workflow-panel-ok" aria-selected="false">Success (200)</button>
+            <button type="button" class="inspector-tab" role="tab" id="workflow-tab-err" aria-controls="workflow-panel-err" aria-selected="false">Access Denied (403)</button>
+            <button type="button" class="inspector-tab" role="tab" id="workflow-tab-sql" aria-controls="workflow-panel-sql" aria-selected="false">Security &amp; Ownership</button>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="workflow-panel-req" aria-labelledby="workflow-tab-req">
+            <p class="panel-fallback-title">Request — PATCH /api/tasks/{id}/assignee</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">PATCH /api/tasks/12/assignee · TaskController.java</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>PATCH /api/tasks/12/assignee HTTP/1.1
+Authorization: Bearer &lt;jwt-token&gt;
+Content-Type: application/json
+
+{
+  "userId": 7
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="workflow-panel-ok" aria-labelledby="workflow-tab-ok">
+            <p class="panel-fallback-title">Success Response — 200 OK</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">200 OK · TaskResponseDTO.java</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>{
+  "id": 12,
+  "title": "Add JWT filter unit tests",
+  "description": "Cover missing and expired bearer tokens",
+  "status": "IN_PROGRESS",
+  "priority": "HIGH",
+  "projectId": 3,
+  "projectName": "WorkFlow Backend",
+  "assigneeId": 7,
+  "assigneeName": "ahmed",
+  "createdAt": "2026-11-18 10:15:00",
+  "updatedAt": "2026-11-18 11:02:30"
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="workflow-panel-err" aria-labelledby="workflow-tab-err">
+            <p class="panel-fallback-title">Access-Denied Response — 403 Forbidden</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">403 Forbidden · TaskService.assignTask</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>{
+  "status": 403,
+  "message": "Cannot assign task to a user who is not a member of this project",
+  "timestamp": "2026-11-18T11:04:12",
+  "path": "/api/tasks/12/assignee"
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="workflow-panel-sql" aria-labelledby="workflow-tab-sql">
+            <p class="panel-fallback-title">Security Filter &amp; Ownership Guard — SecurityConfig.java &amp; TaskService.java</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">SecurityConfig.java + TaskService.java</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>// SecurityConfig.java — stateless JWT + RBAC filter chain
+.sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+.authorizeHttpRequests(auth -&gt; auth
+        .requestMatchers("/api/auth/**").permitAll()
+        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+        .anyRequest().authenticated())
+.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
+// TaskService.java — membership guard on task assignment
+boolean targetIsOwner = project.getOwner().getId().equals(userId);
+boolean targetIsMember = project.getMembers().stream().anyMatch(m -&gt; m.getId().equals(userId));
+if (!targetIsOwner &amp;&amp; !targetIsMember) {
+    throw new AccessDeniedException("Cannot assign task to a user who is not a member of this project");
+}</code></pre>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -265,11 +384,15 @@
         <p class="eyebrow">05 / How to Run It</p>
         <h2>Run with MySQL 8 and Maven</h2>
         <p>
-          This repository does not include a <code>docker-compose.yml</code> or Swagger UI. Start
-          MySQL 8 (locally or via Docker), create <code>workflow_db</code>, configure the
+          Start MySQL 8 (locally or via Docker), create <code>workflow_db</code>, configure the
           datasource and JWT secret, and run:
         </p>
-        <pre class="code-block"><code># 1. Clone the repository
+        <div class="code-shell">
+          <div class="code-header">
+            <span class="code-label">bash · MySQL 8 + Maven</span>
+            <button type="button" class="copy-code-btn js-only">Copy</button>
+          </div>
+          <pre class="code-block"><code># 1. Clone the repository
 git clone https://github.com/AK-Elshamy/workflow-backend.git
 cd workflow-backend
 
@@ -279,6 +402,7 @@ docker run --name workflow-mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=w
 # 3. Run the application or unit tests + JaCoCo report
 ./mvnw spring-boot:run
 ./mvnw clean test</code></pre>
+        </div>
         <p style="margin-top: 16px;">
           Source code:
           <a

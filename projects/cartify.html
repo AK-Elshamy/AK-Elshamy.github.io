@@ -51,9 +51,19 @@
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="cmd-trigger js-only"
+          data-open-palette
+          aria-label="Open command palette (Ctrl+K)"
+        >
+          <span>Quick jump</span>
+          <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+
         <a
           class="btn btn-sm btn-outline"
-          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -85,7 +95,7 @@
         <a class="mobile-nav-link" href="../index.html#contact">Contact</a>
         <a
           class="btn btn-primary mobile-cv-btn"
-          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -120,13 +130,17 @@
           </a>
           <a
             class="btn btn-outline"
-            href="https://ak-elshamy.github.io/cartify-ecommerce-backend/"
+            href="https://cartify-api-jizl.onrender.com/swagger-ui/index.html"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open Interactive Swagger UI
+            Open Live Swagger UI
           </a>
         </div>
+        <p class="live-note" style="margin-bottom: 18px;">
+          Live Swagger UI runs on a free Render instance that sleeps when idle, so a first load can
+          take up to a minute.
+        </p>
 
         <ul class="tag-list" aria-label="Cartify technology stack">
           <li class="tag">Java 25</li>
@@ -167,37 +181,136 @@
     <section class="case-section">
       <div class="container container-narrow prose">
         <p class="eyebrow">02 / Architecture</p>
-        <h2>Layered modular monolith with stateless security and pluggable payment strategies</h2>
-        <p>
-          Cartify is structured as a modular monolith in layered modules (controllers, DTOs,
-          transactional services, repositories, and JPA entities) backed by PostgreSQL 17.
-        </p>
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th>Layer / Module</th>
-              <th>Responsibility</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Security Edge</strong></td>
-              <td>Stateless JWT authentication with role-based access control (<code>USER</code> and <code>ADMIN</code>).</td>
-            </tr>
-            <tr>
-              <td><strong>Transactional Checkout</strong></td>
-              <td>Orders cart items by product ID, acquires <code>SELECT ... FOR UPDATE</code> row locks on product rows, validates stock, deducts inventory, and persists the order.</td>
-            </tr>
-            <tr>
-              <td><strong>Payment Strategy Layer</strong></td>
-              <td>Strategy-pattern payment gateways allowing payment methods to be added without rewriting payment orchestration, paired with a unique <code>idempotency_key</code> column.</td>
-            </tr>
-            <tr>
-              <td><strong>API &amp; Runtime</strong></td>
-              <td>OpenAPI 3 / interactive Swagger UI and a multi-stage Docker build orchestrated with PostgreSQL 17 via Docker Compose.</td>
-            </tr>
-          </tbody>
-        </table>
+        <h2>Checkout concurrency and idempotency pipeline</h2>
+
+        <div class="arch-diagram-box">
+          <svg viewBox="0 0 760 156" role="img" aria-label="Cartify checkout concurrency and idempotency pipeline: Request with Idempotency-Key, UNIQUE constraint check, Ordered PESSIMISTIC_WRITE locks with SELECT FOR UPDATE, Payment strategy CARD or COD, Atomic commit">
+            <rect x="6" y="26" width="128" height="96" rx="6" fill="#0D1119" stroke="#232B3A" stroke-width="1.5"/>
+            <text x="70" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 01</text>
+            <text x="70" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Request</text>
+            <text x="70" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">Idempotency-Key</text>
+
+            <path d="M134 74H154" stroke="#818CF8" stroke-width="1.6"/>
+            <polygon points="154,69 162,74 154,79" fill="#818CF8"/>
+
+            <rect x="162" y="26" width="128" height="96" rx="6" fill="#0D1119" stroke="#818CF8" stroke-width="1.5"/>
+            <text x="226" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 02</text>
+            <text x="226" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">UNIQUE Check</text>
+            <text x="226" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">payments.idem_key</text>
+
+            <path d="M290 74H310" stroke="#818CF8" stroke-width="1.6"/>
+            <polygon points="310,69 318,74 310,79" fill="#818CF8"/>
+
+            <rect x="318" y="26" width="144" height="96" rx="6" fill="#0D1119" stroke="#818CF8" stroke-width="1.5"/>
+            <text x="390" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 03</text>
+            <text x="390" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">SELECT FOR UPDATE</text>
+            <text x="390" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">Ordered Product Locks</text>
+
+            <path d="M462 74H482" stroke="#818CF8" stroke-width="1.6"/>
+            <polygon points="482,69 490,74 482,79" fill="#818CF8"/>
+
+            <rect x="490" y="26" width="128" height="96" rx="6" fill="#0D1119" stroke="#232B3A" stroke-width="1.5"/>
+            <text x="554" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 04</text>
+            <text x="554" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Payment Strategy</text>
+            <text x="554" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">CARD | COD</text>
+
+            <path d="M618 74H636" stroke="#34D399" stroke-width="1.6"/>
+            <polygon points="636,69 644,74 636,79" fill="#34D399"/>
+
+            <rect x="644" y="26" width="110" height="96" rx="6" fill="#0D1119" stroke="#34D399" stroke-width="1.5"/>
+            <text x="699" y="56" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 05</text>
+            <text x="699" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Atomic Commit</text>
+            <text x="699" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">PostgreSQL 17</text>
+          </svg>
+          <p class="arch-diagram-caption">
+            Modular monolith in layered Spring Boot 4 modules · Stateless JWT + RBAC at the API edge.
+          </p>
+        </div>
+
+        <!-- Tabbed Code & Payload Inspector -->
+        <h3>Real Payloads, Conflict Response &amp; Locking Code</h3>
+        <div class="inspector">
+          <div class="inspector-tabs" role="tablist" aria-label="Cartify code and payload inspector">
+            <button type="button" class="inspector-tab" role="tab" id="cartify-tab-req" aria-controls="cartify-panel-req" aria-selected="true">Request</button>
+            <button type="button" class="inspector-tab" role="tab" id="cartify-tab-ok" aria-controls="cartify-panel-ok" aria-selected="false">Success (201)</button>
+            <button type="button" class="inspector-tab" role="tab" id="cartify-tab-err" aria-controls="cartify-panel-err" aria-selected="false">Conflict (409)</button>
+            <button type="button" class="inspector-tab" role="tab" id="cartify-tab-sql" aria-controls="cartify-panel-sql" aria-selected="false">Locking &amp; Unique Key</button>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="cartify-panel-req" aria-labelledby="cartify-tab-req">
+            <p class="panel-fallback-title">Request — POST /api/payments/initiate</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">POST /api/payments/initiate · PaymentController.java</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>POST /api/payments/initiate HTTP/1.1
+Authorization: Bearer &lt;jwt-token&gt;
+Content-Type: application/json
+
+{
+  "orderId": 1,
+  "paymentMethod": "CARD",
+  "idempotencyKey": "checkout-order-1-attempt-1"
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="cartify-panel-ok" aria-labelledby="cartify-tab-ok">
+            <p class="panel-fallback-title">Success Response — 201 Created</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">201 Created · PaymentDTO.PaymentResponse</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>{
+  "id": 1,
+  "orderId": 1,
+  "transactionReference": "TXN-89F2A1C4-91B",
+  "paymentMethod": "CARD",
+  "status": "PENDING",
+  "orderStatus": "PENDING",
+  "amount": 1500.00,
+  "paymentUrl": "https://checkout.cartify-pay.local/pay/TXN-89F2A1C4-91B",
+  "createdAt": "2026-11-21T09:30:00.124510"
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="cartify-panel-err" aria-labelledby="cartify-tab-err">
+            <p class="panel-fallback-title">Conflict Response — 409 InsufficientStockException</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">409 Conflict · GlobalException.handleInsufficientStockException</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>{
+  "status": 409,
+  "message": "Insufficient stock for product ID: 42",
+  "path": "/api/orders/checkout",
+  "errors": null
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="cartify-panel-sql" aria-labelledby="cartify-tab-sql">
+            <p class="panel-fallback-title">Locking &amp; Schema Guard — ProductRepository.java &amp; Payment.java</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">ProductRepository.java + Payment.java</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>// ProductRepository.java — translates to PostgreSQL SELECT ... FOR UPDATE
+@Lock(LockModeType.PESSIMISTIC_WRITE)
+@Query("SELECT p FROM Product p WHERE p.id = :id")
+Optional&lt;Product&gt; findByIdForUpdate(@Param("id") Long id);
+
+// Payment.java — DB-enforced unique constraint on idempotency key
+@Column(nullable = false, unique = true)
+private String idempotencyKey;</code></pre>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -268,8 +381,8 @@
                 <span class="decision-col-label">Alternative considered</span>
                 <p>
                   An application-only <code>existsByIdempotencyKey</code> check before insert has a
-                  classic check-then-act race window where concurrent retries both read "not found"
-                  and both write duplicate payment rows.
+                  check-then-act race window where concurrent retries both read "not found" and
+                  both write duplicate payment rows.
                 </p>
               </div>
             </div>
@@ -317,7 +430,12 @@
       <div class="container container-narrow prose">
         <p class="eyebrow">05 / How to Run It</p>
         <h2>Boot with Docker Compose or run the test suite locally</h2>
-        <pre class="code-block"><code># 1. Clone the repository
+        <div class="code-shell">
+          <div class="code-header">
+            <span class="code-label">bash · Docker Compose + Maven</span>
+            <button type="button" class="copy-code-btn js-only">Copy</button>
+          </div>
+          <pre class="code-block"><code># 1. Clone the repository
 git clone https://github.com/AK-Elshamy/cartify-ecommerce-backend.git
 cd cartify-ecommerce-backend
 
@@ -326,15 +444,16 @@ docker compose up --build -d
 
 # 3. Run unit and integration tests
 ./mvnw test</code></pre>
+        </div>
         <p style="margin-top: 16px;">
-          Interactive API docs:
+          Live Swagger UI:
           <a
             class="case-study-link"
-            href="https://ak-elshamy.github.io/cartify-ecommerce-backend/"
+            href="https://cartify-api-jizl.onrender.com/swagger-ui/index.html"
             target="_blank"
             rel="noopener noreferrer"
           >
-            ak-elshamy.github.io/cartify-ecommerce-backend
+            cartify-api-jizl.onrender.com/swagger-ui/index.html
           </a>
           · Source code:
           <a
@@ -345,6 +464,9 @@ docker compose up --build -d
           >
             github.com/AK-Elshamy/cartify-ecommerce-backend
           </a>
+        </p>
+        <p class="live-note">
+          Free Render instance sleeps when idle; first load can take up to a minute.
         </p>
       </div>
     </section>

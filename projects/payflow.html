@@ -51,9 +51,19 @@
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="cmd-trigger js-only"
+          data-open-palette
+          aria-label="Open command palette (Ctrl+K)"
+        >
+          <span>Quick jump</span>
+          <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+
         <a
           class="btn btn-sm btn-outline"
-          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -85,7 +95,7 @@
         <a class="mobile-nav-link" href="../index.html#contact">Contact</a>
         <a
           class="btn btn-primary mobile-cv-btn"
-          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -119,7 +129,7 @@
           </a>
         </div>
 
-        <ul class="tag-list" aria-label="PayFlow technology stack">
+        <ul class="tag-list" aria-label="PayFlow technology stack" style="margin-top: 18px;">
           <li class="tag">Java 25</li>
           <li class="tag">Spring Boot 4</li>
           <li class="tag">Spring Data JPA</li>
@@ -159,33 +169,139 @@
     <section class="case-section">
       <div class="container container-narrow prose">
         <p class="eyebrow">02 / Architecture</p>
-        <h2>Transactional transfer service backed by a double-entry ledger and schema constraints</h2>
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th>Component</th>
-              <th>Design</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Wallet Locking</strong></td>
-              <td>Both source and destination wallets are locked with <code>PESSIMISTIC_WRITE</code> in fixed <code>min(id)</code> then <code>max(id)</code> order.</td>
-            </tr>
-            <tr>
-              <td><strong>Double-Entry Ledger</strong></td>
-              <td>Every completed transfer writes exactly one <code>DEBIT</code> entry and one <code>CREDIT</code> entry in a single <code>saveAll</code> call.</td>
-            </tr>
-            <tr>
-              <td><strong>Failure Recording</strong></td>
-              <td>Cross-currency transfers and invalid transfers are rejected and recorded with a failure reason instead of mutating wallet balances.</td>
-            </tr>
-            <tr>
-              <td><strong>MySQL 8 Schema Guards</strong></td>
-              <td><code>CHECK</code> constraints enforce non-negative balances, positive amounts, and supported currencies; a unique <code>(transfer_id, entry_type)</code> constraint prevents duplicate debit or credit rows.</td>
-            </tr>
-          </tbody>
-        </table>
+        <h2>Deadlock-free transfer and double-entry ledger pipeline</h2>
+
+        <div class="arch-diagram-box">
+          <svg viewBox="0 0 760 156" role="img" aria-label="PayFlow deadlock-free transfer and double-entry pipeline: Transfer from and to wallet, Lock min id then max id with PESSIMISTIC_WRITE, Balance and CHECK validation, Atomic DEBIT and CREDIT rows">
+            <rect x="8" y="26" width="154" height="96" rx="6" fill="#0D1119" stroke="#232B3A" stroke-width="1.5"/>
+            <text x="85" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 01</text>
+            <text x="85" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Transfer Request</text>
+            <text x="85" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">fromWallet -&gt; toWallet</text>
+
+            <path d="M162 74H186" stroke="#818CF8" stroke-width="1.6"/>
+            <polygon points="186,69 194,74 186,79" fill="#818CF8"/>
+
+            <rect x="194" y="26" width="176" height="96" rx="6" fill="#0D1119" stroke="#818CF8" stroke-width="1.5"/>
+            <text x="282" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 02</text>
+            <text x="282" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Lock min -&gt; max ID</text>
+            <text x="282" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">PESSIMISTIC_WRITE</text>
+
+            <path d="M370 74H394" stroke="#818CF8" stroke-width="1.6"/>
+            <polygon points="394,69 402,74 394,79" fill="#818CF8"/>
+
+            <rect x="402" y="26" width="160" height="96" rx="6" fill="#0D1119" stroke="#232B3A" stroke-width="1.5"/>
+            <text x="482" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 03</text>
+            <text x="482" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Validate &amp; CHECK</text>
+            <text x="482" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">Currency + Balance &gt;= 0</text>
+
+            <path d="M562 74H586" stroke="#34D399" stroke-width="1.6"/>
+            <polygon points="586,69 594,74 586,79" fill="#34D399"/>
+
+            <rect x="594" y="26" width="158" height="96" rx="6" fill="#0D1119" stroke="#34D399" stroke-width="1.5"/>
+            <text x="673" y="56" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 04</text>
+            <text x="673" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">DEBIT + CREDIT</text>
+            <text x="673" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">Single saveAll() · MySQL 8</text>
+          </svg>
+          <p class="arch-diagram-caption">
+            Insufficient-funds attempts record a FAILED transfer row (422) without mutating balances or writing ledger rows.
+          </p>
+        </div>
+
+        <!-- Tabbed Code & Payload Inspector -->
+        <h3>Real Payloads, Edge-Case Responses &amp; MySQL 8 Schema</h3>
+        <div class="inspector">
+          <div class="inspector-tabs" role="tablist" aria-label="PayFlow code and payload inspector">
+            <button type="button" class="inspector-tab" role="tab" id="payflow-tab-req" aria-controls="payflow-panel-req" aria-selected="true">Request</button>
+            <button type="button" class="inspector-tab" role="tab" id="payflow-tab-ok" aria-controls="payflow-panel-ok" aria-selected="false">Success (201)</button>
+            <button type="button" class="inspector-tab" role="tab" id="payflow-tab-err" aria-controls="payflow-panel-err" aria-selected="false">Failed / Conflict (422 / 409)</button>
+            <button type="button" class="inspector-tab" role="tab" id="payflow-tab-sql" aria-controls="payflow-panel-sql" aria-selected="false">Locking &amp; Schema SQL</button>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="payflow-panel-req" aria-labelledby="payflow-tab-req">
+            <p class="panel-fallback-title">Request — POST /api/transfers</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">POST /api/transfers · CreateTransferRequestDTO.java</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>POST /api/transfers HTTP/1.1
+Authorization: Bearer &lt;jwt-token&gt;
+Content-Type: application/json
+
+{
+  "destinationWalletId": 2,
+  "amount": 250.00
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="payflow-panel-ok" aria-labelledby="payflow-tab-ok">
+            <p class="panel-fallback-title">Success Response — 201 Created</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">201 Created · TransferResponseDTO.java</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>{
+  "id": 14,
+  "sourceWalletId": 1,
+  "destinationWalletId": 2,
+  "amount": 250.00,
+  "status": "COMPLETED",
+  "failureReason": null,
+  "createdAt": "2026-12-01T14:22:10"
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="payflow-panel-err" aria-labelledby="payflow-tab-err">
+            <p class="panel-fallback-title">Edge-Case &amp; Conflict Responses — 422 FAILED / 409 Currency Mismatch</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">TransferController.java (422) &amp; GlobalExceptionHandler.java (409)</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>// 422 Unprocessable Entity — persisted FAILED transfer, balances untouched
+{
+  "id": 15,
+  "sourceWalletId": 1,
+  "destinationWalletId": 2,
+  "amount": 9000.00,
+  "status": "FAILED",
+  "failureReason": "INSUFFICIENT_FUNDS",
+  "createdAt": "2026-12-01T14:25:03"
+}
+
+// 409 Conflict — IllegalOperationException on cross-currency transfer
+{
+  "status": 409,
+  "message": "Wallet currencies must match",
+  "path": "/api/transfers"
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="inspector-panel" role="tabpanel" id="payflow-panel-sql" aria-labelledby="payflow-tab-sql">
+            <p class="panel-fallback-title">Locking &amp; Schema SQL — database/schema.sql &amp; TransferService.java</p>
+            <div class="code-shell">
+              <div class="code-header">
+                <span class="code-label">database/schema.sql + WalletRepository.java</span>
+                <button type="button" class="copy-code-btn js-only">Copy</button>
+              </div>
+              <pre class="code-block"><code>-- database/schema.sql (MySQL 8 CHECK &amp; UNIQUE guards)
+CONSTRAINT chk_wallets_balance CHECK (balance &gt;= 0),
+CONSTRAINT chk_wallets_currency CHECK (currency IN ('EGP', 'USD', 'EUR')),
+CONSTRAINT chk_transfers_amount CHECK (amount &gt; 0),
+CONSTRAINT uq_ledger_entries_transfer_type UNIQUE (transfer_id, entry_type)
+
+// TransferService.java — deadlock-free lock order
+Long firstWalletId = Math.min(sourceWalletId, destinationWalletId);
+Long secondWalletId = Math.max(sourceWalletId, destinationWalletId);
+Wallet firstWallet = walletRepository.findByIdForUpdate(firstWalletId).orElseThrow(...);
+Wallet secondWallet = walletRepository.findByIdForUpdate(secondWalletId).orElseThrow(...);</code></pre>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -224,8 +340,7 @@
                 <p>
                   Writing one <code>DEBIT</code> and one <code>CREDIT</code> row in a single
                   <code>saveAll</code> makes every completed balance change traceable, while
-                  persisting failed transfers (such as cross-currency rejections) preserves an audit
-                  trail without touching balances.
+                  persisting failed transfers preserves an audit trail without touching balances.
                 </p>
               </div>
               <div>
@@ -277,10 +392,10 @@
         <p class="eyebrow">04 / Testing</p>
         <h2>Current test coverage stated honestly</h2>
         <p>
-          PayFlow currently includes <strong>one JUnit context-load test</strong> verifying that the
-          Spring Boot application context boots cleanly. Full integration tests and multi-threaded
-          transfer concurrency tests against MySQL 8 are not implemented yet and remain the main
-          gap in this repository.
+          PayFlow currently includes <strong>one JUnit context-load test</strong>
+          (<code>PayflowApplicationTests</code>) verifying that the Spring Boot application context
+          boots cleanly. Integration tests and multi-threaded transfer concurrency tests against
+          MySQL 8 are not implemented yet and remain the main gap in this repository.
         </p>
       </div>
     </section>
@@ -288,22 +403,27 @@
     <section class="case-section">
       <div class="container container-narrow prose">
         <p class="eyebrow">05 / How to Run It</p>
-        <h2>Run against a MySQL 8 container and Maven</h2>
+        <h2>Run against MySQL 8 and Maven</h2>
         <p>
-          This repository does not ship a <code>docker-compose.yml</code> or Swagger UI yet. To run
-          it locally, start a MySQL 8 container (or local MySQL 8 instance), configure the
+          Start a MySQL 8 container, apply <code>database/schema.sql</code>, configure the
           datasource properties, and run the Spring Boot application:
         </p>
-        <pre class="code-block"><code># 1. Clone the repository
+        <div class="code-shell">
+          <div class="code-header">
+            <span class="code-label">bash · MySQL 8 + Maven</span>
+            <button type="button" class="copy-code-btn js-only">Copy</button>
+          </div>
+          <pre class="code-block"><code># 1. Clone the repository
 git clone https://github.com/AK-Elshamy/payflow-wallet-system.git
 cd payflow-wallet-system
 
 # 2. Start MySQL 8 via Docker (if not installed locally)
-docker run --name payflow-mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=payflow -p 3306:3306 -d mysql:8
+docker run --name payflow-mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=payflow_db -p 3306:3306 -d mysql:8
 
-# 3. Run the application or test suite
+# 3. Run the application or context-load test
 ./mvnw spring-boot:run
 ./mvnw test</code></pre>
+        </div>
         <p style="margin-top: 16px;">
           Source code:
           <a
