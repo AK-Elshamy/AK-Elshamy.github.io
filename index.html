@@ -269,42 +269,364 @@ productRepository.save(lockedProduct);</span></code></pre>
       </div>
     </section>
 
-    <!-- Placeholders for Stages 3 & 4 -->
-    <section class="stage-placeholder" id="work">
+    <!-- Work Section: 3 Large Interactive Case Studies + ExpenseTracker -->
+    <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
-        <h2>Work</h2>
-        <p>Stage 3: Cartify, PayFlow (deadlock demo), WorkFlow (role switcher), and ExpenseTracker.</p>
+        <div class="section-header">
+          <p class="eyebrow">01 · Work</p>
+          <h2 id="work-title" class="section-title">Three backends built to survive failure.</h2>
+          <p class="section-lead">
+            Test each core mechanism right here, or open the full case study for architecture
+            diagrams, real payloads, SQL constraints, and known limits.
+          </p>
+        </div>
+
+        <div class="case-stack">
+          <!-- 1. Cartify -->
+          <article class="work-block">
+            <div>
+              <p class="work-num">01 / E-COMMERCE BACKEND</p>
+              <h3 class="work-title">Cartify</h3>
+              <ul class="work-meta-list">
+                <li><strong>Problem:</strong> Concurrent checkouts oversell scarce inventory, and retried payment requests risk charging the same order twice.</li>
+                <li><strong>Solution:</strong> Layered modular monolith using ordered <code>SELECT ... FOR UPDATE</code> locks on product rows, Strategy-pattern payment gateways (<code>CARD</code>, <code>COD</code>), and a database-enforced unique <code>idempotency_key</code>.</li>
+                <li><strong>Proof:</strong> Verified in GitHub Actions against PostgreSQL 17 with an 8-thread concurrency test (1 succeeds, 7 fail with 409 Insufficient Stock, stock ends at 0).</li>
+              </ul>
+
+              <ul class="tag-list" aria-label="Cartify stack">
+                <li class="tag">Java 25</li>
+                <li class="tag">Spring Boot 4</li>
+                <li class="tag">PostgreSQL 17</li>
+                <li class="tag">Spring Security (JWT)</li>
+                <li class="tag">Docker Compose</li>
+                <li class="tag">OpenAPI 3</li>
+                <li class="tag">GitHub Actions</li>
+              </ul>
+
+              <div class="work-links">
+                <a class="work-link-primary" data-cursor="Open" href="projects/cartify.html">
+                  <span>Read case study →</span>
+                </a>
+                <a class="text-link" data-cursor="Open" href="https://github.com/AK-Elshamy/cartify-ecommerce-backend" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="text-link" data-cursor="Open" href="https://cartify-api-jizl.onrender.com/swagger-ui/index.html" target="_blank" rel="noopener noreferrer">Live Swagger UI</a>
+              </div>
+              <p class="live-note">
+                Live Swagger UI runs on a free Render instance that sleeps when idle; first load can take up to two minutes.
+              </p>
+            </div>
+
+            <div class="work-interactive" data-cursor="Try" data-parallax>
+              <div class="demo-header">
+                <p class="demo-title">Idempotency Replay · POST /api/payments/initiate</p>
+                <button type="button" class="btn btn-sm btn-primary" id="cartify-replay-btn">Send payment request</button>
+              </div>
+              <p class="sim-footnote">
+                Click repeatedly with the same <code>idempotencyKey: "checkout-order-1-attempt-1"</code>.
+              </p>
+              <div class="demo-log" id="cartify-replay-log" aria-live="polite">
+                Waiting for first request · 0 payment rows created.
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. PayFlow -->
+          <article class="work-block work-block-alt">
+            <div>
+              <p class="work-num">02 / WALLET TRANSFER LEDGER</p>
+              <h3 class="work-title">PayFlow</h3>
+              <ul class="work-meta-list">
+                <li><strong>Problem:</strong> Opposite concurrent transfers (A → B and B → A) deadlock under naive lock order, and plain balance updates lose financial auditability.</li>
+                <li><strong>Solution:</strong> Locks both wallets with <code>PESSIMISTIC_WRITE</code> in fixed <code>min(id)</code> / <code>max(id)</code> order, writes a double-entry <code>DEBIT</code> + <code>CREDIT</code> pair in one <code>saveAll</code>, and persists failed transfers with a reason without mutating balances.</li>
+                <li><strong>Proof:</strong> MySQL 8 <code>CHECK</code> constraints enforce non-negative balances, positive amounts, and supported currencies, plus <code>UNIQUE (transfer_id, entry_type)</code>.</li>
+              </ul>
+
+              <ul class="tag-list" aria-label="PayFlow stack">
+                <li class="tag">Java 25</li>
+                <li class="tag">Spring Boot 4</li>
+                <li class="tag">Spring Data JPA</li>
+                <li class="tag">MySQL 8</li>
+                <li class="tag">JUnit</li>
+              </ul>
+
+              <div class="work-links">
+                <a class="work-link-primary" data-cursor="Open" href="projects/payflow.html">
+                  <span>Read case study →</span>
+                </a>
+                <a class="text-link" data-cursor="Open" href="https://github.com/AK-Elshamy/payflow-wallet-system" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+
+            <div class="work-interactive" data-cursor="Try" data-parallax>
+              <div class="demo-header">
+                <p class="demo-title">Opposite Transfers · W1 ↔ W2</p>
+                <div class="segmented" role="group" aria-label="PayFlow lock ordering">
+                  <button type="button" class="seg-btn" id="pf-unordered" aria-pressed="true">Unordered locks</button>
+                  <button type="button" class="seg-btn seg-btn-mono" id="pf-ordered" aria-pressed="false">min/max ID order</button>
+                </div>
+              </div>
+              <div class="tx-lane">
+                <div class="tx-box is-deadlock" id="pf-tx1">
+                  <strong>Tx1 (W1 → W2)</strong><br/>
+                  1. Locks W1<br/>
+                  2. Waits for W2… ✕
+                </div>
+                <div class="tx-box is-deadlock" id="pf-tx2">
+                  <strong>Tx2 (W2 → W1)</strong><br/>
+                  1. Locks W2<br/>
+                  2. Waits for W1… ✕
+                </div>
+              </div>
+              <div class="demo-log is-fail" id="pf-log" aria-live="polite">
+                ✕ DEADLOCK: Circular wait between Tx1 and Tx2. MySQL aborts one transaction.
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. WorkFlow -->
+          <article class="work-block">
+            <div>
+              <p class="work-num">03 / PROJECT &amp; TASK ACCESS CONTROL</p>
+              <h3 class="work-title">WorkFlow</h3>
+              <ul class="work-meta-list">
+                <li><strong>Problem:</strong> Role checks alone allow any authenticated <code>USER</code> to read another team's project or assign tasks to non-members.</li>
+                <li><strong>Solution:</strong> Stateless JWT + <code>USER</code>/<code>ADMIN</code> RBAC paired with service-layer project ownership and membership checks across projects, tasks, and comments.</li>
+                <li><strong>Proof:</strong> 15 JUnit and Mockito unit tests covering access-denied, owner, member, and admin paths, with JaCoCo coverage reporting.</li>
+              </ul>
+
+              <ul class="tag-list" aria-label="WorkFlow stack">
+                <li class="tag">Java 25</li>
+                <li class="tag">Spring Boot 4</li>
+                <li class="tag">Spring Security (JWT)</li>
+                <li class="tag">Hibernate</li>
+                <li class="tag">MySQL 8</li>
+                <li class="tag">JUnit, Mockito &amp; JaCoCo</li>
+              </ul>
+
+              <div class="work-links">
+                <a class="work-link-primary" data-cursor="Open" href="projects/workflow.html">
+                  <span>Read case study →</span>
+                </a>
+                <a class="text-link" data-cursor="Open" href="https://github.com/AK-Elshamy/workflow-backend" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+
+            <div class="work-interactive" data-cursor="Try" data-parallax>
+              <div class="demo-header">
+                <p class="demo-title">Permission Check · Project #3</p>
+                <div class="segmented" role="group" aria-label="Caller role">
+                  <button type="button" class="seg-btn" data-wf-role="owner" aria-pressed="true">Owner</button>
+                  <button type="button" class="seg-btn" data-wf-role="member" aria-pressed="false">Member</button>
+                  <button type="button" class="seg-btn" data-wf-role="outsider" aria-pressed="false">Outsider</button>
+                </div>
+              </div>
+              <ul class="perm-list" id="wf-perm-list" aria-live="polite">
+                <li class="perm-row"><span>GET /api/projects/3</span><span class="perm-badge is-allow">✓ 200 OK</span></li>
+                <li class="perm-row"><span>GET /api/projects/3/tasks</span><span class="perm-badge is-allow">✓ 200 OK</span></li>
+                <li class="perm-row"><span>PATCH /api/tasks/12/assignee</span><span class="perm-badge is-allow">✓ 200 OK</span></li>
+                <li class="perm-row"><span>DELETE /api/tasks/12</span><span class="perm-badge is-allow">✓ 204 No Content</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Open source and more (ExpenseTracker only) -->
+        <div class="more-work">
+          <div>
+            <h3>More code: ExpenseTracker REST API</h3>
+            <p>
+              Personal finance REST API built with Spring Boot, Spring Security (JWT), and MySQL—enforcing
+              per-user ownership, paginated queries, date-range filtering, and category spending summaries.
+            </p>
+          </div>
+          <a
+            class="btn btn-sm btn-outline"
+            data-cursor="Open"
+            href="https://github.com/AK-Elshamy/expense-tracker-api"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on GitHub ↗
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="stage-placeholder" id="approach">
+    <!-- Approach Section -->
+    <section class="section" id="approach" aria-labelledby="approach-title">
       <div class="container">
-        <h2>Approach</h2>
-        <p>Stage 4: Plain-English backend engineering habits with real code examples.</p>
+        <div class="section-header">
+          <p class="eyebrow">02 · Approach</p>
+          <h2 id="approach-title" class="section-title">How I build reliable backends.</h2>
+          <p class="section-lead">Four habits I rely on, each backed by a real piece of my code.</p>
+        </div>
+
+        <ol class="habits-list">
+          <li class="habit-row">
+            <span class="habit-num">01</span>
+            <div>
+              <h3 class="habit-title">Let the database enforce the last line of defense</h3>
+              <p class="habit-desc">Java checks can race under load; database constraints cannot.</p>
+            </div>
+            <p class="habit-example">
+              In <strong>PayFlow</strong>, MySQL 8 <code>CHECK</code> constraints reject negative
+              balances and unsupported currencies, and <code>UNIQUE (transfer_id, entry_type)</code>
+              blocks duplicate ledger rows.
+            </p>
+          </li>
+
+          <li class="habit-row">
+            <span class="habit-num">02</span>
+            <div>
+              <h3 class="habit-title">Always lock resources in a fixed order</h3>
+              <p class="habit-desc">Row locks stop race conditions, but arbitrary lock order causes deadlocks.</p>
+            </div>
+            <p class="habit-example">
+              In <strong>Cartify</strong>, cart items are sorted by product ID before
+              <code>SELECT ... FOR UPDATE</code>. In <strong>PayFlow</strong>, wallets are locked in
+              <code>min(id)</code> then <code>max(id)</code> order.
+            </p>
+          </li>
+
+          <li class="habit-row">
+            <span class="habit-num">03</span>
+            <div>
+              <h3 class="habit-title">Test the failure and access-denied paths</h3>
+              <p class="habit-desc">Happy-path tests hide race conditions and permission leaks.</p>
+            </div>
+            <p class="habit-example">
+              <strong>Cartify</strong> runs an 8-thread concurrency test in CI verifying 7
+              <code>InsufficientStockException</code> failures; <strong>WorkFlow</strong> runs 15
+              JUnit &amp; Mockito tests explicitly covering access-denied, owner, member, and admin paths.
+            </p>
+          </li>
+
+          <li class="habit-row">
+            <span class="habit-num">04</span>
+            <div>
+              <h3 class="habit-title">State known limits openly</h3>
+              <p class="habit-desc">Knowing where a system breaks is part of engineering it honestly.</p>
+            </div>
+            <p class="habit-example">
+              Every case study documents its real limits—like Cartify's HTTP 500 on simultaneous
+              duplicate idempotency keys, PayFlow's single-DB scope, and WorkFlow's reliance on OSIV.
+            </p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="stage-placeholder" id="about">
+    <!-- About Section -->
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <h2>About</h2>
-        <p>Stage 4: Benha University, ECPC 2024 61st place, Codeforces 1564, 300+ LeetCode, and compact stack.</p>
+        <div class="section-header">
+          <p class="eyebrow">03 · About</p>
+          <h2 id="about-title" class="section-title">A bit about me.</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-bio">
+            <p>
+              I'm Ahmed Elshamy, a Java and Spring Boot backend engineer and Information Systems
+              student at <strong>Benha University</strong> (Faculty of Computers and Artificial
+              Intelligence), graduating in <strong>June 2027</strong>.
+            </p>
+            <p class="about-sub">
+              I got into backend engineering through competitive programming—the same habit of
+              hunting edge cases and proving invariants carries directly into how I design database
+              transactions, locks, and security boundaries. Based in Cairo and open to relocating.
+            </p>
+
+            <ul class="stats-strip" aria-label="Competitive programming highlights">
+              <li class="stat-card">
+                <span class="stat-val">61st</span>
+                <span class="stat-lbl">ECPC 2024</span>
+              </li>
+              <li class="stat-card">
+                <span class="stat-val">1564</span>
+                <span class="stat-lbl">Codeforces max rating</span>
+              </li>
+              <li class="stat-card">
+                <span class="stat-val">300+</span>
+                <span class="stat-lbl">LeetCode problems</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="stack-box">
+            <h3>Core Stack</h3>
+            <div class="stack-group">
+              <p class="stack-group-lbl">Backend &amp; Security</p>
+              <ul class="tag-list">
+                <li class="tag">Java 25</li>
+                <li class="tag">Spring Boot 4</li>
+                <li class="tag">Spring Security (JWT / RBAC)</li>
+                <li class="tag">Spring Data JPA</li>
+                <li class="tag">Hibernate</li>
+                <li class="tag">OpenAPI 3</li>
+              </ul>
+            </div>
+            <div class="stack-group">
+              <p class="stack-group-lbl">Databases &amp; Tooling</p>
+              <ul class="tag-list">
+                <li class="tag">PostgreSQL 17</li>
+                <li class="tag">MySQL 8</li>
+                <li class="tag">Docker &amp; Compose</li>
+                <li class="tag">JUnit 5 &amp; Mockito</li>
+                <li class="tag">JaCoCo</li>
+                <li class="tag">GitHub Actions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="stage-placeholder" id="contact">
+    <!-- Contact Section -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <h2>Contact</h2>
-        <p>Stage 4: Closing line, copy email with feedback, GitHub, LinkedIn, and CV.</p>
+        <div class="contact-wrap">
+          <p class="eyebrow">04 · Contact</p>
+          <h2 id="contact-title" class="contact-headline">Let's build something that won't break.</h2>
+          <p class="contact-avail">
+            Open to backend internships and junior roles now, and full-time roles from June 2027 after graduation.
+          </p>
+
+          <div class="contact-actions-row">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="copy-email-btn"
+              data-email="eng.aalshami@gmail.com"
+            >
+              <span class="copy-label">Copy eng.aalshami@gmail.com</span>
+            </button>
+            <a class="btn btn-outline" href="https://github.com/AK-Elshamy" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/a-elshamy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-outline" href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view" target="_blank" rel="noopener noreferrer">Download CV</a>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <span>&copy; <span id="year">2026</span> Ahmed Elshamy</span>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> Ahmed Elshamy · Cairo, Egypt</span>
+      <div class="footer-links">
+        <a href="#work">Work</a>
+        <a href="#approach">Approach</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/AK-Elshamy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/a-elshamy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

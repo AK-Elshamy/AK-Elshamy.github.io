@@ -82,7 +82,7 @@ jobs:
               if not parser.has_main:
                   errors.append(f"{html_file}: missing <main>")
 
-          for required in ("sitemap.xml", "robots.txt", "assets/og-card.png", "assets/ahmed-portrait.png"):
+          for required in ("sitemap.xml", "robots.txt", "assets/og-card.png", "assets/ahmed-portrait.webp"):
               if not (root / required).exists():
                   errors.append(f"Missing required file: {required}")
 
