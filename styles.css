@@ -608,7 +608,19 @@ html.js-enabled .js-only {
   font-size: 11px;
   font-weight: 600;
   color: var(--text);
-  transition: transform 0.25s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.25s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.buyer-dot.is-queued {
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.buyer-dot.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateX(8px) scale(1.08);
 }
 
 .buyer-dot.is-ok {
@@ -621,6 +633,68 @@ html.js-enabled .js-only {
   background: var(--sim-fail-soft);
   border-color: var(--sim-fail);
   color: var(--sim-fail);
+}
+
+.buyer-more {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@keyframes vaultShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+.stock-vault.is-shaking {
+  animation: vaultShake 0.42s ease;
+}
+
+.sim-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sim-pill-ok {
+  border-color: var(--sim-ok-border);
+  background: var(--sim-ok-soft);
+  color: var(--sim-ok);
+}
+
+.sim-pill-fail {
+  border-color: var(--sim-fail-border);
+  background: var(--sim-fail-soft);
+  color: var(--sim-fail);
+}
+
+.code-line.is-skipped {
+  opacity: 0.35;
+  text-decoration: line-through;
 }
 
 .lock-gate {
