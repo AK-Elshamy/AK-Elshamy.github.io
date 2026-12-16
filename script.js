@@ -41,6 +41,7 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !mobileNav.hidden) {
         closeMenu();
+        menuToggle.focus();
       }
     });
 
@@ -55,34 +56,6 @@
     });
   }
 
-  // Interactive FAQ Accordion (accessible, single-open behavior)
-  const faqTriggers = Array.from(document.querySelectorAll(".faq-trigger"));
-
-  faqTriggers.forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const item = trigger.closest(".faq-item");
-      const panel = item ? item.querySelector(".faq-panel") : null;
-      if (!item || !panel) return;
-
-      const isOpen = trigger.getAttribute("aria-expanded") === "true";
-
-      // Close other open FAQ items for a clean, focused reading flow
-      faqTriggers.forEach((otherTrigger) => {
-        if (otherTrigger !== trigger) {
-          const otherItem = otherTrigger.closest(".faq-item");
-          const otherPanel = otherItem ? otherItem.querySelector(".faq-panel") : null;
-          otherTrigger.setAttribute("aria-expanded", "false");
-          if (otherItem) otherItem.classList.remove("is-open");
-          if (otherPanel) otherPanel.hidden = true;
-        }
-      });
-
-      trigger.setAttribute("aria-expanded", String(!isOpen));
-      item.classList.toggle("is-open", !isOpen);
-      panel.hidden = isOpen;
-    });
-  });
-
   // One-click copy email with Clipboard API + fallback
   const copyBtn = document.getElementById("copy-email-btn");
   const copyFeedback = document.getElementById("copy-feedback");
@@ -93,9 +66,9 @@
 
     const showCopiedState = () => {
       copyBtn.classList.add("is-copied");
-      if (labelEl) labelEl.textContent = "Copied!";
+      if (labelEl) labelEl.textContent = "Copied";
       if (copyFeedback) {
-        copyFeedback.textContent = "Email address copied to clipboard.";
+        copyFeedback.textContent = "Copied eng.aalshami@gmail.com to clipboard.";
       }
 
       if (resetTimer) window.clearTimeout(resetTimer);
@@ -139,12 +112,12 @@
     });
   }
 
-  // Highlight active section in sticky navigation
+  // Highlight active section in sticky navigation on landing page
   const navLinks = Array.from(document.querySelectorAll(".site-nav .nav-link"));
   const sections = navLinks
     .map((link) => {
-      const id = link.getAttribute("href");
-      return id && id.startsWith("#") ? document.querySelector(id) : null;
+      const href = link.getAttribute("href");
+      return href && href.startsWith("#") ? document.querySelector(href) : null;
     })
     .filter(Boolean);
 
@@ -163,7 +136,7 @@
           }
         });
       },
-      { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
+      { rootMargin: "-25% 0px -65% 0px", threshold: 0 }
     );
 
     sections.forEach((section) => observer.observe(section));

@@ -3,24 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ahmed Elshamy — Java &amp; Spring Boot Backend Engineer</title>
+  <title>Ahmed Elshamy — Backend Developer (Java &amp; Spring Boot)</title>
   <meta
     name="description"
-    content="Freelance Java &amp; Spring Boot Backend Engineer building reliable REST APIs, stateless JWT &amp; RBAC security systems, and production-ready PostgreSQL &amp; MySQL architectures."
+    content="Ahmed Elshamy — Backend Developer focused on Java and Spring Boot. Case studies in pessimistic locking, double-entry ledgers, idempotency, and membership-based authorization. Final-year student graduating June 2027, open to backend internships and junior roles."
   />
-  <meta property="og:title" content="Ahmed Elshamy — Java &amp; Spring Boot Backend Engineer" />
+  <link rel="canonical" href="https://ak-elshamy.github.io/" />
+
+  <meta property="og:title" content="Ahmed Elshamy — Backend Developer (Java &amp; Spring Boot)" />
   <meta
     property="og:description"
-    content="Production-ready Spring Boot REST APIs, Swagger/OpenAPI docs, JWT &amp; RBAC security, relational database design, and Dockerized backend handover."
+    content="Backend case studies in Java 25 and Spring Boot 4: Cartify (pessimistic locking &amp; idempotency), PayFlow (double-entry ledger), and WorkFlow (membership-based authorization)."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ak-elshamy.github.io" />
+  <meta property="og:url" content="https://ak-elshamy.github.io/" />
+  <meta property="og:image" content="https://ak-elshamy.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ahmed Elshamy — Backend Developer" />
+  <meta
+    name="twitter:description"
+    content="Java &amp; Spring Boot backend engineering case studies: Cartify, PayFlow, and WorkFlow."
+  />
+  <meta name="twitter:image" content="https://ak-elshamy.github.io/assets/og-card.png" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -28,20 +40,19 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Sticky Top Navigation Bar -->
+  <!-- Sticky Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Ahmed Elshamy home">
         <span class="brand-mark" aria-hidden="true">AE</span>
-        <span class="brand-name">Ahmed Elshamy</span>
+        <span>Ahmed Elshamy</span>
       </a>
 
-      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+      <nav class="site-nav" aria-label="Primary navigation">
         <ul class="nav-list">
           <li><a class="nav-link" href="#projects">Projects</a></li>
-          <li><a class="nav-link" href="#services">Services</a></li>
-          <li><a class="nav-link" href="#process">Process</a></li>
-          <li><a class="nav-link" href="#faq">FAQ</a></li>
+          <li><a class="nav-link" href="#principles">Principles</a></li>
+          <li><a class="nav-link" href="#journey">Journey</a></li>
           <li><a class="nav-link" href="#about">About</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
@@ -54,10 +65,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>View CV</span>
+          <span>Download CV</span>
         </a>
 
         <button
@@ -79,9 +87,8 @@
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="container mobile-nav-inner">
         <a class="mobile-nav-link" href="#projects">Projects</a>
-        <a class="mobile-nav-link" href="#services">Services</a>
-        <a class="mobile-nav-link" href="#process">Process</a>
-        <a class="mobile-nav-link" href="#faq">FAQ</a>
+        <a class="mobile-nav-link" href="#principles">Principles</a>
+        <a class="mobile-nav-link" href="#journey">Journey</a>
         <a class="mobile-nav-link" href="#about">About</a>
         <a class="mobile-nav-link" href="#contact">Contact</a>
         <a
@@ -90,7 +97,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          View CV
+          Download CV
         </a>
       </div>
     </div>
@@ -101,484 +108,295 @@
   <main id="main-content">
     <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Available for Freelance Backend Projects</span>
-          </div>
+        <div>
+          <p class="hero-kicker">
+            <span class="hero-name-tag">Ahmed Elshamy</span>
+            <span class="kicker-sep" aria-hidden="true">/</span>
+            <span>Cairo · Willing to relocate</span>
+          </p>
 
           <h1 id="hero-title" class="hero-title">
-            Java &amp; Spring Boot<br />
-            <span class="hero-title-accent">Backend Engineer</span>
+            Preventing overselling, deadlocks, and broken permissions in relational backends.
           </h1>
 
-          <p class="hero-lead">
-            I build reliable REST APIs, stateless JWT &amp; RBAC authentication systems, and
-            production-ready PostgreSQL &amp; MySQL database architectures—delivered with Swagger
-            documentation, automated tests, and Dockerized environments.
+          <p class="hero-positioning">
+            Backend Developer focused on Java and Spring Boot.
           </p>
+
+          <p class="hero-lead">
+            Final-year Information Systems student graduating June 2027, open to backend internships
+            and junior roles—building transactional REST APIs backed by row-level locks, schema
+            constraints, and automated tests.
+          </p>
+
+          <ul class="chip-row" aria-label="Primary technologies">
+            <li class="chip">Java 25</li>
+            <li class="chip">Spring Boot 4</li>
+            <li class="chip">PostgreSQL &amp; MySQL</li>
+            <li class="chip">Docker &amp; JUnit 5</li>
+          </ul>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">
-              <span>View Projects</span>
+              <span>Explore my work</span>
               <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
             <a
-              class="btn btn-secondary"
+              class="btn btn-outline"
               href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
             >
+              <span>Download CV</span>
               <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span>Download CV</span>
-            </a>
-            <a class="btn btn-outline" href="#contact">
-              <span>Start a Project</span>
             </a>
           </div>
 
-          <ul class="trust-highlights" aria-label="Key client deliverables">
-            <li class="trust-item">
-              <svg class="icon-sm trust-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M6.8 10.2L9 12.4L13.5 7.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>Production-Ready Spring Boot APIs</span>
-            </li>
-            <li class="trust-item">
-              <svg class="icon-sm trust-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M6.8 10.2L9 12.4L13.5 7.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>Swagger / OpenAPI Documentation Included</span>
-            </li>
-            <li class="trust-item">
-              <svg class="icon-sm trust-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M6.8 10.2L9 12.4L13.5 7.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>Dockerized &amp; Tested Codebases</span>
-            </li>
-          </ul>
-
-          <div class="hero-links" aria-label="Direct profile links">
+          <div class="hero-meta-links" aria-label="External profiles">
             <a
-              class="social-link"
+              class="text-link"
               href="https://github.com/AK-Elshamy"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub profile"
             >
-              <svg class="icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              <span>GitHub</span>
+              GitHub · AK-Elshamy
             </a>
-
             <a
-              class="social-link"
+              class="text-link"
               href="https://www.linkedin.com/in/a-elshamy"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
             >
-              <svg class="icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-              </svg>
-              <span>LinkedIn</span>
+              LinkedIn · a-elshamy
             </a>
-
-            <a
-              class="social-link"
-              href="mailto:eng.aalshami@gmail.com"
-              aria-label="Email Ahmed Elshamy"
-            >
-              <svg class="icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>eng.aalshami@gmail.com</span>
+            <a class="text-link" href="mailto:eng.aalshami@gmail.com">
+              eng.aalshami@gmail.com
             </a>
           </div>
         </div>
 
-        <!-- Framed Portrait Card -->
-        <aside class="portrait-card" aria-label="Ahmed Elshamy portrait">
-          <div class="portrait-frame">
+        <!-- Portrait & Verified Facts Card -->
+        <aside class="dossier-card" aria-label="Candidate overview">
+          <div class="dossier-photo">
             <img
               src="assets/ahmed-portrait.png"
-              alt="Portrait of Ahmed Elshamy, Java and Spring Boot Backend Engineer"
-              width="480"
-              height="480"
+              alt="Portrait of Ahmed Elshamy, Backend Developer"
+              width="400"
+              height="400"
               loading="eager"
               decoding="async"
             />
           </div>
-
-          <div class="portrait-meta">
-            <div class="portrait-identity">
-              <p class="portrait-name">Ahmed Elshamy</p>
-              <p class="portrait-role">Java &amp; Spring Boot Specialist</p>
+          <dl class="dossier-rows">
+            <div class="dossier-row">
+              <dt>Role</dt>
+              <dd>Backend Developer</dd>
             </div>
-            <span class="status-badge">Ready for Hire</span>
-          </div>
-
-          <div class="portrait-specs">
-            <div class="spec-item">
-              <span class="spec-label">Core Stack</span>
-              <span class="spec-value">Java 25 · Spring Boot 4</span>
+            <div class="dossier-row">
+              <dt>Status</dt>
+              <dd>Open to internships &amp; junior roles</dd>
             </div>
-            <div class="spec-item">
-              <span class="spec-label">Databases</span>
-              <span class="spec-value">PostgreSQL · MySQL</span>
+            <div class="dossier-row">
+              <dt>Graduation</dt>
+              <dd>June 2027 (Benha Univ.)</dd>
             </div>
-            <div class="spec-item">
-              <span class="spec-label">Handover</span>
-              <span class="spec-value">Docker · OpenAPI 3</span>
+            <div class="dossier-row">
+              <dt>Location</dt>
+              <dd>Cairo · Willing to relocate</dd>
             </div>
-          </div>
+          </dl>
         </aside>
       </div>
     </section>
 
-    <!-- Featured Projects & Open-Source Contributions Section -->
-    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+    <!-- Section 01: Featured Projects (Exactly 3 Cards) -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">01 / Featured Projects &amp; Contributions</p>
-          <h2 id="projects-title" class="section-title">Real, Verifiable Backend Engineering</h2>
+          <p class="eyebrow">01 / Selected Work</p>
+          <h2 id="projects-title" class="section-title">Three Backend Case Studies</h2>
           <p class="section-subtitle">
-            Every system below is open-source and verifiable on GitHub—engineered for transactional
-            safety, strict access control, and clean maintainability.
+            Each project below has a dedicated write-up covering the problem, architecture,
+            engineering decisions, real test results, and known limits.
           </p>
         </div>
 
         <div class="projects-grid">
-          <!-- Project 1: Cartify -->
+          <!-- 1. Cartify -->
           <article class="project-card">
-            <div class="project-visual">
-              <img
-                src="assets/project-cartify.png"
-                alt="Cartify E-Commerce Backend Architecture diagram showing API Gateway, locked Order Checkout, Payment Strategy, PostgreSQL, and Docker"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-
-            <div class="project-body">
-              <div class="project-card-top">
-                <div class="project-meta">
-                  <span class="project-badge">E-Commerce Backend</span>
-                  <span class="project-repo mono">cartify-ecommerce-backend</span>
-                </div>
-                <h3 class="project-title">Cartify</h3>
-                <p class="project-description">
-                  Modular monolith e-commerce REST API built with Java 25, Spring Boot 4, and
-                  PostgreSQL 17—preventing inventory overselling, eliminating duplicate charges, and
-                  automating stock rollbacks on failed payment webhooks.
-                </p>
+            <div>
+              <div class="project-index">
+                <span>01 / E-COMMERCE</span>
+                <span class="project-kind">PostgreSQL 17</span>
               </div>
-
-              <ul class="feature-list">
+              <h3 class="project-title">Cartify</h3>
+              <p class="project-summary">
+                Modular monolith e-commerce backend focused on preventing inventory overselling and
+                duplicate payment charges under concurrent checkouts.
+              </p>
+              <ul class="project-points">
                 <li>
-                  <strong>Inventory Concurrency Safety:</strong> JPA <code>PESSIMISTIC_WRITE</code>
-                  row-level locks (<code>SELECT ... FOR UPDATE</code>) and immutable checkout price
-                  and address snapshots.
+                  Pessimistic row locks (<code>SELECT ... FOR UPDATE</code>) on product rows ordered
+                  by product ID, plus a DB-enforced unique <code>idempotency_key</code>.
                 </li>
                 <li>
-                  <strong>Idempotent Payment Engine:</strong> Extensible Strategy Pattern
-                  (<code>CARD</code>, <code>CASH_ON_DELIVERY</code>) with database-enforced
-                  idempotency keys and verified webhook callbacks.
+                  Verified by an 8-thread concurrency test in CI: 1 buyer succeeds, 7 fail with
+                  insufficient-stock, and stock ends at 0.
                 </li>
                 <li>
-                  <strong>Production Packaging:</strong> Stateless JWT + RBAC, OpenAPI 3 / Swagger
-                  UI, multi-stage non-root Docker + <code>docker-compose</code>, and JUnit 5 &amp;
-                  Mockito unit tests.
+                  Strategy-pattern payment gateways, stateless JWT RBAC, multi-stage Docker Compose,
+                  and interactive Swagger UI.
                 </li>
               </ul>
+            </div>
 
-              <div class="project-card-bottom">
-                <ul class="tag-list" aria-label="Cartify technologies">
-                  <li class="tag">Java 25</li>
-                  <li class="tag">Spring Boot 4</li>
-                  <li class="tag">PostgreSQL 17</li>
-                  <li class="tag">Pessimistic Locking</li>
-                  <li class="tag">Strategy Pattern</li>
-                  <li class="tag">Docker</li>
-                  <li class="tag">OpenAPI 3</li>
-                </ul>
-
-                <div class="project-actions">
-                  <a
-                    class="project-link"
-                    href="https://github.com/AK-Elshamy/cartify-ecommerce-backend"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>View Source on GitHub</span>
-                    <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                      <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </a>
-
-                  <a
-                    class="btn btn-sm btn-outline project-docs-btn"
-                    href="https://ak-elshamy.github.io/cartify-ecommerce-backend/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>Live API Docs</span>
-                    <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                      <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </a>
-                </div>
+            <div class="project-footer">
+              <ul class="tag-list" aria-label="Cartify stack">
+                <li class="tag">Java 25</li>
+                <li class="tag">Spring Boot 4</li>
+                <li class="tag">PostgreSQL 17</li>
+                <li class="tag">Docker</li>
+                <li class="tag">OpenAPI 3</li>
+                <li class="tag">GitHub Actions</li>
+              </ul>
+              <div class="project-links">
+                <a class="case-study-link" href="projects/cartify.html">
+                  <span>Read case study</span>
+                  <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a
+                  class="text-link"
+                  href="https://github.com/AK-Elshamy/cartify-ecommerce-backend"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+                <a
+                  class="text-link"
+                  href="https://ak-elshamy.github.io/cartify-ecommerce-backend/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Swagger UI
+                </a>
               </div>
             </div>
           </article>
 
-          <!-- Project 2: WorkFlow -->
+          <!-- 2. PayFlow -->
           <article class="project-card">
-            <div class="project-visual">
-              <img
-                src="assets/project-workflow.png"
-                alt="WorkFlow Task and Team Management API architecture showing JWT and RBAC Security, Kanban Workflow Board, and verified MySQL persistence"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-
-            <div class="project-body">
-              <div class="project-card-top">
-                <div class="project-meta">
-                  <span class="project-badge">Task &amp; Team API</span>
-                  <span class="project-repo mono">workflow-backend</span>
-                </div>
-                <h3 class="project-title">WorkFlow</h3>
-                <p class="project-description">
-                  Task and team management REST API built with Java 25, Spring Boot 4, and MySQL
-                  8—organizing projects, memberships, tasks, and comment threads with strict
-                  role- and ownership-based access control.
-                </p>
+            <div>
+              <div class="project-index">
+                <span>02 / WALLET LEDGER</span>
+                <span class="project-kind">MySQL 8</span>
               </div>
-
-              <ul class="feature-list">
+              <h3 class="project-title">PayFlow</h3>
+              <p class="project-summary">
+                Wallet transfer API built around a double-entry ledger, deadlock-safe wallet
+                locking, and schema-level financial invariants.
+              </p>
+              <ul class="project-points">
                 <li>
-                  <strong>Spring Security (JWT &amp; RBAC):</strong> Stateless authentication with
-                  <code>USER</code> and <code>ADMIN</code> roles plus authorization guards based on
-                  project ownership and membership.
+                  Double-entry ledger: one <code>DEBIT</code> and one <code>CREDIT</code> entry per
+                  completed transfer written in a single <code>saveAll</code>.
                 </li>
                 <li>
-                  <strong>Relational Persistence:</strong> Spring Data JPA &amp; Hibernate modeling
-                  across <code>User</code>, <code>Project</code>, <code>ProjectMember</code>,
-                  <code>Task</code>, and <code>Comment</code> entities.
+                  Both wallets locked with <code>PESSIMISTIC_WRITE</code> in fixed min/max ID order
+                  to avoid deadlocks.
                 </li>
                 <li>
-                  <strong>Automated Testing:</strong> JUnit &amp; Mockito unit tests with JaCoCo
-                  coverage on <code>CommentService</code>.
+                  Cross-currency transfers rejected; failed transfers recorded with a reason without
+                  mutating balances. Schema <code>CHECK</code> and unique constraints guard balances.
                 </li>
               </ul>
+            </div>
 
-              <div class="project-card-bottom">
-                <ul class="tag-list" aria-label="WorkFlow technologies">
-                  <li class="tag">Java 25</li>
-                  <li class="tag">Spring Boot 4</li>
-                  <li class="tag">Spring Security</li>
-                  <li class="tag">JWT &amp; RBAC</li>
-                  <li class="tag">JPA / Hibernate</li>
-                  <li class="tag">MySQL 8</li>
-                  <li class="tag">JUnit &amp; Mockito</li>
-                </ul>
-
+            <div class="project-footer">
+              <ul class="tag-list" aria-label="PayFlow stack">
+                <li class="tag">Java 25</li>
+                <li class="tag">Spring Boot 4</li>
+                <li class="tag">Spring Data JPA</li>
+                <li class="tag">MySQL 8</li>
+                <li class="tag">JUnit</li>
+              </ul>
+              <div class="project-links">
+                <a class="case-study-link" href="projects/payflow.html">
+                  <span>Read case study</span>
+                  <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
                 <a
-                  class="project-link"
+                  class="text-link"
+                  href="https://github.com/AK-Elshamy/payflow-wallet-system"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. WorkFlow -->
+          <article class="project-card">
+            <div>
+              <div class="project-index">
+                <span>03 / ACCESS CONTROL</span>
+                <span class="project-kind">MySQL 8</span>
+              </div>
+              <h3 class="project-title">WorkFlow</h3>
+              <p class="project-summary">
+                Project and task management REST API enforcing membership-based authorization across
+                projects, tasks, assignments, and comments.
+              </p>
+              <ul class="project-points">
+                <li>
+                  Only a project's owner or its members can read the project, its comments, and its
+                  tasks; tasks can only be assigned to members.
+                </li>
+                <li>
+                  Stateless JWT with <code>USER</code> and <code>ADMIN</code> RBAC on a layered
+                  controller, service, and repository design.
+                </li>
+                <li>
+                  15 JUnit and Mockito unit tests covering access-denied, owner, member, and admin
+                  paths, with JaCoCo coverage reporting.
+                </li>
+              </ul>
+            </div>
+
+            <div class="project-footer">
+              <ul class="tag-list" aria-label="WorkFlow stack">
+                <li class="tag">Java 25</li>
+                <li class="tag">Spring Boot 4</li>
+                <li class="tag">Spring Security</li>
+                <li class="tag">Hibernate</li>
+                <li class="tag">MySQL 8</li>
+                <li class="tag">JUnit &amp; JaCoCo</li>
+              </ul>
+              <div class="project-links">
+                <a class="case-study-link" href="projects/workflow.html">
+                  <span>Read case study</span>
+                  <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a
+                  class="text-link"
                   href="https://github.com/AK-Elshamy/workflow-backend"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span>View Source on GitHub</span>
-                  <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: ExpenseTracker REST API -->
-          <article class="project-card">
-            <div class="project-visual">
-              <img
-                src="assets/project-expensetracker.png"
-                alt="ExpenseTracker REST API dashboard visual showing category spending analytics, date-range filters, pagination, and user isolation"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-
-            <div class="project-body">
-              <div class="project-card-top">
-                <div class="project-meta">
-                  <span class="project-badge">Personal Finance API</span>
-                  <span class="project-repo mono">expense-tracker-api</span>
-                </div>
-                <h3 class="project-title">ExpenseTracker REST API</h3>
-                <p class="project-description">
-                  Personal finance and expense tracking backend built with Spring Boot, Spring
-                  Security, JWT, and MySQL—designed for strict per-user data isolation and fast
-                  reporting queries.
-                </p>
-              </div>
-
-              <ul class="feature-list">
-                <li>
-                  <strong>Strict User-Ownership Enforcement:</strong> Every read, update, and delete
-                  operation verifies authenticated user ownership so financial records remain
-                  strictly isolated.
-                </li>
-                <li>
-                  <strong>Paginated Queries &amp; Filtering:</strong> Supports scalable pagination
-                  and flexible date-range filtering for clean frontend transaction tables.
-                </li>
-                <li>
-                  <strong>Category-Level Summaries:</strong> Aggregated spending endpoints grouped
-                  by category for instant budget insights and dashboard charts.
-                </li>
-              </ul>
-
-              <div class="project-card-bottom">
-                <ul class="tag-list" aria-label="ExpenseTracker technologies">
-                  <li class="tag">Java</li>
-                  <li class="tag">Spring Boot</li>
-                  <li class="tag">Spring Security &amp; JWT</li>
-                  <li class="tag">MySQL</li>
-                  <li class="tag">Pagination &amp; Filtering</li>
-                  <li class="tag">REST API</li>
-                </ul>
-
-                <a
-                  class="project-link"
-                  href="https://github.com/AK-Elshamy/expense-tracker-api"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>View Source on GitHub</span>
-                  <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 4: Open-Source Contribution -->
-          <article class="project-card">
-            <div class="project-visual project-visual-svg" aria-hidden="true">
-              <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="640" height="360" fill="#F6F9FC"/>
-                <pattern id="inbox-dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1.1" fill="#CBD5E1" fill-opacity="0.65"/>
-                </pattern>
-                <rect width="640" height="360" fill="url(#inbox-dots)"/>
-
-                <!-- Left Card: Broker / Event -->
-                <rect x="34" y="102" width="152" height="156" rx="14" fill="#FFFFFF" stroke="#E3E8EE" stroke-width="1.5"/>
-                <rect x="52" y="122" width="38" height="38" rx="10" fill="#635BFF" fill-opacity="0.1"/>
-                <path d="M64 141H78M78 141L73 136M78 141L73 146" stroke="#635BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <text x="52" y="182" fill="#0A2540" font-family="Inter, sans-serif" font-size="14" font-weight="700">Order Events</text>
-                <rect x="52" y="196" width="112" height="22" rx="6" fill="#F6F9FC" stroke="#E3E8EE"/>
-                <text x="61" y="211" fill="#425466" font-family="JetBrains Mono, monospace" font-size="10.5">Kafka / RabbitMQ</text>
-                <rect x="52" y="226" width="84" height="18" rx="9" fill="#00A67E" fill-opacity="0.12"/>
-                <text x="62" y="238.5" fill="#007A5E" font-family="JetBrains Mono, monospace" font-size="10">Idempotent</text>
-
-                <!-- Arrow 1 -->
-                <path d="M186 180H228" stroke="#635BFF" stroke-width="2" stroke-linecap="round"/>
-                <path d="M222 174L229 180L222 186" stroke="#635BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                <!-- Center Card: Transactional Inbox -->
-                <rect x="234" y="72" width="184" height="216" rx="14" fill="#FFFFFF" stroke="#635BFF" stroke-opacity="0.35" stroke-width="1.5"/>
-                <rect x="252" y="92" width="40" height="40" rx="10" fill="#635BFF" fill-opacity="0.12"/>
-                <ellipse cx="272" cy="105" rx="10" ry="4" stroke="#635BFF" stroke-width="1.8"/>
-                <path d="M262 105V119C262 121.2 266.5 123 272 123C277.5 123 282 121.2 282 119V105" stroke="#635BFF" stroke-width="1.8"/>
-                <text x="252" y="156" fill="#0A2540" font-family="Inter, sans-serif" font-size="15" font-weight="700">Transactional Inbox</text>
-                <text x="252" y="175" fill="#697386" font-family="JetBrains Mono, monospace" font-size="10.5">Liquibase Migrations</text>
-
-                <rect x="252" y="192" width="148" height="26" rx="6" fill="#F6F9FC" stroke="#E3E8EE"/>
-                <circle cx="265" cy="205" r="3.5" fill="#635BFF"/>
-                <text x="275" y="209" fill="#0A2540" font-family="JetBrains Mono, monospace" font-size="10.5">tx_inbox_events</text>
-
-                <rect x="252" y="226" width="148" height="26" rx="6" fill="#F6F9FC" stroke="#E3E8EE"/>
-                <circle cx="265" cy="239" r="3.5" fill="#00A67E"/>
-                <text x="275" y="243" fill="#0A2540" font-family="JetBrains Mono, monospace" font-size="10.5">cancel_guard_check</text>
-
-                <!-- Arrow 2 -->
-                <path d="M418 180H454" stroke="#635BFF" stroke-width="2" stroke-linecap="round"/>
-                <path d="M448 174L455 180L448 186" stroke="#635BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                <!-- Right Card: Notification Guard -->
-                <rect x="460" y="102" width="146" height="156" rx="14" fill="#FFFFFF" stroke="#E3E8EE" stroke-width="1.5"/>
-                <rect x="478" y="122" width="38" height="38" rx="10" fill="#00A67E" fill-opacity="0.12"/>
-                <path d="M490 141L495 146L505 136" stroke="#00A67E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <text x="478" y="182" fill="#0A2540" font-family="Inter, sans-serif" font-size="14" font-weight="700">Reliable Flow</text>
-                <text x="478" y="201" fill="#425466" font-family="Inter, sans-serif" font-size="11.5">Early Cancellation</text>
-                <text x="478" y="218" fill="#425466" font-family="Inter, sans-serif" font-size="11.5">Integration Tests</text>
-                <rect x="478" y="230" width="94" height="18" rx="9" fill="#635BFF" fill-opacity="0.1"/>
-                <text x="488" y="242.5" fill="#635BFF" font-family="JetBrains Mono, monospace" font-size="10">Open Source PR</text>
-              </svg>
-            </div>
-
-            <div class="project-body">
-              <div class="project-card-top">
-                <div class="project-meta">
-                  <span class="project-badge project-badge-oss">Open-Source Contribution</span>
-                  <span class="project-repo mono">spring-transactional-inbox</span>
-                </div>
-                <h3 class="project-title">spring-transactional-inbox</h3>
-                <p class="project-description">
-                  Opened a pull request to an open-source Spring Boot library implementing the
-                  Transactional Inbox pattern for Kafka and RabbitMQ (under review).
-                </p>
-              </div>
-
-              <ul class="feature-list">
-                <li>
-                  <strong>Early Order Cancellation Flows:</strong> Added cancellation-state guards
-                  so confirmation notifications are cleanly skipped when an order is already
-                  cancelled.
-                </li>
-                <li>
-                  <strong>Liquibase &amp; Integration Testing:</strong> Authored versioned Liquibase
-                  schema migrations alongside automated integration tests to verify end-to-end
-                  behavior.
-                </li>
-              </ul>
-
-              <div class="project-card-bottom">
-                <ul class="tag-list" aria-label="spring-transactional-inbox technologies">
-                  <li class="tag">Spring Boot</li>
-                  <li class="tag">Transactional Inbox</li>
-                  <li class="tag">Liquibase</li>
-                  <li class="tag">Integration Tests</li>
-                  <li class="tag">Kafka / RabbitMQ</li>
-                  <li class="tag">Open Source</li>
-                </ul>
-
-                <a
-                  class="project-link"
-                  href="https://github.com/dmitriy-iliyov/spring-transactional-inbox/pull/102"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>View Pull Request on GitHub</span>
-                  <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
+                  GitHub
                 </a>
               </div>
             </div>
@@ -587,333 +405,242 @@
       </div>
     </section>
 
-    <!-- Freelance Services Section -->
-    <section class="section" id="services" aria-labelledby="services-title">
+    <!-- Section 02: How I Think About Backend Engineering -->
+    <section class="section" id="principles" aria-labelledby="principles-title">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">02 / Freelance Services</p>
-          <h2 id="services-title" class="section-title">Scoped Backend Deliverables</h2>
+          <p class="eyebrow">02 / Engineering Approach</p>
+          <h2 id="principles-title" class="section-title">How I Think About Backend Engineering</h2>
           <p class="section-subtitle">
-            Clear, fixed-scope Java &amp; Spring Boot deliverables built for founders, agencies, and
-            frontend teams who need a dependable backend handed over cleanly.
+            Five habits I apply when designing relational backends, each tied to a concrete decision
+            in my codebases.
           </p>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M8 9L4 12L8 15M16 9L20 12L16 15M13.5 6L10.5 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+        <ol class="principles-list">
+          <li class="principle-row">
+            <span class="principle-num">01</span>
+            <div>
+              <h3 class="principle-title">Enforce invariants in the database, not only in Java</h3>
+              <p class="principle-desc">
+                Application checks can race under concurrent requests; schema constraints remain the
+                final guard against corrupt state.
+              </p>
             </div>
-            <h3 class="service-title">REST API Development</h3>
-            <p class="service-description">
-              Custom, well-documented Spring Boot APIs with clean validation, pagination, global
-              exception handling, and interactive OpenAPI/Swagger specs.
-            </p>
-            <ul class="deliverable-list">
-              <li>Clean DTO contracts &amp; Jakarta Bean Validation</li>
-              <li>Pagination, filtering, sorting &amp; consistent JSON errors</li>
-              <li>Interactive OpenAPI 3 / Swagger UI ready for frontend devs</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M12 3L5 6V11.5C5 16.05 7.98 20.22 12 21.5C16.02 20.22 19 16.05 19 11.5V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M9.5 12L11.2 13.7L14.8 10.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="service-title">Authentication &amp; RBAC Security</h3>
-            <p class="service-description">
-              Stateless JWT authentication, role-based access control, and resource-ownership
-              endpoint protection built with Spring Security best practices.
-            </p>
-            <ul class="deliverable-list">
-              <li>Stateless JWT filter chain &amp; secure password hashing</li>
-              <li>Role-based &amp; per-user ownership authorization guards</li>
-              <li>Webhook signature verification &amp; hardened routes</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <ellipse cx="12" cy="6" rx="7.5" ry="3" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M4.5 6V12C4.5 13.66 7.86 15 12 15C16.14 15 19.5 13.66 19.5 12V6" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M4.5 12V18C4.5 19.66 7.86 21 12 21C16.14 21 19.5 19.66 19.5 18V12" stroke="currentColor" stroke-width="1.8"/>
-              </svg>
-            </div>
-            <h3 class="service-title">Database Design &amp; Optimization</h3>
-            <p class="service-description">
-              Relational schema modeling for PostgreSQL &amp; MySQL, JPA/Hibernate query tuning,
-              indexing, Liquibase migrations, and ACID transaction safety.
-            </p>
-            <ul class="deliverable-list">
-              <li>Normalized 3NF schemas &amp; versioned Liquibase migrations</li>
-              <li>N+1 query prevention via <code>@EntityGraph</code> &amp; DTO projections</li>
-              <li>Row-level locking &amp; database-enforced idempotency</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="service-title">Dockerization &amp; CI/CD</h3>
-            <p class="service-description">
-              Multi-stage Dockerfiles, health-checked <code>docker-compose</code> environments, and
-              GitHub Actions CI workflows for zero-friction deployment.
-            </p>
-            <ul class="deliverable-list">
-              <li>Lean multi-stage Docker images running as non-root users</li>
-              <li>One-command local/staging stacks with persistent volumes</li>
-              <li>Automated Maven test &amp; build pipelines in GitHub Actions</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- How We Work (3-Step Delivery Process) -->
-    <section class="section section-alt" id="process" aria-labelledby="process-title">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">03 / How We Work</p>
-          <h2 id="process-title" class="section-title">Predictable 3-Step Delivery Process</h2>
-          <p class="section-subtitle">
-            A transparent workflow designed so both technical leads and non-technical founders always
-            know what is being built and how it will be handed over.
-          </p>
-        </div>
-
-        <ol class="process-grid">
-          <li class="process-step">
-            <div class="process-step-header">
-              <span class="step-number mono">01</span>
-              <span class="step-tag">Blueprint</span>
-            </div>
-            <h3 class="process-title">API Contract &amp; Schema Design</h3>
-            <p class="process-description">
-              We align on requirements, entity relationships, PostgreSQL/MySQL schema design, and
-              REST endpoint contracts before writing application code—eliminating costly rework.
+            <p class="principle-example">
+              <strong>In Cartify &amp; PayFlow:</strong> Cartify enforces payment idempotency with a
+              <code>UNIQUE</code> column on <code>idempotency_key</code> rather than a pre-check;
+              PayFlow enforces non-negative balances, positive amounts, supported currencies via
+              <code>CHECK</code> constraints, and uniqueness on <code>(transfer_id, entry_type)</code>.
             </p>
           </li>
 
-          <li class="process-step">
-            <div class="process-step-header">
-              <span class="step-number mono">02</span>
-              <span class="step-tag">Build &amp; Verify</span>
+          <li class="principle-row">
+            <span class="principle-num">02</span>
+            <div>
+              <h3 class="principle-title">Acquire locks in a deterministic order</h3>
+              <p class="principle-desc">
+                Row-level locks prevent lost updates, but locking multiple rows in arbitrary order
+                introduces deadlocks.
+              </p>
             </div>
-            <h3 class="process-title">Iterative Development &amp; Unit Testing</h3>
-            <p class="process-description">
-              I implement clean layered Spring Boot services, JWT &amp; RBAC security, and edge-case
-              safeguards backed by automated JUnit 5 &amp; Mockito tests with regular Git updates.
+            <p class="principle-example">
+              <strong>In Cartify &amp; PayFlow:</strong> Cartify sorts cart items by product ID
+              before taking <code>SELECT ... FOR UPDATE</code> locks on product rows; PayFlow locks
+              source and destination wallets in fixed <code>min(id)</code> / <code>max(id)</code>
+              order with <code>PESSIMISTIC_WRITE</code>.
             </p>
           </li>
 
-          <li class="process-step">
-            <div class="process-step-header">
-              <span class="step-number mono">03</span>
-              <span class="step-tag">Handover</span>
+          <li class="principle-row">
+            <span class="principle-num">03</span>
+            <div>
+              <h3 class="principle-title">Keep financial state changes auditable—even on failure</h3>
+              <p class="principle-desc">
+                Mutating a balance column without a ledger or dropping failed attempts makes
+                reconciliation impossible.
+              </p>
             </div>
-            <h3 class="process-title">Dockerized Handover &amp; Swagger Docs</h3>
-            <p class="process-description">
-              You receive a clean Git repository, interactive Swagger/OpenAPI 3 documentation for
-              instant frontend integration, and a one-command <code>docker compose up</code> setup.
+            <p class="principle-example">
+              <strong>In PayFlow:</strong> Every completed transfer writes exactly one
+              <code>DEBIT</code> and one <code>CREDIT</code> ledger entry in a single
+              <code>saveAll</code>, while cross-currency or invalid transfers are recorded with a
+              failure reason without touching wallet balances.
+            </p>
+          </li>
+
+          <li class="principle-row">
+            <span class="principle-num">04</span>
+            <div>
+              <h3 class="principle-title">Test the failure and access-denied paths</h3>
+              <p class="principle-desc">
+                Happy-path tests rarely catch race conditions or authorization leaks; the edge cases
+                need explicit verification.
+              </p>
+            </div>
+            <p class="principle-example">
+              <strong>In Cartify &amp; WorkFlow:</strong> Cartify runs an 8-thread concurrency test
+              in GitHub Actions against PostgreSQL 17 verifying 1 success and 7 insufficient-stock
+              failures; WorkFlow runs 15 JUnit and Mockito tests explicitly covering access-denied,
+              owner, member, and admin paths.
+            </p>
+          </li>
+
+          <li class="principle-row">
+            <span class="principle-num">05</span>
+            <div>
+              <h3 class="principle-title">State known limits plainly</h3>
+              <p class="principle-desc">
+                Every backend design has trade-offs and unfinished edges; naming them shows you
+                understand where the system breaks.
+              </p>
+            </div>
+            <p class="principle-example">
+              <strong>Across all three projects:</strong> I document that Cartify surfaces a 500 on
+              simultaneous duplicate idempotency keys, PayFlow is single-database without transfer
+              idempotency keys or lock timeout tuning, and WorkFlow has uneven transaction boundaries
+              and relies on open-session-in-view for lazy loading.
             </p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- Client FAQ Accordion -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
+    <!-- Section 03: Engineering Journey Timeline -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">04 / Client FAQ</p>
-          <h2 id="faq-title" class="section-title">Common Questions Before Hiring</h2>
+          <p class="eyebrow">03 / Progression</p>
+          <h2 id="journey-title" class="section-title">Engineering Journey</h2>
           <p class="section-subtitle">
-            Straightforward answers about documentation, deployment, security, and project handover.
+            How my backend focus developed from core Java and competitive programming to
+            transactional Spring Boot services.
           </p>
         </div>
 
-        <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Do you provide API documentation for frontend integration?</span>
-              <svg class="faq-chevron icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="faq-panel" hidden>
-              <p>
-                Yes. Every REST API includes interactive <strong>OpenAPI 3 / Swagger UI</strong>
-                documentation with pre-configured JWT Bearer authorization, request/response DTO
-                schemas, and HTTP status codes so your frontend or mobile developer can integrate
-                immediately without guesswork.
-              </p>
-            </div>
-          </div>
+        <ol class="timeline">
+          <li class="timeline-step">
+            <span class="timeline-phase">Stage 01</span>
+            <h3 class="timeline-title">Java &amp; OOP Foundations</h3>
+            <p class="timeline-body">
+              Built fundamentals in Java, object-oriented design, data structures, and algorithmic
+              problem solving—reaching 61st place at ECPC 2024, Codeforces Specialist (max rating
+              1564), and 300+ LeetCode problems solved.
+            </p>
+          </li>
 
-          <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Can you deploy or Dockerize the backend for my server?</span>
-              <svg class="faq-chevron icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="faq-panel" hidden>
-              <p>
-                Yes. I package backends with lean multi-stage Dockerfiles (running under a non-root
-                user) and health-checked <code>docker-compose.yml</code> files for PostgreSQL or
-                MySQL, along with environment-variable templates and GitHub Actions CI workflows so
-                the stack boots cleanly on any VPS or cloud host.
-              </p>
-            </div>
-          </div>
+          <li class="timeline-step">
+            <span class="timeline-phase">Stage 02</span>
+            <h3 class="timeline-title">Spring Boot Development</h3>
+            <p class="timeline-body">
+              Moved into layered REST API design with Spring Boot, Spring Data JPA, and Hibernate,
+              modeling relational schemas in PostgreSQL and MySQL with clean controller, service,
+              and repository boundaries.
+            </p>
+          </li>
 
-          <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>How do you handle database migrations and security?</span>
-              <svg class="faq-chevron icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="faq-panel" hidden>
-              <p>
-                Schema changes are managed safely using versioned migrations (such as Liquibase)
-                rather than destructive auto-DDL in production. On the security side, I use
-                Spring Security with stateless JWT tokens, BCrypt password hashing, role-based
-                access control (RBAC), and strict resource-ownership checks.
-              </p>
-            </div>
-          </div>
+          <li class="timeline-step">
+            <span class="timeline-phase">Stage 03</span>
+            <h3 class="timeline-title">Backend Security</h3>
+            <p class="timeline-body">
+              Implemented stateless JWT authentication, Spring Security filter chains, role-based
+              access control (<code>USER</code> / <code>ADMIN</code>), and membership-based resource
+              authorization in WorkFlow and Cartify.
+            </p>
+          </li>
 
-          <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>How do you ensure code quality and prevent regressions?</span>
-              <svg class="faq-chevron icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="faq-panel" hidden>
-              <p>
-                Core business logic is isolated behind clean layered architecture and covered by
-                automated <strong>JUnit 5, Mockito, and AssertJ</strong> tests (with JaCoCo coverage
-                reporting where needed). Critical operations like stock updates or payment webhooks
-                are protected with ACID transactions, pessimistic locking, and idempotency keys.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>What do you need from me to get started?</span>
-              <svg class="faq-chevron icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="faq-panel" hidden>
-              <p>
-                A brief summary of your product features, user roles, any existing frontend screens
-                or database notes, and your target timeline. Even if you only have a high-level
-                idea, I will translate it into a concrete API &amp; database blueprint in Step 1.
-              </p>
-            </div>
-          </div>
-        </div>
+          <li class="timeline-step">
+            <span class="timeline-phase">Stage 04</span>
+            <h3 class="timeline-title">Advanced Backend Engineering</h3>
+            <p class="timeline-body">
+              Focused on transactions, pessimistic row locking, deadlock-safe lock ordering,
+              database-level idempotency, double-entry ledgers, multi-stage Docker builds, and CI
+              testing against PostgreSQL 17 in GitHub Actions.
+            </p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- About & Core Stack Section -->
-    <section class="section section-alt" id="about" aria-labelledby="about-title">
+    <!-- Section 04: About, Credentials & Technical Stack -->
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">05 / About &amp; Core Stack</p>
-          <h2 id="about-title" class="section-title">Engineering Foundations</h2>
+          <p class="eyebrow">04 / Background</p>
+          <h2 id="about-title" class="section-title">About &amp; Technical Stack</h2>
         </div>
 
         <div class="about-grid">
-          <div class="about-bio-card">
-            <h3 class="card-heading">About Ahmed Elshamy</h3>
+          <div class="panel">
+            <h3 class="panel-heading">Ahmed Elshamy</h3>
             <p>
-              I am a 4th-year Information Systems student at <strong>Benha University</strong>
-              (Faculty of Computers &amp; Artificial Intelligence), specializing in Java backend
-              architecture, clean API design, and algorithmic problem solving
-              (<strong>Codeforces</strong> / <strong>LeetCode</strong>).
+              I am a final-year B.Sc. Information Systems student at <strong>Benha University</strong>,
+              Faculty of Computers and Artificial Intelligence, graduating in <strong>June 2027</strong>.
+              My focus is Java and Spring Boot backend development.
             </p>
             <p>
-              I focus on building backend systems that remain dependable under real-world edge
-              cases—preventing race conditions, enforcing strict user-ownership and RBAC security
-              boundaries, modeling clean relational schemas, and backing services with automated
-              tests.
+              I have no paid work experience yet—my engineering proof is in the three open-source
+              backend codebases above, my test suites, and my competitive programming background.
+              I am based in <strong>Cairo</strong>, willing to relocate, and open to backend
+              internships and junior Java backend roles.
             </p>
 
-            <div class="education-box">
-              <div class="education-meta">
-                <span class="education-label">Education</span>
-                <span class="education-period mono">4th Year · B.Sc.</span>
-              </div>
-              <p class="education-school">Benha University</p>
-              <p class="education-faculty">
-                Faculty of Computers &amp; Artificial Intelligence — Information Systems
-              </p>
-            </div>
-
-            <p class="availability-note">
-              <span class="availability-dot" aria-hidden="true"></span>
-              <span>Available for freelance projects now, and open to full-time roles from September 2027.</span>
-            </p>
+            <ul class="credentials-list" aria-label="Verified credentials">
+              <li class="credential-item">
+                <span class="credential-value">61st Place</span>
+                <span class="credential-label">ECPC 2024 (Egyptian Collegiate Programming Contest)</span>
+              </li>
+              <li class="credential-item">
+                <span class="credential-value">1564 Max Rating</span>
+                <span class="credential-label">Codeforces Specialist</span>
+              </li>
+              <li class="credential-item">
+                <span class="credential-value">300+ Solved</span>
+                <span class="credential-label">LeetCode algorithmic problems</span>
+              </li>
+              <li class="credential-item">
+                <span class="credential-value">Upper-Intermediate</span>
+                <span class="credential-label">English proficiency</span>
+              </li>
+            </ul>
           </div>
 
-          <div class="stack-card">
-            <h3 class="card-heading">Core Technical Stack</h3>
+          <div class="panel">
+            <h3 class="panel-heading">Core Stack</h3>
 
             <div class="stack-group">
-              <h4 class="stack-group-title">Backend</h4>
-              <ul class="pill-list">
-                <li class="pill">Java 25</li>
-                <li class="pill">Spring Boot 4</li>
-                <li class="pill">Spring Security</li>
-                <li class="pill">JWT &amp; RBAC</li>
-                <li class="pill">REST APIs</li>
-                <li class="pill">Spring Data JPA</li>
-                <li class="pill">Hibernate</li>
-                <li class="pill">Jakarta Validation</li>
-                <li class="pill">OpenAPI 3 / Swagger</li>
+              <h4 class="stack-group-title">Backend &amp; Security</h4>
+              <ul class="tag-list">
+                <li class="tag">Java 25</li>
+                <li class="tag">Spring Boot 4</li>
+                <li class="tag">Spring Security (JWT &amp; RBAC)</li>
+                <li class="tag">Spring Data JPA</li>
+                <li class="tag">Hibernate</li>
+                <li class="tag">REST APIs</li>
+                <li class="tag">OpenAPI 3 / Swagger</li>
               </ul>
             </div>
 
             <div class="stack-group">
-              <h4 class="stack-group-title">Databases</h4>
-              <ul class="pill-list">
-                <li class="pill">PostgreSQL</li>
-                <li class="pill">MySQL</li>
-                <li class="pill">Liquibase</li>
-                <li class="pill">Relational Modeling (3NF)</li>
-                <li class="pill">ACID Transactions</li>
-                <li class="pill">Pessimistic Locking</li>
-                <li class="pill">Query Optimization</li>
+              <h4 class="stack-group-title">Databases &amp; Integrity</h4>
+              <ul class="tag-list">
+                <li class="tag">PostgreSQL 17</li>
+                <li class="tag">MySQL 8</li>
+                <li class="tag">Pessimistic Locking (FOR UPDATE)</li>
+                <li class="tag">Schema CHECK &amp; UNIQUE Constraints</li>
+                <li class="tag">Double-Entry Ledgers</li>
               </ul>
             </div>
 
             <div class="stack-group">
-              <h4 class="stack-group-title">DevOps &amp; Testing</h4>
-              <ul class="pill-list">
-                <li class="pill">Docker</li>
-                <li class="pill">Docker Compose</li>
-                <li class="pill">GitHub Actions</li>
-                <li class="pill">Maven</li>
-                <li class="pill">JUnit 5</li>
-                <li class="pill">Mockito</li>
-                <li class="pill">AssertJ</li>
-                <li class="pill">JaCoCo</li>
-                <li class="pill">Git &amp; GitHub</li>
+              <h4 class="stack-group-title">Testing &amp; Delivery</h4>
+              <ul class="tag-list">
+                <li class="tag">JUnit 5</li>
+                <li class="tag">Mockito</li>
+                <li class="tag">JaCoCo</li>
+                <li class="tag">Docker &amp; Docker Compose</li>
+                <li class="tag">GitHub Actions CI</li>
+                <li class="tag">Maven</li>
               </ul>
             </div>
           </div>
@@ -921,22 +648,43 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Compact Scoped Freelance Note (intentionally smaller than Projects) -->
+    <section class="section-compact" aria-labelledby="freelance-title">
+      <div class="container">
+        <div class="freelance-strip">
+          <div>
+            <p class="eyebrow">05 / Availability</p>
+            <h2 id="freelance-title" class="freelance-strip-title">
+              Internships, Junior Roles &amp; Scoped Backend Tasks
+            </h2>
+            <p class="freelance-strip-desc">
+              My primary focus is joining a backend engineering team for an internship or junior
+              Java role. Alongside university, I can take on small, well-scoped Spring Boot tasks
+              directly matching what I have built and tested:
+            </p>
+          </div>
+          <ul class="scope-list">
+            <li>Spring Boot REST API endpoints &amp; validation</li>
+            <li>Stateless JWT &amp; role/membership authorization</li>
+            <li>PostgreSQL / MySQL schema &amp; JPA modeling</li>
+            <li>JUnit / Mockito tests &amp; Docker Compose setups</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Contact -->
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact-card">
-          <div class="contact-copy">
+        <div class="contact-box">
+          <div>
             <p class="eyebrow">06 / Contact</p>
             <h2 id="contact-title" class="contact-title">
-              Ready to build a reliable Java &amp; Spring Boot backend?
+              Hiring for a Java backend internship or junior role?
             </h2>
-            <p class="contact-subtitle">
-              Send over your project scope, target timeline, or API requirements. I respond quickly
-              with clear technical next steps.
-            </p>
-            <p class="availability-note availability-note-contact">
-              <span class="availability-dot" aria-hidden="true"></span>
-              <span>Available for freelance projects now, and open to full-time roles from September 2027.</span>
+            <p class="contact-copy">
+              Final-year Information Systems student graduating June 2027, open to backend
+              internships and junior roles. Based in Cairo and willing to relocate.
             </p>
           </div>
 
@@ -944,45 +692,43 @@
             <div class="email-copy-box">
               <span class="email-address mono" id="email-text">eng.aalshami@gmail.com</span>
               <button
-                class="btn btn-primary btn-copy"
+                class="btn btn-sm btn-primary btn-copy"
                 id="copy-email-btn"
                 type="button"
                 data-email="eng.aalshami@gmail.com"
               >
-                <svg class="icon-sm copy-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <rect x="7" y="7" width="9" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
-                  <path d="M13 7V5.2C13 4.21 12.19 3.4 11.2 3.4H5.8C4.81 3.4 4 4.21 4 5.2V11.8C4 12.79 4.81 13.6 5.8 13.6H7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                </svg>
                 <span class="copy-label">Copy Email</span>
               </button>
             </div>
             <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
 
             <div class="contact-links">
-              <a class="btn btn-secondary" href="mailto:eng.aalshami@gmail.com">
-                Send Email Directly
+              <a class="btn btn-sm btn-outline" href="mailto:eng.aalshami@gmail.com">
+                Send Email
               </a>
               <a
-                class="btn btn-outline"
-                href="https://www.linkedin.com/in/a-elshamy"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-              <a
-                class="btn btn-outline"
+                class="btn btn-sm btn-outline"
                 href="https://github.com/AK-Elshamy"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 GitHub
-                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+              </a>
+              <a
+                class="btn btn-sm btn-outline"
+                href="https://www.linkedin.com/in/a-elshamy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a
+                class="btn btn-sm btn-outline"
+                href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download CV
               </a>
             </div>
           </div>
@@ -991,19 +737,16 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark brand-mark-sm" aria-hidden="true">AE</span>
-        <span class="footer-copy">&copy; <span id="year">2026</span> Ahmed Elshamy. All rights reserved.</span>
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>&copy; <span id="year">2026</span> Ahmed Elshamy</span>
       </div>
-
       <div class="footer-links">
         <a href="#projects">Projects</a>
-        <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#faq">FAQ</a>
+        <a href="#principles">Principles</a>
+        <a href="#journey">Journey</a>
         <a href="#about">About</a>
         <a href="https://github.com/AK-Elshamy" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/a-elshamy" target="_blank" rel="noopener noreferrer">LinkedIn</a>

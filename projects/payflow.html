@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayFlow Case Study — Ahmed Elshamy</title>
+  <meta
+    name="description"
+    content="PayFlow backend case study: Spring Boot wallet transfer API with double-entry ledger, deadlock-safe min/max PESSIMISTIC_WRITE wallet locking, and MySQL 8 CHECK and UNIQUE constraints."
+  />
+  <link rel="canonical" href="https://ak-elshamy.github.io/projects/payflow.html" />
+
+  <meta property="og:title" content="PayFlow — Spring Boot Wallet Transfer API Case Study" />
+  <meta
+    property="og:description"
+    content="Double-entry ledger, deadlock-safe min/max ID wallet locking with PESSIMISTIC_WRITE, failed-transfer audit records, and MySQL 8 schema constraints."
+  />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ak-elshamy.github.io/projects/payflow.html" />
+  <meta property="og:image" content="https://ak-elshamy.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Ahmed Elshamy home">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Ahmed Elshamy</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="../index.html#projects">Projects</a></li>
+          <li><a class="nav-link" href="../index.html#principles">Principles</a></li>
+          <li><a class="nav-link" href="../index.html#journey">Journey</a></li>
+          <li><a class="nav-link" href="../index.html#about">About</a></li>
+          <li><a class="nav-link" href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="btn btn-sm btn-outline"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Download CV</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link" href="../index.html#projects">Projects</a>
+        <a class="mobile-nav-link" href="../index.html#principles">Principles</a>
+        <a class="mobile-nav-link" href="../index.html#journey">Journey</a>
+        <a class="mobile-nav-link" href="../index.html#about">About</a>
+        <a class="mobile-nav-link" href="../index.html#contact">Contact</a>
+        <a
+          class="btn btn-primary mobile-cv-btn"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-scrim" id="mobile-nav-scrim" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <section class="case-header">
+      <div class="container container-narrow">
+        <a class="breadcrumb" href="../index.html#projects">← Back to Projects</a>
+        <p class="eyebrow">Case Study 02 / Wallet Transfer API</p>
+        <h1 class="case-title">PayFlow</h1>
+        <p class="case-lead">
+          A Spring Boot wallet transfer API designed around a double-entry ledger, deadlock-safe
+          pessimistic wallet locking, auditable failure records, and MySQL 8 schema constraints.
+        </p>
+
+        <div class="case-actions">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/AK-Elshamy/payflow-wallet-system"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Repository on GitHub
+          </a>
+        </div>
+
+        <ul class="tag-list" aria-label="PayFlow technology stack">
+          <li class="tag">Java 25</li>
+          <li class="tag">Spring Boot 4</li>
+          <li class="tag">Spring Data JPA</li>
+          <li class="tag">MySQL 8</li>
+          <li class="tag">JUnit</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">01 / The Problem</p>
+        <h2>Wallet transfers deadlock, drift, or lose audit history if treated as plain balance updates</h2>
+        <p>
+          Moving money between two accounts inside a relational database introduces three failure
+          modes that naive balance updates miss:
+        </p>
+        <ul>
+          <li>
+            <strong>Deadlocks on opposing transfers:</strong> Wallet A transferring to Wallet B at
+            the same time Wallet B transfers to Wallet A will deadlock if each transaction locks
+            its source wallet first.
+          </li>
+          <li>
+            <strong>Unverifiable balances:</strong> Updating balance columns directly without
+            ledger rows makes it impossible to reconcile how a balance reached its current value.
+          </li>
+          <li>
+            <strong>Silent invalid states:</strong> Negative balances, zero or negative transfer
+            amounts, cross-currency transfers, or duplicate debit/credit rows can corrupt the
+            ledger if only checked in Java.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">02 / Architecture</p>
+        <h2>Transactional transfer service backed by a double-entry ledger and schema constraints</h2>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Design</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Wallet Locking</strong></td>
+              <td>Both source and destination wallets are locked with <code>PESSIMISTIC_WRITE</code> in fixed <code>min(id)</code> then <code>max(id)</code> order.</td>
+            </tr>
+            <tr>
+              <td><strong>Double-Entry Ledger</strong></td>
+              <td>Every completed transfer writes exactly one <code>DEBIT</code> entry and one <code>CREDIT</code> entry in a single <code>saveAll</code> call.</td>
+            </tr>
+            <tr>
+              <td><strong>Failure Recording</strong></td>
+              <td>Cross-currency transfers and invalid transfers are rejected and recorded with a failure reason instead of mutating wallet balances.</td>
+            </tr>
+            <tr>
+              <td><strong>MySQL 8 Schema Guards</strong></td>
+              <td><code>CHECK</code> constraints enforce non-negative balances, positive amounts, and supported currencies; a unique <code>(transfer_id, entry_type)</code> constraint prevents duplicate debit or credit rows.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow">
+        <p class="eyebrow">03 / Engineering Decisions</p>
+        <h2>Why these choices—and what the alternatives were</h2>
+
+        <div class="decision-grid">
+          <article class="decision-card">
+            <h3>1. Fixed min/max wallet ID lock ordering with PESSIMISTIC_WRITE</h3>
+            <div class="decision-meta">
+              <div>
+                <span class="decision-col-label">Why this choice</span>
+                <p>
+                  Locking the lower wallet ID first and the higher wallet ID second guarantees a
+                  strict global lock order across all concurrent transfers, eliminating circular
+                  waits between opposing transfers (A → B and B → A).
+                </p>
+              </div>
+              <div>
+                <span class="decision-col-label">Alternative considered</span>
+                <p>
+                  Locking source-then-destination is simpler to read but deadlocks under opposing
+                  concurrent transfers, forcing database deadlock detection and transaction rollbacks.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <h3>2. Double-entry ledger + recording failed transfers with a reason</h3>
+            <div class="decision-meta">
+              <div>
+                <span class="decision-col-label">Why this choice</span>
+                <p>
+                  Writing one <code>DEBIT</code> and one <code>CREDIT</code> row in a single
+                  <code>saveAll</code> makes every completed balance change traceable, while
+                  persisting failed transfers (such as cross-currency rejections) preserves an audit
+                  trail without touching balances.
+                </p>
+              </div>
+              <div>
+                <span class="decision-col-label">Alternative considered</span>
+                <p>
+                  Updating only a <code>balance</code> column and throwing an exception on failure
+                  leaves no ledger history and no record of why a transfer was rejected.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <h3>3. Schema-level CHECK constraints and unique (transfer_id, entry_type)</h3>
+            <div class="decision-meta">
+              <div>
+                <span class="decision-col-label">Why this choice</span>
+                <p>
+                  Enforcing non-negative balances, positive amounts, supported currencies, and
+                  ledger-entry uniqueness in MySQL 8 ensures that even a bug in a future service
+                  method cannot write an invalid balance or double-debit a transfer.
+                </p>
+              </div>
+              <div>
+                <span class="decision-col-label">Alternative considered</span>
+                <p>
+                  Relying exclusively on Bean Validation or service-layer <code>if</code> checks
+                  leaves the database unprotected against direct writes or missed code paths.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="limit-callout">
+          <p class="limit-callout-title">Known Limits</p>
+          <ul>
+            <li>Single database only—no distributed lock across multiple database shards or nodes.</li>
+            <li>No lock timeout tuning configured on pessimistic wallet queries.</li>
+            <li>No idempotency key on transfer requests yet.</li>
+            <li>Test coverage currently consists of a single context-load test rather than integration or concurrency tests.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">04 / Testing</p>
+        <h2>Current test coverage stated honestly</h2>
+        <p>
+          PayFlow currently includes <strong>one JUnit context-load test</strong> verifying that the
+          Spring Boot application context boots cleanly. Full integration tests and multi-threaded
+          transfer concurrency tests against MySQL 8 are not implemented yet and remain the main
+          gap in this repository.
+        </p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">05 / How to Run It</p>
+        <h2>Run against a MySQL 8 container and Maven</h2>
+        <p>
+          This repository does not ship a <code>docker-compose.yml</code> or Swagger UI yet. To run
+          it locally, start a MySQL 8 container (or local MySQL 8 instance), configure the
+          datasource properties, and run the Spring Boot application:
+        </p>
+        <pre class="code-block"><code># 1. Clone the repository
+git clone https://github.com/AK-Elshamy/payflow-wallet-system.git
+cd payflow-wallet-system
+
+# 2. Start MySQL 8 via Docker (if not installed locally)
+docker run --name payflow-mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=payflow -p 3306:3306 -d mysql:8
+
+# 3. Run the application or test suite
+./mvnw spring-boot:run
+./mvnw test</code></pre>
+        <p style="margin-top: 16px;">
+          Source code:
+          <a
+            class="case-study-link"
+            href="https://github.com/AK-Elshamy/payflow-wallet-system"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github.com/AK-Elshamy/payflow-wallet-system
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <div class="container container-narrow case-nav-footer">
+      <a class="text-link" href="cartify.html">← Previous: Cartify</a>
+      <a class="case-study-link" href="workflow.html">Next: WorkFlow Case Study →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>&copy; <span id="year">2026</span> Ahmed Elshamy</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://github.com/AK-Elshamy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/a-elshamy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:eng.aalshami@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

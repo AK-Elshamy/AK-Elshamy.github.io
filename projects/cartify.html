@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartify Case Study — Ahmed Elshamy</title>
+  <meta
+    name="description"
+    content="Cartify backend case study: concurrency-safe e-commerce checkout with PostgreSQL 17 pessimistic row locks, DB-enforced idempotency keys, Strategy-pattern payments, and an 8-thread CI concurrency test."
+  />
+  <link rel="canonical" href="https://ak-elshamy.github.io/projects/cartify.html" />
+
+  <meta property="og:title" content="Cartify — Spring Boot E-Commerce Backend Case Study" />
+  <meta
+    property="og:description"
+    content="Pessimistic row locks (SELECT ... FOR UPDATE), DB-enforced idempotency keys, Strategy-pattern payment gateways, and an 8-thread CI concurrency test against PostgreSQL 17."
+  />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ak-elshamy.github.io/projects/cartify.html" />
+  <meta property="og:image" content="https://ak-elshamy.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Ahmed Elshamy home">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Ahmed Elshamy</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="../index.html#projects">Projects</a></li>
+          <li><a class="nav-link" href="../index.html#principles">Principles</a></li>
+          <li><a class="nav-link" href="../index.html#journey">Journey</a></li>
+          <li><a class="nav-link" href="../index.html#about">About</a></li>
+          <li><a class="nav-link" href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="btn btn-sm btn-outline"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Download CV</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link" href="../index.html#projects">Projects</a>
+        <a class="mobile-nav-link" href="../index.html#principles">Principles</a>
+        <a class="mobile-nav-link" href="../index.html#journey">Journey</a>
+        <a class="mobile-nav-link" href="../index.html#about">About</a>
+        <a class="mobile-nav-link" href="../index.html#contact">Contact</a>
+        <a
+          class="btn btn-primary mobile-cv-btn"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-scrim" id="mobile-nav-scrim" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <section class="case-header">
+      <div class="container container-narrow">
+        <a class="breadcrumb" href="../index.html#projects">← Back to Projects</a>
+        <p class="eyebrow">Case Study 01 / E-Commerce Backend</p>
+        <h1 class="case-title">Cartify</h1>
+        <p class="case-lead">
+          A Spring Boot e-commerce REST API built as a modular monolith to prevent inventory
+          overselling under concurrent checkouts and stop duplicate payment charges via
+          database-enforced idempotency.
+        </p>
+
+        <div class="case-actions">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/AK-Elshamy/cartify-ecommerce-backend"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Repository on GitHub
+          </a>
+          <a
+            class="btn btn-outline"
+            href="https://ak-elshamy.github.io/cartify-ecommerce-backend/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Interactive Swagger UI
+          </a>
+        </div>
+
+        <ul class="tag-list" aria-label="Cartify technology stack">
+          <li class="tag">Java 25</li>
+          <li class="tag">Spring Boot 4</li>
+          <li class="tag">PostgreSQL 17</li>
+          <li class="tag">Spring Security (JWT)</li>
+          <li class="tag">Docker Compose</li>
+          <li class="tag">OpenAPI 3</li>
+          <li class="tag">JUnit 5</li>
+          <li class="tag">GitHub Actions</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">01 / The Problem</p>
+        <h2>Concurrent buyers racing for the last unit—and clients retrying payments</h2>
+        <p>
+          Standard CRUD e-commerce backends fail in two predictable ways once concurrent requests
+          arrive:
+        </p>
+        <ul>
+          <li>
+            <strong>Inventory overselling:</strong> Two or more checkout transactions read the same
+            remaining stock count (for example, <code>1</code>), both pass the in-memory stock
+            check, and both commit—leaving negative inventory or confirmed orders with no stock.
+          </li>
+          <li>
+            <strong>Duplicate charges:</strong> A client retries a payment initiation request after
+            a timeout or double-click. Without an idempotency guard enforced at the database layer,
+            two payment records can be created for the same checkout attempt.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">02 / Architecture</p>
+        <h2>Layered modular monolith with stateless security and pluggable payment strategies</h2>
+        <p>
+          Cartify is structured as a modular monolith in layered modules (controllers, DTOs,
+          transactional services, repositories, and JPA entities) backed by PostgreSQL 17.
+        </p>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Layer / Module</th>
+              <th>Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Security Edge</strong></td>
+              <td>Stateless JWT authentication with role-based access control (<code>USER</code> and <code>ADMIN</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Transactional Checkout</strong></td>
+              <td>Orders cart items by product ID, acquires <code>SELECT ... FOR UPDATE</code> row locks on product rows, validates stock, deducts inventory, and persists the order.</td>
+            </tr>
+            <tr>
+              <td><strong>Payment Strategy Layer</strong></td>
+              <td>Strategy-pattern payment gateways allowing payment methods to be added without rewriting payment orchestration, paired with a unique <code>idempotency_key</code> column.</td>
+            </tr>
+            <tr>
+              <td><strong>API &amp; Runtime</strong></td>
+              <td>OpenAPI 3 / interactive Swagger UI and a multi-stage Docker build orchestrated with PostgreSQL 17 via Docker Compose.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow">
+        <p class="eyebrow">03 / Engineering Decisions</p>
+        <h2>Why these choices—and what the alternatives were</h2>
+
+        <div class="decision-grid">
+          <article class="decision-card">
+            <h3>1. Pessimistic locking instead of optimistic locking on checkout</h3>
+            <div class="decision-meta">
+              <div>
+                <span class="decision-col-label">Why this choice</span>
+                <p>
+                  Under high contention on a scarce item (multiple buyers racing for the final
+                  unit), <code>PESSIMISTIC_WRITE</code> (<code>SELECT ... FOR UPDATE</code>)
+                  serializes access at the database row so each transaction sees the committed stock
+                  immediately and fails cleanly with an insufficient-stock error if stock is gone.
+                </p>
+              </div>
+              <div>
+                <span class="decision-col-label">Alternative considered</span>
+                <p>
+                  Optimistic locking (<code>@Version</code>) avoids holding row locks during reads,
+                  but under hot-SKU contention it causes cascading
+                  <code>OptimisticLockingFailureException</code> aborts and forces retry loops at
+                  the application or client layer.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <h3>2. Locking the product row with cart items sorted by product ID</h3>
+            <div class="decision-meta">
+              <div>
+                <span class="decision-col-label">Why this choice</span>
+                <p>
+                  Inventory lives on the product row, so locking that row guards every checkout
+                  touching that SKU. Sorting the cart items by product ID before acquiring locks
+                  enforces a single global lock order, preventing circular-wait deadlocks when two
+                  buyers check out overlapping multi-item carts.
+                </p>
+              </div>
+              <div>
+                <span class="decision-col-label">Alternative considered</span>
+                <p>
+                  Locking rows in arbitrary cart insertion order risks deadlocks whenever Buyer A
+                  locks Product 1 then Product 2 while Buyer B locks Product 2 then Product 1.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <h3>3. Unique database column for idempotency keys rather than an application check</h3>
+            <div class="decision-meta">
+              <div>
+                <span class="decision-col-label">Why this choice</span>
+                <p>
+                  A <code>UNIQUE</code> constraint on <code>idempotency_key</code> is atomic inside
+                  PostgreSQL. Even if two identical requests pass an application-level lookup at
+                  the exact same millisecond, the database rejects the second insert.
+                </p>
+              </div>
+              <div>
+                <span class="decision-col-label">Alternative considered</span>
+                <p>
+                  An application-only <code>existsByIdempotencyKey</code> check before insert has a
+                  classic check-then-act race window where concurrent retries both read "not found"
+                  and both write duplicate payment rows.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="limit-callout">
+          <p class="limit-callout-title">Known Limit — What Still Breaks</p>
+          <p>
+            If two identical payment initiation requests arrive simultaneously with the same
+            <code>idempotency_key</code>, the second transaction hits the PostgreSQL unique
+            constraint violation and currently surfaces as an HTTP <code>500</code> instead of
+            catching the constraint exception and returning the existing payment response. The
+            database constraint is the real guard preventing duplicate rows.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">04 / Testing</p>
+        <h2>Unit tests plus an 8-thread concurrency test in GitHub Actions</h2>
+        <p>
+          GitHub Actions runs unit and integration tests against a real
+          <strong>PostgreSQL 17</strong> service container on every push.
+        </p>
+        <ul>
+          <li>
+            <strong>8-thread concurrency test (CI-verified):</strong> Eight concurrent buyer
+            threads race to check out the last remaining unit of a product. Exactly
+            <strong>1 checkout succeeds</strong>, the other <strong>7 fail</strong> with an
+            insufficient-stock error, and final inventory ends at <strong>0</strong>.
+          </li>
+          <li>
+            <strong>Service unit tests (JUnit 5):</strong> Verify order checkout behavior,
+            insufficient-stock failure handling, payment strategy resolution, and idempotent repeat
+            requests.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">05 / How to Run It</p>
+        <h2>Boot with Docker Compose or run the test suite locally</h2>
+        <pre class="code-block"><code># 1. Clone the repository
+git clone https://github.com/AK-Elshamy/cartify-ecommerce-backend.git
+cd cartify-ecommerce-backend
+
+# 2. Build the multi-stage image and start the API + PostgreSQL 17
+docker compose up --build -d
+
+# 3. Run unit and integration tests
+./mvnw test</code></pre>
+        <p style="margin-top: 16px;">
+          Interactive API docs:
+          <a
+            class="case-study-link"
+            href="https://ak-elshamy.github.io/cartify-ecommerce-backend/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ak-elshamy.github.io/cartify-ecommerce-backend
+          </a>
+          · Source code:
+          <a
+            class="case-study-link"
+            href="https://github.com/AK-Elshamy/cartify-ecommerce-backend"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github.com/AK-Elshamy/cartify-ecommerce-backend
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <div class="container container-narrow case-nav-footer">
+      <a class="text-link" href="../index.html#projects">← All Projects</a>
+      <a class="case-study-link" href="payflow.html">Next: PayFlow Case Study →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>&copy; <span id="year">2026</span> Ahmed Elshamy</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://github.com/AK-Elshamy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/a-elshamy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:eng.aalshami@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

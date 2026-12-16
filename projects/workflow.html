@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkFlow Case Study — Ahmed Elshamy</title>
+  <meta
+    name="description"
+    content="WorkFlow backend case study: Spring Boot REST API with membership-based authorization, stateless JWT RBAC, MySQL 8 persistence, and 15 JUnit and Mockito unit tests with JaCoCo reporting."
+  />
+  <link rel="canonical" href="https://ak-elshamy.github.io/projects/workflow.html" />
+
+  <meta property="og:title" content="WorkFlow — Spring Boot Task &amp; Authorization API Case Study" />
+  <meta
+    property="og:description"
+    content="Membership-based project authorization, stateless JWT with USER/ADMIN RBAC, Hibernate on MySQL 8, and 15 JUnit &amp; Mockito unit tests covering access-denied paths."
+  />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ak-elshamy.github.io/projects/workflow.html" />
+  <meta property="og:image" content="https://ak-elshamy.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Ahmed Elshamy home">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Ahmed Elshamy</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="../index.html#projects">Projects</a></li>
+          <li><a class="nav-link" href="../index.html#principles">Principles</a></li>
+          <li><a class="nav-link" href="../index.html#journey">Journey</a></li>
+          <li><a class="nav-link" href="../index.html#about">About</a></li>
+          <li><a class="nav-link" href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="btn btn-sm btn-outline"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Download CV</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link" href="../index.html#projects">Projects</a>
+        <a class="mobile-nav-link" href="../index.html#principles">Principles</a>
+        <a class="mobile-nav-link" href="../index.html#journey">Journey</a>
+        <a class="mobile-nav-link" href="../index.html#about">About</a>
+        <a class="mobile-nav-link" href="../index.html#contact">Contact</a>
+        <a
+          class="btn btn-primary mobile-cv-btn"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-scrim" id="mobile-nav-scrim" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <section class="case-header">
+      <div class="container container-narrow">
+        <a class="breadcrumb" href="../index.html#projects">← Back to Projects</a>
+        <p class="eyebrow">Case Study 03 / Access Control &amp; Task API</p>
+        <h1 class="case-title">WorkFlow</h1>
+        <p class="case-lead">
+          A Spring Boot REST API for projects, tasks, and comments focused on membership-based
+          authorization, stateless JWT security, and unit-tested access-denied paths.
+        </p>
+
+        <div class="case-actions">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/AK-Elshamy/workflow-backend"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Repository on GitHub
+          </a>
+        </div>
+
+        <ul class="tag-list" aria-label="WorkFlow technology stack">
+          <li class="tag">Java 25</li>
+          <li class="tag">Spring Boot 4</li>
+          <li class="tag">Spring Data JPA</li>
+          <li class="tag">Hibernate</li>
+          <li class="tag">MySQL 8</li>
+          <li class="tag">Spring Security (JWT)</li>
+          <li class="tag">JUnit &amp; Mockito</li>
+          <li class="tag">JaCoCo</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">01 / The Problem</p>
+        <h2>Role checks alone do not stop horizontal privilege escalation</h2>
+        <p>
+          Checking only whether a caller has the <code>USER</code> role is not enough in a
+          multi-project collaboration API: any authenticated user could read another team's
+          project, view private task comments, or assign tasks to users who do not belong to the
+          project.
+        </p>
+        <p>
+          WorkFlow enforces membership-based authorization so only a project's owner or its members
+          can read the project, its comments, and its tasks—and a task can only be assigned to a
+          project member.
+        </p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">02 / Architecture</p>
+        <h2>Layered Spring Boot API with stateless JWT security and MySQL 8 persistence</h2>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Security Layer</strong></td>
+              <td>Stateless JWT authentication with role-based access control (<code>USER</code>, <code>ADMIN</code>) via Spring Security.</td>
+            </tr>
+            <tr>
+              <td><strong>Controller &amp; DTO Layer</strong></td>
+              <td>REST endpoints for authentication, users, projects, tasks, and comments with request validation.</td>
+            </tr>
+            <tr>
+              <td><strong>Service Layer</strong></td>
+              <td>Business rules plus membership and ownership checks before reading or mutating project resources and task assignments.</td>
+            </tr>
+            <tr>
+              <td><strong>Repository &amp; Persistence</strong></td>
+              <td>Spring Data JPA and Hibernate persisting <code>User</code>, <code>Project</code>, <code>ProjectMember</code>, <code>Task</code>, and <code>Comment</code> entities to MySQL 8.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow">
+        <p class="eyebrow">03 / Engineering Decisions</p>
+        <h2>Why these choices—and what the alternatives were</h2>
+
+        <div class="decision-grid">
+          <article class="decision-card">
+            <h3>1. Service-layer membership authorization on top of role-based access</h3>
+            <div class="decision-meta">
+              <div>
+                <span class="decision-col-label">Why this choice</span>
+                <p>
+                  Enforcing ownership and project membership in the service layer keeps access
+                  rules close to the domain entities and makes every owner, member, admin, and
+                  access-denied branch straightforward to unit test with JUnit and Mockito.
+                </p>
+              </div>
+              <div>
+                <span class="decision-col-label">Alternative considered</span>
+                <p>
+                  URL-level Spring Security matchers alone can only check global roles
+                  (<code>USER</code> / <code>ADMIN</code>), not whether a specific user is a member
+                  of a specific project ID.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <h3>2. Stateless JWT authentication</h3>
+            <div class="decision-meta">
+              <div>
+                <span class="decision-col-label">Why this choice</span>
+                <p>
+                  Stateless bearer tokens fit REST clients cleanly without storing server-side HTTP
+                  sessions, allowing every request to carry the authenticated principal and role.
+                </p>
+              </div>
+              <div>
+                <span class="decision-col-label">Alternative considered</span>
+                <p>
+                  Server-side sessions simplify immediate token revocation, but add session state
+                  management across API clients.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="limit-callout">
+          <p class="limit-callout-title">Known Limits</p>
+          <ul>
+            <li>Transaction boundaries across service methods are uneven.</li>
+            <li>Lazy-loaded entity associations currently depend on Spring Boot's default open-session-in-view (OSIV) behavior rather than explicit fetch queries everywhere.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">04 / Testing</p>
+        <h2>15 JUnit and Mockito unit tests with JaCoCo coverage reporting</h2>
+        <ul>
+          <li>
+            <strong>Authorization paths tested:</strong> 15 unit tests covering the
+            <strong>access-denied paths</strong> alongside the <strong>owner</strong>,
+            <strong>member</strong>, and <strong>admin</strong> paths.
+          </li>
+          <li>
+            <strong>Coverage reporting:</strong> JaCoCo generates HTML coverage reports at
+            <code>target/site/jacoco/index.html</code> when running <code>mvn clean test</code>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container container-narrow prose">
+        <p class="eyebrow">05 / How to Run It</p>
+        <h2>Run with MySQL 8 and Maven</h2>
+        <p>
+          This repository does not include a <code>docker-compose.yml</code> or Swagger UI. Start
+          MySQL 8 (locally or via Docker), create <code>workflow_db</code>, configure the
+          datasource and JWT secret, and run:
+        </p>
+        <pre class="code-block"><code># 1. Clone the repository
+git clone https://github.com/AK-Elshamy/workflow-backend.git
+cd workflow-backend
+
+# 2. Start MySQL 8 via Docker (if not installed locally)
+docker run --name workflow-mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=workflow_db -p 3306:3306 -d mysql:8
+
+# 3. Run the application or unit tests + JaCoCo report
+./mvnw spring-boot:run
+./mvnw clean test</code></pre>
+        <p style="margin-top: 16px;">
+          Source code:
+          <a
+            class="case-study-link"
+            href="https://github.com/AK-Elshamy/workflow-backend"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github.com/AK-Elshamy/workflow-backend
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <div class="container container-narrow case-nav-footer">
+      <a class="text-link" href="payflow.html">← Previous: PayFlow</a>
+      <a class="case-study-link" href="../index.html#projects">Back to All Projects →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>&copy; <span id="year">2026</span> Ahmed Elshamy</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://github.com/AK-Elshamy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/a-elshamy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:eng.aalshami@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
