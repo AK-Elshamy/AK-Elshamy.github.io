@@ -6,34 +6,16 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // Footer year
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // =========================================================================
-  // Toast Notifications
-  // =========================================================================
-  let toastEl = document.getElementById("site-toast");
-  if (!toastEl) {
-    toastEl = document.createElement("div");
-    toastEl.id = "site-toast";
-    toastEl.className = "toast";
-    toastEl.setAttribute("role", "status");
-    toastEl.setAttribute("aria-live", "polite");
-    toastEl.hidden = true;
-    document.body.appendChild(toastEl);
+  // Collapse hero code panel on mobile by default
+  const codePanel = document.getElementById("hero-code-panel");
+  if (codePanel && window.innerWidth <= 760) {
+    codePanel.removeAttribute("open");
   }
-  let toastTimer = null;
-  const showToast = (message) => {
-    toastEl.textContent = message;
-    toastEl.hidden = false;
-    if (toastTimer) window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toastEl.hidden = true;
-    }, 2600);
-  };
 
-  // Clipboard helper with fallback
+  // Clipboard helper
   const copyText = async (text) => {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -61,28 +43,23 @@
     return ok;
   };
 
-  // =========================================================================
-  // Stage 1: Dark / Light Theme Toggle (persisted in localStorage)
-  // =========================================================================
+  // Theme toggle (Dark Plum default <-> Light)
   const toggleTheme = () => {
-    const current = document.documentElement.getAttribute("data-theme") || "dark";
-    const next = current === "dark" ? "light" : "dark";
+    const cur = document.documentElement.getAttribute("data-theme") || "dark";
+    const next = cur === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     try {
       localStorage.setItem("theme", next);
     } catch {
       // Ignore storage restrictions
     }
-    showToast(`200 OK · Theme switched to ${next}`);
   };
 
   const themeBtn = document.getElementById("theme-toggle");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", toggleTheme);
-  }
+  if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
 
   // =========================================================================
-  // Stage 2: Synchronized Lenis + GSAP ScrollTrigger + SVG Request Spine
+  // Stage 5: Lenis + GSAP ScrollTrigger Motion (Disabled on Reduced Motion)
   // =========================================================================
   const hasGSAP = typeof window.gsap !== "undefined";
   const hasScrollTrigger = typeof window.ScrollTrigger !== "undefined";
@@ -90,49 +67,15 @@
     window.gsap.registerPlugin(window.ScrollTrigger);
   }
 
-  const spineProgress = document.getElementById("spine-progress");
-  const spinePacket = document.getElementById("spine-packet");
-  const railPct = document.getElementById("rail-pct");
-  const railBtns = Array.from(document.querySelectorAll(".rail-btn"));
-  const spineNodes = Array.from(document.querySelectorAll("[data-spine-stop]"));
-  const navLinks = Array.from(document.querySelectorAll(".site-nav .nav-link"));
-
-  const updateRequestProgress = () => {
-    const docEl = document.documentElement;
-    const maxScroll = docEl.scrollHeight - window.innerHeight;
-    const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
-
-    if (spineProgress) {
-      const totalLen = 328;
-      spineProgress.style.strokeDashoffset = String((totalLen * (1 - ratio)).toFixed(2));
-    }
-    if (spinePacket) {
-      const cy = 16 + 328 * ratio;
-      spinePacket.setAttribute("cy", cy.toFixed(1));
-    }
-    if (railPct) {
-      railPct.textContent = `${Math.round(ratio * 100)}%`;
-    }
-  };
-
   let lenis = null;
   if (!prefersReducedMotion && typeof window.Lenis === "function") {
     try {
-      lenis = new window.Lenis({
-        lerp: 0.085,
-        smoothWheel: true,
-        wheelMultiplier: 0.95
-      });
-
-      lenis.on("scroll", () => {
-        updateRequestProgress();
-        if (hasScrollTrigger) window.ScrollTrigger.update();
-      });
-
+      lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.95 });
+      if (hasScrollTrigger) {
+        lenis.on("scroll", window.ScrollTrigger.update);
+      }
       if (hasGSAP) {
-        window.gsap.ticker.add((time) => {
-          lenis.raf(time * 1000);
-        });
+        window.gsap.ticker.add((time) => lenis.raf(time * 1000));
         window.gsap.ticker.lagSmoothing(0);
       } else {
         const raf = (time) => {
@@ -146,175 +89,80 @@
     }
   }
 
-  window.addEventListener("scroll", updateRequestProgress, { passive: true });
-  window.addEventListener("resize", updateRequestProgress, { passive: true });
-  updateRequestProgress();
-
   const pauseScroll = () => { if (lenis) lenis.stop(); };
   const resumeScroll = () => { if (lenis) lenis.start(); };
-
-  const scrollToTarget = (selector) => {
-    const target = document.querySelector(selector);
-    if (!target) return;
-    if (lenis) {
-      lenis.scrollTo(target, { offset: -74 });
-    } else {
-      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-    }
-  };
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (event) => {
       const href = anchor.getAttribute("href");
       if (!href || href === "#") return;
-      if (document.querySelector(href)) {
+      const target = document.querySelector(href);
+      if (!target) return;
+      if (lenis) {
         event.preventDefault();
-        scrollToTarget(href);
+        lenis.scrollTo(target, { offset: -80 });
       }
     });
   });
 
-  railBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-jump");
-      if (target) scrollToTarget(target);
-    });
-  });
-
-  // Active Stop Highlighting (Spine + Rail + Header Nav)
-  const stopSections = Array.from(document.querySelectorAll("[data-stop]"));
-  const setActiveStop = (stopId) => {
-    spineNodes.forEach((n) => n.classList.toggle("is-active", n.getAttribute("data-spine-stop") === stopId));
-    railBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-jump") === `#${stopId}`));
-    navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === `#${stopId}`));
-  };
-
-  if ("IntersectionObserver" in window && stopSections.length > 0) {
-    const stopObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveStop(entry.target.getAttribute("data-stop"));
-          }
-        });
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
-    );
-    stopSections.forEach((sec) => stopObserver.observe(sec));
-  }
-
-  // GSAP ScrollTrigger subtle section reveals (GPU-composited only)
   if (!prefersReducedMotion && hasGSAP && hasScrollTrigger) {
-    window.gsap.utils.toArray(".lifecycle-section, .case-section").forEach((sec) => {
+    // 500–700ms ease-out section reveals, play once
+    window.gsap.utils.toArray(".section, .case-section").forEach((sec) => {
       window.gsap.fromTo(
         sec,
-        { opacity: 0.25, y: 20 },
+        { opacity: 0, y: 18 },
         {
           opacity: 1,
           y: 0,
           duration: 0.6,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sec,
-            start: "top 88%",
-            once: true
-          }
+          ease: "power2.out",
+          scrollTrigger: { trigger: sec, start: "top 88%", once: true }
+        }
+      );
+    });
+
+    // Subtle scroll shift/scale on project interactive visuals
+    window.gsap.utils.toArray("[data-parallax]").forEach((el) => {
+      window.gsap.fromTo(
+        el,
+        { y: 12, scale: 0.985 },
+        {
+          y: -12,
+          scale: 1,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true }
         }
       );
     });
   }
 
-  // =========================================================================
-  // Stage 2: Zero-Lag Custom Cursor (Desktop Fine Pointer Only) + Magnetic CTA
-  // =========================================================================
+  // Desktop-only custom cursor dot -> "Try" / "Open" pill (never hides focus outlines)
   if (hasFinePointer && !prefersReducedMotion) {
-    const dot = document.createElement("div");
-    dot.className = "cursor-dot";
-    dot.setAttribute("aria-hidden", "true");
+    const cursor = document.createElement("div");
+    cursor.className = "v2-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cursor);
 
-    const ring = document.createElement("div");
-    ring.className = "cursor-ring";
-    ring.setAttribute("aria-hidden", "true");
-
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
-
-    let pointerX = -100;
-    let pointerY = -100;
-    let ringX = -100;
-    let ringY = -100;
-    let cursorVisible = false;
-
-    const interactiveSel = 'a, button, input, [role="tab"]';
-
-    document.addEventListener("pointermove", (event) => {
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-
-      // Instantaneous 0ms lag for inner dot
-      dot.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
-
-      if (!cursorVisible) {
-        ringX = pointerX;
-        ringY = pointerY;
-        cursorVisible = true;
-        dot.classList.add("is-visible");
-        ring.classList.add("is-visible");
-      }
-
-      const target = event.target;
-      const viewCard = target && target.closest ? target.closest('[data-cursor="view"]') : null;
-      const interactive = target && target.closest ? target.closest(interactiveSel) : null;
-
-      if (viewCard && !interactive) {
-        ring.classList.add("is-view");
-        ring.classList.remove("is-hovering");
-        ring.textContent = "View";
-        dot.classList.add("is-hidden");
+    document.addEventListener("pointermove", (e) => {
+      cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      cursor.classList.add("is-visible");
+      const target = e.target && e.target.closest ? e.target.closest("[data-cursor]") : null;
+      if (target) {
+        cursor.textContent = target.getAttribute("data-cursor") || "";
+        cursor.classList.add("is-pill");
       } else {
-        ring.classList.remove("is-view");
-        ring.textContent = "";
-        dot.classList.remove("is-hidden");
-        ring.classList.toggle("is-hovering", Boolean(interactive));
+        cursor.textContent = "";
+        cursor.classList.remove("is-pill");
       }
     }, { passive: true });
 
     document.addEventListener("pointerleave", () => {
-      cursorVisible = false;
-      dot.classList.remove("is-visible");
-      ring.classList.remove("is-visible");
-    });
-
-    const animateRing = () => {
-      if (cursorVisible) {
-        ringX += (pointerX - ringX) * 0.16;
-        ringY += (pointerY - ringY) * 0.16;
-        ring.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0)`;
-      }
-      window.requestAnimationFrame(animateRing);
-    };
-    window.requestAnimationFrame(animateRing);
-
-    // Subtle magnetic pull (max 6px) on primary CTA buttons
-    document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-      btn.addEventListener("pointermove", (event) => {
-        const rect = btn.getBoundingClientRect();
-        const relX = (event.clientX - rect.left) / rect.width - 0.5;
-        const relY = (event.clientY - rect.top) / rect.height - 0.5;
-        const dx = Math.max(-6, Math.min(6, relX * 12));
-        const dy = Math.max(-6, Math.min(6, relY * 12));
-        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-      }, { passive: true });
-
-      btn.addEventListener("pointerleave", () => {
-        btn.style.transform = "";
-      });
+      cursor.classList.remove("is-visible", "is-pill");
+      cursor.textContent = "";
     });
   }
 
-  // =========================================================================
-  // Mobile Navigation & Backdrop Scrim
-  // =========================================================================
+  // Mobile navigation & scrim
   const menuToggle = document.querySelector(".menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
   const mobileScrim = document.getElementById("mobile-nav-scrim");
@@ -336,16 +184,15 @@
     };
 
     menuToggle.addEventListener("click", () => {
-      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-      if (expanded) closeMobileMenu();
+      if (menuToggle.getAttribute("aria-expanded") === "true") closeMobileMenu();
       else openMobileMenu();
     });
 
     if (mobileScrim) mobileScrim.addEventListener("click", closeMobileMenu);
-    mobileNav.querySelectorAll("a").forEach((l) => l.addEventListener("click", closeMobileMenu));
+    mobileNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMobileMenu));
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !mobileNav.hidden) {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mobileNav.hidden) {
         closeMobileMenu();
         menuToggle.focus();
       }
@@ -357,255 +204,385 @@
   }
 
   // =========================================================================
-  // Stage 3: Interactive JSON API Console (02 · CONTROLLER)
+  // Stage 2: Hero Concurrency Simulation + Synced OrderServiceImpl.java Code
   // =========================================================================
-  const consoleForm = document.getElementById("console-form");
-  const consoleInput = document.getElementById("console-input");
-  const consoleOutput = document.getElementById("console-output");
-  const consoleStatus = document.getElementById("console-status");
-  const consoleLatency = document.getElementById("console-latency");
-  const consoleChips = Array.from(document.querySelectorAll(".console-chip"));
+  const modeUnlockedBtn = document.getElementById("mode-unlocked");
+  const modeLockedBtn = document.getElementById("mode-locked");
+  const buyerBtns = Array.from(document.querySelectorAll("[data-buyers]"));
+  const runBtn = document.getElementById("sim-run");
+  const resetBtn = document.getElementById("sim-reset");
+  const buyersLabel = document.getElementById("buyers-label");
+  const buyersGrid = document.getElementById("buyers-grid");
+  const lockGate = document.getElementById("lock-gate");
+  const lockGateTitle = document.getElementById("lock-gate-title");
+  const lockGateSub = document.getElementById("lock-gate-sub");
+  const stockVault = document.getElementById("stock-vault");
+  const stockCount = document.getElementById("stock-count");
+  const stockStatus = document.getElementById("stock-status");
+  const pillSucceeded = document.getElementById("pill-succeeded");
+  const pillRejected = document.getElementById("pill-rejected");
+  const simVerdict = document.getElementById("sim-verdict");
+  const codeLines = Array.from(document.querySelectorAll("#hero-code-panel .code-line"));
 
-  const apiRoutes = {
-    "GET /projects": {
-      status: "200 OK",
-      ok: true,
-      body: {
-        count: 3,
-        projects: [
-          {
-            name: "Cartify",
-            repo: "github.com/AK-Elshamy/cartify-ecommerce-backend",
-            liveSwagger: "https://cartify-api-jizl.onrender.com/swagger-ui/index.html",
-            stack: ["Java 25", "Spring Boot 4", "PostgreSQL 17", "Docker", "JUnit 5"],
-            highlight: "SELECT FOR UPDATE ordered locks + unique idempotency_key + 8-thread CI test"
-          },
-          {
-            name: "PayFlow",
-            repo: "github.com/AK-Elshamy/payflow-wallet-system",
-            stack: ["Java 25", "Spring Boot 4", "Spring Data JPA", "MySQL 8"],
-            highlight: "Double-entry DEBIT/CREDIT ledger + min/max PESSIMISTIC_WRITE wallet locks"
-          },
-          {
-            name: "WorkFlow",
-            repo: "github.com/AK-Elshamy/workflow-backend",
-            stack: ["Java 25", "Spring Boot 4", "Spring Security (JWT)", "MySQL 8", "JaCoCo"],
-            highlight: "Membership-based authorization + 15 JUnit & Mockito unit tests"
-          }
-        ]
-      }
-    },
-    "GET /skills": {
-      status: "200 OK",
-      ok: true,
-      body: {
-        backend: ["Java 25", "Spring Boot 4", "Spring Security (JWT & RBAC)", "Spring Data JPA", "Hibernate", "OpenAPI 3"],
-        databases: ["PostgreSQL 17", "MySQL 8", "Pessimistic Locking", "CHECK & UNIQUE Constraints"],
-        delivery: ["Docker", "Docker Compose", "GitHub Actions", "Maven", "JUnit 5", "Mockito", "JaCoCo"]
-      }
-    },
-    "GET /about": {
-      status: "200 OK",
-      ok: true,
-      body: {
-        name: "Ahmed Elshamy",
-        role: "Software Engineer | Java & Spring Boot",
-        education: "B.Sc. Information Systems, Benha University (FCAI), expected June 2027 (Very Good)",
-        location: "Cairo, Egypt (open to relocating)",
-        credentials: {
-          ecpc2024: "61st place",
-          codeforcesMaxRating: 1564,
-          leetcodeSolved: "300+",
-          english: "Upper-Intermediate"
+  if (runBtn && resetBtn && buyersGrid && stockCount) {
+    let lockedMode = false;
+    let totalBuyers = 8;
+    let timers = [];
+    let isRunning = false;
+
+    const clearTimers = () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      timers = [];
+      isRunning = false;
+      runBtn.disabled = false;
+    };
+
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(fn, ms);
+      timers.push(id);
+    };
+
+    const highlightCode = (step, kind) => {
+      codeLines.forEach((line) => {
+        const s = line.getAttribute("data-step");
+        line.classList.remove("is-active", "is-reject", "is-commit", "is-skipped");
+        if (!lockedMode && s === "lock") line.classList.add("is-skipped");
+        if (s === step) {
+          if (kind === "reject") line.classList.add("is-reject");
+          else if (kind === "commit") line.classList.add("is-commit");
+          else line.classList.add("is-active");
         }
-      }
-    },
-    "GET /availability": {
-      status: "200 OK",
-      ok: true,
-      body: {
-        status: "Open to backend internships and junior roles now, and full-time roles from June 2027 after graduation.",
-        location: "Cairo, Egypt",
-        willingToRelocate: true,
-        contact: {
-          email: "eng.aalshami@gmail.com",
-          phone: "+20 102 409 0273"
-        }
-      }
-    },
-    help: {
-      status: "200 OK",
-      ok: true,
-      body: {
-        commands: ["GET /projects", "GET /skills", "GET /about", "GET /availability", "help", "clear"]
-      }
-    }
-  };
-
-  const escapeHtml = (str) =>
-    str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-  const highlightJson = (obj) => {
-    const raw = escapeHtml(JSON.stringify(obj, null, 2));
-    return raw.replace(
-      /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)/g,
-      (match) => {
-        if (/^"/.test(match)) {
-          return /:$/.test(match)
-            ? `<span class="json-key">${match}</span>`
-            : `<span class="json-str">${match}</span>`;
-        }
-        if (/true|false|null/.test(match)) {
-          return `<span class="json-bool">${match}</span>`;
-        }
-        return `<span class="json-num">${match}</span>`;
-      }
-    );
-  };
-
-  const runConsoleCommand = (rawCmd) => {
-    if (!consoleOutput || !consoleStatus || !consoleLatency) return;
-    const trimmed = rawCmd.trim();
-    const normalized = trimmed.toLowerCase();
-
-    consoleChips.forEach((c) => {
-      c.classList.toggle("is-active", (c.getAttribute("data-cmd") || "").toLowerCase() === normalized);
-    });
-
-    if (normalized === "clear") {
-      consoleOutput.innerHTML = "<code>// Console cleared. Try GET /projects or help</code>";
-      consoleStatus.textContent = "200 OK";
-      consoleStatus.classList.remove("is-error");
-      consoleLatency.textContent = "1ms";
-      return;
-    }
-
-    const key = Object.keys(apiRoutes).find((k) => k.toLowerCase() === normalized);
-    const route = key ? apiRoutes[key] : null;
-    const latency = `${9 + Math.floor(Math.random() * 6)}ms`;
-
-    if (route) {
-      consoleStatus.textContent = route.status;
-      consoleStatus.classList.remove("is-error");
-      consoleLatency.textContent = latency;
-      consoleOutput.innerHTML = `<code>${highlightJson(route.body)}</code>`;
-    } else {
-      consoleStatus.textContent = "404 Not Found";
-      consoleStatus.classList.add("is-error");
-      consoleLatency.textContent = latency;
-      consoleOutput.innerHTML = `<code>${highlightJson({
-        status: 404,
-        error: "Not Found",
-        message: `No handler for '${trimmed || "(empty)"}'`,
-        hint: "Try GET /projects, GET /skills, GET /about, GET /availability, or help"
-      })}</code>`;
-    }
-  };
-
-  if (consoleForm && consoleInput) {
-    runConsoleCommand("GET /projects");
-    consoleForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      runConsoleCommand(consoleInput.value);
-    });
-    consoleChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const cmd = chip.getAttribute("data-cmd") || "help";
-        consoleInput.value = cmd;
-        runConsoleCommand(cmd);
       });
-    });
-  }
+    };
 
-  // =========================================================================
-  // Stage 3: Animated Project Tech Filtering (FLIP)
-  // =========================================================================
-  const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
-  const projectCards = Array.from(document.querySelectorAll("#projects-grid .project-card"));
+    const renderBuyers = () => {
+      const visibleCount = totalBuyers === 8 ? 8 : 16;
+      buyersGrid.innerHTML = "";
+      for (let i = 1; i <= visibleCount; i++) {
+        const dot = document.createElement("span");
+        dot.className = "buyer-dot";
+        dot.textContent = `B${i}`;
+        buyersGrid.appendChild(dot);
+      }
+      if (totalBuyers > visibleCount) {
+        const more = document.createElement("span");
+        more.className = "buyer-more";
+        more.textContent = `+${totalBuyers - visibleCount} more`;
+        buyersGrid.appendChild(more);
+      }
+      if (buyersLabel) {
+        buyersLabel.textContent =
+          totalBuyers === 8
+            ? "8 Concurrent Buyers (CI test)"
+            : `${totalBuyers} Concurrent Buyers (illustration)`;
+      }
+    };
 
-  if (filterPills.length > 0 && projectCards.length > 0) {
-    filterPills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const filter = pill.getAttribute("data-filter") || "all";
-        filterPills.forEach((p) => p.classList.toggle("is-active", p === pill));
+    const updateGate = () => {
+      if (!lockGate || !lockGateTitle || !lockGateSub) return;
+      lockGate.classList.toggle("is-locked", lockedMode);
+      lockGateTitle.textContent = lockedMode ? "FOR UPDATE" : "UNLOCKED";
+      lockGateSub.textContent = lockedMode ? "Queued 1 at a time" : "Parallel reads";
+    };
 
-        // First: capture current positions
-        const firstRects = new Map();
-        projectCards.forEach((card) => {
-          if (!card.classList.contains("is-filtered-out")) {
-            firstRects.set(card, card.getBoundingClientRect());
+    const setCounters = (okCount, failCount, mode) => {
+      if (pillSucceeded) {
+        pillSucceeded.textContent = `✓ Succeeded: ${okCount}`;
+        pillSucceeded.className = "sim-pill" + (okCount > 0 ? (mode === "broken" ? " sim-pill-fail" : " sim-pill-ok") : "");
+      }
+      if (pillRejected) {
+        pillRejected.textContent = `✕ 409 Rejected: ${failCount}`;
+        pillRejected.className = "sim-pill" + (failCount > 0 ? " sim-pill-fail" : "");
+      }
+    };
+
+    const resetSim = () => {
+      clearTimers();
+      renderBuyers();
+      updateGate();
+      stockCount.textContent = "1";
+      if (stockStatus) stockStatus.textContent = "1 unit available";
+      if (stockVault) stockVault.classList.remove("is-broken", "is-safe", "is-shaking");
+      setCounters(0, 0, "idle");
+      highlightCode(null, null);
+      if (simVerdict) {
+        simVerdict.innerHTML = lockedMode
+          ? "Lock enabled (<code>SELECT ... FOR UPDATE</code>). Click <strong>Buy at the same time</strong> to watch requests queue safely."
+          : "No lock enabled (failure illustration). Click <strong>Buy at the same time</strong> to try to break inventory.";
+      }
+    };
+
+    const runSimulation = () => {
+      if (isRunning) return;
+      resetSim();
+      isRunning = true;
+      runBtn.disabled = true;
+
+      const dots = Array.from(buyersGrid.querySelectorAll(".buyer-dot"));
+      const illustrationNote = totalBuyers === 8 ? "" : " (illustration)";
+
+      if (!lockedMode) {
+        const oversoldBuyers = totalBuyers;
+        const finalStock = 1 - oversoldBuyers;
+
+        if (prefersReducedMotion) {
+          dots.forEach((d) => { d.classList.add("is-fail"); d.textContent = "✕"; });
+          stockCount.textContent = String(finalStock);
+          if (stockStatus) stockStatus.textContent = "✕ OVERSOLD (negative stock)";
+          if (stockVault) stockVault.classList.add("is-broken");
+          setCounters(oversoldBuyers, 0, "broken");
+          highlightCode("commit", "reject");
+          if (simVerdict) {
+            simVerdict.textContent = `✕ Oversold (failure illustration): All ${totalBuyers} buyers read stock = 1 concurrently. ${oversoldBuyers} orders succeeded and stock dropped to ${finalStock}.`;
           }
-        });
+          isRunning = false;
+          runBtn.disabled = false;
+          return;
+        }
 
-        // Last: toggle visibility
-        projectCards.forEach((card) => {
-          const tags = (card.getAttribute("data-tags") || "").split(/\s+/);
-          const match = filter === "all" || tags.includes(filter);
-          card.classList.toggle("is-filtered-out", !match);
-        });
+        highlightCode("check", "active");
+        dots.forEach((d) => d.classList.add("is-active"));
+        if (simVerdict) simVerdict.textContent = `All ${totalBuyers} buyers read stock = 1 simultaneously with no row lock...`;
 
-        if (prefersReducedMotion) return;
+        const steps = 10;
+        const stepMs = 170;
+        for (let s = 1; s <= steps; s++) {
+          schedule(() => {
+            const currentSucceeded = Math.round((oversoldBuyers * s) / steps);
+            const currentStock = 1 - currentSucceeded;
+            stockCount.textContent = String(currentStock);
+            setCounters(currentSucceeded, 0, "broken");
+            highlightCode("commit", "reject");
 
-        // Invert & Play
-        projectCards.forEach((card) => {
-          if (card.classList.contains("is-filtered-out")) return;
-          const prev = firstRects.get(card);
-          const next = card.getBoundingClientRect();
-          if (prev) {
-            const dx = prev.left - next.left;
-            const dy = prev.top - next.top;
-            if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
-              card.animate(
-                [
-                  { transform: `translate3d(${dx}px, ${dy}px, 0)` },
-                  { transform: "translate3d(0, 0, 0)" }
-                ],
-                { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-              );
+            const marked = Math.ceil((dots.length * s) / steps);
+            for (let i = 0; i < marked; i++) {
+              dots[i].classList.remove("is-active");
+              dots[i].classList.add("is-fail");
+              dots[i].textContent = "✕";
             }
-          } else {
-            card.animate(
-              [
-                { opacity: 0, transform: "translate3d(0, 12px, 0)" },
-                { opacity: 1, transform: "translate3d(0, 0, 0)" }
-              ],
-              { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-            );
+
+            if (currentStock < 0 && stockVault) {
+              stockVault.classList.add("is-broken");
+              if (s === 2) stockVault.classList.add("is-shaking");
+              if (stockStatus) stockStatus.textContent = "✕ OVERSOLD (negative stock)";
+            }
+          }, 700 + s * stepMs);
+        }
+
+        schedule(() => {
+          if (stockVault) stockVault.classList.remove("is-shaking");
+          if (simVerdict) {
+            simVerdict.textContent = `✕ Oversold (failure illustration): All ${totalBuyers} buyers read stock = 1 concurrently. ${oversoldBuyers} orders succeeded and stock dropped to ${finalStock}.`;
           }
+          isRunning = false;
+          runBtn.disabled = false;
+        }, 700 + steps * stepMs + 200);
+      } else {
+        const rejectedCount = totalBuyers - 1;
+
+        if (prefersReducedMotion) {
+          if (dots[0]) { dots[0].classList.add("is-ok"); dots[0].textContent = "✓"; }
+          dots.slice(1).forEach((d) => { d.classList.add("is-fail"); d.textContent = "409"; });
+          stockCount.textContent = "0";
+          if (stockStatus) stockStatus.textContent = "✓ SAFE · Stock = 0";
+          if (stockVault) stockVault.classList.add("is-safe");
+          setCounters(1, rejectedCount, "safe");
+          highlightCode("reject", "reject");
+          if (simVerdict) {
+            simVerdict.textContent = `✓ Consistent${illustrationNote}: 1 buyer succeeded (201 Created), ${rejectedCount} received 409 Insufficient Stock, and stock ended at 0.`;
+          }
+          isRunning = false;
+          runBtn.disabled = false;
+          return;
+        }
+
+        dots.forEach((d) => d.classList.add("is-queued"));
+        highlightCode("lock", "active");
+        if (simVerdict) simVerdict.textContent = `${totalBuyers} requests queued behind PostgreSQL SELECT ... FOR UPDATE...`;
+
+        schedule(() => {
+          if (dots[0]) { dots[0].classList.remove("is-queued"); dots[0].classList.add("is-active"); }
+          highlightCode("check", "active");
+        }, 500);
+
+        schedule(() => {
+          if (dots[0]) { dots[0].classList.remove("is-active"); dots[0].classList.add("is-ok"); dots[0].textContent = "✓"; }
+          stockCount.textContent = "0";
+          if (stockVault) stockVault.classList.add("is-safe");
+          if (stockStatus) stockStatus.textContent = "✓ SAFE · Stock = 0";
+          setCounters(1, 0, "safe");
+          highlightCode("commit", "commit");
+        }, 1050);
+
+        const remainingDots = dots.slice(1);
+        const perDotMs = Math.max(95, Math.floor(1400 / Math.max(remainingDots.length, 1)));
+
+        remainingDots.forEach((dot, idx) => {
+          schedule(() => {
+            dot.classList.remove("is-queued");
+            dot.classList.add("is-fail");
+            dot.textContent = "409";
+            highlightCode("reject", "reject");
+            const currentRejected = Math.round(((idx + 1) / remainingDots.length) * rejectedCount);
+            setCounters(1, currentRejected, "safe");
+          }, 1350 + idx * perDotMs);
         });
+
+        schedule(() => {
+          setCounters(1, rejectedCount, "safe");
+          if (simVerdict) {
+            simVerdict.textContent = `✓ Consistent${illustrationNote}: 1 buyer succeeded (201 Created), ${rejectedCount} received 409 Insufficient Stock, and stock ended at 0.`;
+          }
+          isRunning = false;
+          runBtn.disabled = false;
+        }, 1350 + remainingDots.length * perDotMs + 150);
+      }
+    };
+
+    if (modeUnlockedBtn && modeLockedBtn) {
+      modeUnlockedBtn.addEventListener("click", () => {
+        lockedMode = false;
+        modeUnlockedBtn.setAttribute("aria-pressed", "true");
+        modeLockedBtn.setAttribute("aria-pressed", "false");
+        resetSim();
+      });
+      modeLockedBtn.addEventListener("click", () => {
+        lockedMode = true;
+        modeLockedBtn.setAttribute("aria-pressed", "true");
+        modeUnlockedBtn.setAttribute("aria-pressed", "false");
+        resetSim();
+      });
+    }
+
+    buyerBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        totalBuyers = Number(btn.getAttribute("data-buyers")) || 8;
+        buyerBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        resetSim();
+      });
+    });
+
+    runBtn.addEventListener("click", runSimulation);
+    resetBtn.addEventListener("click", resetSim);
+    resetSim();
+  }
+
+  // =========================================================================
+  // Stage 3: Work Section Interactions (Cartify Replay, PayFlow Lock, WorkFlow RBAC)
+  // =========================================================================
+
+  // 3a. Cartify Idempotency Replay
+  const replayBtn = document.getElementById("cartify-replay-btn");
+  const replayLog = document.getElementById("cartify-replay-log");
+  if (replayBtn && replayLog) {
+    let attempts = 0;
+    replayBtn.addEventListener("click", () => {
+      attempts++;
+      replayLog.classList.remove("is-ok", "is-fail");
+      replayLog.classList.add("is-ok");
+      if (attempts === 1) {
+        replayLog.textContent = "✓ Attempt #1 → 201 Created · TXN-89F2A1C4-91B · 1 payment row written.";
+      } else {
+        replayLog.textContent = `✓ Attempt #${attempts} (duplicate key) → Returned existing TXN-89F2A1C4-91B · Still 1 payment row (0 duplicate charges).`;
+      }
+    });
+  }
+
+  // 3b. PayFlow Opposite Transfers (Deadlock vs min/max ID Order)
+  const pfUnordered = document.getElementById("pf-unordered");
+  const pfOrdered = document.getElementById("pf-ordered");
+  const pfTx1 = document.getElementById("pf-tx1");
+  const pfTx2 = document.getElementById("pf-tx2");
+  const pfLog = document.getElementById("pf-log");
+
+  if (pfUnordered && pfOrdered && pfTx1 && pfTx2 && pfLog) {
+    const setPayFlowMode = (ordered) => {
+      pfUnordered.setAttribute("aria-pressed", String(!ordered));
+      pfOrdered.setAttribute("aria-pressed", String(ordered));
+      pfTx1.className = `tx-box ${ordered ? "is-clean" : "is-deadlock"}`;
+      pfTx2.className = `tx-box ${ordered ? "is-clean" : "is-deadlock"}`;
+      pfLog.className = `demo-log ${ordered ? "is-ok" : "is-fail"}`;
+
+      if (ordered) {
+        pfTx1.innerHTML = "<strong>Tx1 (W1 → W2)</strong><br/>1. Locks min(1,2) = W1<br/>2. Locks W2 → Commits ✓";
+        pfTx2.innerHTML = "<strong>Tx2 (W2 → W1)</strong><br/>1. Waits for min(2,1) = W1<br/>2. Acquires W1, W2 → Commits ✓";
+        pfLog.textContent = "✓ SUCCESS: Both transactions acquire locks in min/max ID order. Zero deadlocks; DEBIT + CREDIT ledger rows written atomically.";
+      } else {
+        pfTx1.innerHTML = "<strong>Tx1 (W1 → W2)</strong><br/>1. Locks W1<br/>2. Waits for W2… ✕";
+        pfTx2.innerHTML = "<strong>Tx2 (W2 → W1)</strong><br/>1. Locks W2<br/>2. Waits for W1… ✕";
+        pfLog.textContent = "✕ DEADLOCK: Circular wait between Tx1 and Tx2. MySQL aborts one transaction.";
+      }
+    };
+
+    pfUnordered.addEventListener("click", () => setPayFlowMode(false));
+    pfOrdered.addEventListener("click", () => setPayFlowMode(true));
+  }
+
+  // 3c. WorkFlow Role & Membership Switcher
+  const wfRoleBtns = Array.from(document.querySelectorAll("[data-wf-role]"));
+  const wfPermList = document.getElementById("wf-perm-list");
+
+  if (wfRoleBtns.length > 0 && wfPermList) {
+    const permsByRole = {
+      owner: [
+        { ep: "GET /api/projects/3", ok: true, status: "✓ 200 OK" },
+        { ep: "GET /api/projects/3/tasks", ok: true, status: "✓ 200 OK" },
+        { ep: "PATCH /api/tasks/12/assignee", ok: true, status: "✓ 200 OK" },
+        { ep: "DELETE /api/tasks/12", ok: true, status: "✓ 204 No Content" }
+      ],
+      member: [
+        { ep: "GET /api/projects/3", ok: true, status: "✓ 200 OK" },
+        { ep: "GET /api/projects/3/tasks", ok: true, status: "✓ 200 OK" },
+        { ep: "PATCH /api/tasks/12/assignee", ok: false, status: "✕ 403 Forbidden" },
+        { ep: "DELETE /api/tasks/12", ok: false, status: "✕ 403 Forbidden" }
+      ],
+      outsider: [
+        { ep: "GET /api/projects/3", ok: false, status: "✕ 403 Forbidden" },
+        { ep: "GET /api/projects/3/tasks", ok: false, status: "✕ 403 Forbidden" },
+        { ep: "PATCH /api/tasks/12/assignee", ok: false, status: "✕ 403 Forbidden" },
+        { ep: "DELETE /api/tasks/12", ok: false, status: "✕ 403 Forbidden" }
+      ]
+    };
+
+    wfRoleBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const role = btn.getAttribute("data-wf-role") || "owner";
+        wfRoleBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        const rows = permsByRole[role] || permsByRole.owner;
+        wfPermList.innerHTML = rows
+          .map(
+            (r) =>
+              `<li class="perm-row"><span>${r.ep}</span><span class="perm-badge ${r.ok ? "is-allow" : "is-deny"}">${r.status}</span></li>`
+          )
+          .join("");
       });
     });
   }
 
   // =========================================================================
-  // One-Click Copy Email & Code Block Copy Buttons
+  // Stage 4: Copy Email + Case Study Inspector Tabs & Code Copy
   // =========================================================================
   const copyEmailBtn = document.getElementById("copy-email-btn");
-  const copyFeedback = document.getElementById("copy-feedback");
+  const copyStatus = document.getElementById("copy-status");
 
   if (copyEmailBtn) {
     const labelEl = copyEmailBtn.querySelector(".copy-label");
     let resetTimer = null;
-
     copyEmailBtn.addEventListener("click", async () => {
       const email = copyEmailBtn.getAttribute("data-email") || "eng.aalshami@gmail.com";
       const ok = await copyText(email);
       if (ok) {
-        copyEmailBtn.classList.add("is-copied");
-        if (labelEl) labelEl.textContent = "Copied";
-        if (copyFeedback) copyFeedback.textContent = "Copied eng.aalshami@gmail.com to clipboard.";
-        showToast("200 OK · Email copied");
+        if (labelEl) labelEl.textContent = "✓ Copied email";
+        if (copyStatus) copyStatus.textContent = "Copied eng.aalshami@gmail.com to clipboard.";
         if (resetTimer) window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(() => {
-          copyEmailBtn.classList.remove("is-copied");
-          if (labelEl) labelEl.textContent = "Copy Email";
-          if (copyFeedback) copyFeedback.textContent = "";
+          if (labelEl) labelEl.textContent = "Copy eng.aalshami@gmail.com";
+          if (copyStatus) copyStatus.textContent = "";
         }, 2500);
       }
     });
   }
 
-  // Tabbed Code & Payload Inspector on Case Study Pages
   document.querySelectorAll(".inspector").forEach((inspector) => {
     const tabs = Array.from(inspector.querySelectorAll('[role="tab"]'));
     const panels = Array.from(inspector.querySelectorAll('[role="tabpanel"]'));
@@ -658,7 +635,6 @@
       if (ok) {
         btn.classList.add("is-copied");
         btn.textContent = "Copied";
-        showToast("200 OK · Snippet copied");
         if (timer) window.clearTimeout(timer);
         timer = window.setTimeout(() => {
           btn.classList.remove("is-copied");
@@ -669,34 +645,21 @@
   });
 
   // =========================================================================
-  // Stage 3: Command Palette (Ctrl+K / Cmd+K + Focus Trap)
+  // Hidden-Until-Opened Command Palette (Ctrl+K / Cmd+K)
   // =========================================================================
   const isProjectPage = window.location.pathname.includes("/projects/");
   const rootPrefix = isProjectPage ? "../" : "";
 
   const commands = [
-    { label: "01 · Client (Hero)", meta: "Stop", keywords: "client hero top home", action: () => isProjectPage ? (window.location.href = "../index.html#client") : scrollToTarget("#client") },
-    { label: "02 · Controller (API Console)", meta: "Stop", keywords: "controller api console skills stack", action: () => isProjectPage ? (window.location.href = "../index.html#controller") : scrollToTarget("#controller") },
-    { label: "03 · Service (Principles)", meta: "Stop", keywords: "service principles journey backend", action: () => isProjectPage ? (window.location.href = "../index.html#service") : scrollToTarget("#service") },
-    { label: "04 · Repository (Projects)", meta: "Stop", keywords: "repository projects repos github", action: () => isProjectPage ? (window.location.href = "../index.html#repository") : scrollToTarget("#repository") },
-    { label: "05 · Database (About & Contact)", meta: "Stop", keywords: "database about contact education", action: () => isProjectPage ? (window.location.href = "../index.html#database") : scrollToTarget("#database") },
-    { label: "Cartify — Case Study", meta: "Case Study", keywords: "cartify ecommerce locking postgresql", action: () => { window.location.href = `${rootPrefix}projects/cartify.html`; } },
-    { label: "PayFlow — Case Study", meta: "Case Study", keywords: "payflow wallet ledger transfer mysql", action: () => { window.location.href = `${rootPrefix}projects/payflow.html`; } },
-    { label: "WorkFlow — Case Study", meta: "Case Study", keywords: "workflow tasks jwt rbac security", action: () => { window.location.href = `${rootPrefix}projects/workflow.html`; } },
-    { label: "Toggle Dark / Light Theme", meta: "Theme", keywords: "theme dark light mode switch", action: toggleTheme },
-    {
-      label: "Copy Email (eng.aalshami@gmail.com)",
-      meta: "Clipboard",
-      keywords: "email contact copy mail",
-      action: async () => {
-        const ok = await copyText("eng.aalshami@gmail.com");
-        showToast(ok ? "200 OK · Email copied" : "eng.aalshami@gmail.com");
-      }
-    },
-    { label: "Cartify Live Swagger UI", meta: "External · Render", keywords: "swagger openapi live api docs", action: () => { window.open("https://cartify-api-jizl.onrender.com/swagger-ui/index.html", "_blank", "noopener,noreferrer"); } },
-    { label: "View CV (PDF)", meta: "Google Drive", keywords: "cv resume pdf download", action: () => { window.open("https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view", "_blank", "noopener,noreferrer"); } },
-    { label: "GitHub — AK-Elshamy", meta: "External", keywords: "github profile code", action: () => { window.open("https://github.com/AK-Elshamy", "_blank", "noopener,noreferrer"); } },
-    { label: "LinkedIn — a-elshamy", meta: "External", keywords: "linkedin profile", action: () => { window.open("https://www.linkedin.com/in/a-elshamy", "_blank", "noopener,noreferrer"); } }
+    { label: "Cartify — Case Study", meta: "Case Study", action: () => { window.location.href = `${rootPrefix}projects/cartify.html`; } },
+    { label: "PayFlow — Case Study", meta: "Case Study", action: () => { window.location.href = `${rootPrefix}projects/payflow.html`; } },
+    { label: "WorkFlow — Case Study", meta: "Case Study", action: () => { window.location.href = `${rootPrefix}projects/workflow.html`; } },
+    { label: "Cartify Live Swagger UI", meta: "Render", action: () => { window.open("https://cartify-api-jizl.onrender.com/swagger-ui/index.html", "_blank", "noopener,noreferrer"); } },
+    { label: "Toggle Dark / Light Theme", meta: "Theme", action: toggleTheme },
+    { label: "Copy Email (eng.aalshami@gmail.com)", meta: "Clipboard", action: () => copyText("eng.aalshami@gmail.com") },
+    { label: "Download CV (PDF)", meta: "Google Drive", action: () => { window.open("https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view", "_blank", "noopener,noreferrer"); } },
+    { label: "GitHub — AK-Elshamy", meta: "External", action: () => { window.open("https://github.com/AK-Elshamy", "_blank", "noopener,noreferrer"); } },
+    { label: "LinkedIn — a-elshamy", meta: "External", action: () => { window.open("https://www.linkedin.com/in/a-elshamy", "_blank", "noopener,noreferrer"); } }
   ];
 
   const backdrop = document.createElement("div");
@@ -706,21 +669,10 @@
   backdrop.innerHTML = `
     <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="cmd-input-row">
-        <input
-          type="text"
-          class="cmd-input"
-          id="cmd-input"
-          placeholder="Jump to a stop, case study, toggle theme, or copy email..."
-          aria-label="Filter commands"
-          autocomplete="off"
-        />
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to a case study, toggle theme, or copy email..." aria-label="Filter commands" autocomplete="off" />
         <button type="button" class="cmd-close" id="cmd-close" aria-label="Close command palette">ESC</button>
       </div>
       <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands"></ul>
-      <div class="cmd-footer">
-        <span>↑↓ Navigate · Enter Select</span>
-        <span>ESC Close</span>
-      </div>
     </div>
   `;
   document.body.appendChild(backdrop);
@@ -729,59 +681,19 @@
   const cmdInput = backdrop.querySelector("#cmd-input");
   const cmdClose = backdrop.querySelector("#cmd-close");
   const cmdList = backdrop.querySelector("#cmd-list");
-  let filteredCommands = commands.slice();
-  let selectedIndex = 0;
-  let lastFocusedEl = null;
+  let filtered = commands.slice();
+  let selectedIdx = 0;
+  let lastFocus = null;
 
-  const fuzzyMatch = (text, query) => {
-    if (!query) return true;
-    const hay = text.toLowerCase();
-    if (hay.includes(query)) return true;
-    let qi = 0;
-    for (let i = 0; i < hay.length && qi < query.length; i++) {
-      if (hay[i] === query[qi]) qi++;
-    }
-    return qi === query.length;
-  };
-
-  const updateSelection = () => {
-    const items = Array.from(cmdList.querySelectorAll(".cmd-item"));
-    items.forEach((btn, idx) => {
-      const isSelected = idx === selectedIndex;
-      btn.classList.toggle("is-selected", isSelected);
-      if (btn.parentElement) btn.parentElement.setAttribute("aria-selected", String(isSelected));
-      if (isSelected) btn.scrollIntoView({ block: "nearest" });
-    });
-  };
-
-  const renderCommands = () => {
+  const renderPalette = () => {
     cmdList.innerHTML = "";
-    if (filteredCommands.length === 0) {
+    filtered.forEach((c, idx) => {
       const li = document.createElement("li");
-      li.className = "cmd-empty";
-      li.textContent = "No matching commands.";
-      cmdList.appendChild(li);
-      return;
-    }
-
-    filteredCommands.forEach((cmd, idx) => {
-      const li = document.createElement("li");
-      li.setAttribute("role", "option");
-      li.setAttribute("aria-selected", String(idx === selectedIndex));
-
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `cmd-item${idx === selectedIndex ? " is-selected" : ""}`;
-      btn.innerHTML = `<span>${escapeHtml(cmd.label)}</span><span class="cmd-item-meta">${escapeHtml(cmd.meta)}</span>`;
-      btn.addEventListener("click", () => {
-        closePalette();
-        cmd.action();
-      });
-      btn.addEventListener("mouseenter", () => {
-        selectedIndex = idx;
-        updateSelection();
-      });
-
+      btn.className = `cmd-item${idx === selectedIdx ? " is-selected" : ""}`;
+      btn.innerHTML = `<span>${c.label}</span><span class="cmd-item-meta">${c.meta}</span>`;
+      btn.addEventListener("click", () => { closePalette(); c.action(); });
       li.appendChild(btn);
       cmdList.appendChild(li);
     });
@@ -790,11 +702,11 @@
   const openPalette = () => {
     closeMobileMenu();
     pauseScroll();
-    lastFocusedEl = document.activeElement;
-    filteredCommands = commands.slice();
-    selectedIndex = 0;
+    lastFocus = document.activeElement;
+    filtered = commands.slice();
+    selectedIdx = 0;
     cmdInput.value = "";
-    renderCommands();
+    renderPalette();
     backdrop.hidden = false;
     cmdInput.focus();
   };
@@ -803,156 +715,44 @@
     if (backdrop.hidden) return;
     backdrop.hidden = true;
     resumeScroll();
-    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
-      lastFocusedEl.focus();
-    }
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   };
 
   cmdInput.addEventListener("input", () => {
     const q = cmdInput.value.trim().toLowerCase();
-    filteredCommands = commands.filter(
-      (cmd) => fuzzyMatch(`${cmd.label} ${cmd.keywords}`, q)
-    );
-    selectedIndex = 0;
-    renderCommands();
+    filtered = commands.filter((c) => c.label.toLowerCase().includes(q));
+    selectedIdx = 0;
+    renderPalette();
   });
 
   cmdClose.addEventListener("click", closePalette);
-  backdrop.addEventListener("click", (event) => {
-    if (event.target === backdrop) closePalette();
-  });
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closePalette(); });
 
-  document.addEventListener("keydown", (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-      event.preventDefault();
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
       if (backdrop.hidden) openPalette();
       else closePalette();
       return;
     }
-
     if (backdrop.hidden) return;
-
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closePalette();
-      return;
-    }
-    if (event.key === "ArrowDown" && filteredCommands.length > 0) {
-      event.preventDefault();
-      selectedIndex = (selectedIndex + 1) % filteredCommands.length;
-      updateSelection();
-      return;
-    }
-    if (event.key === "ArrowUp" && filteredCommands.length > 0) {
-      event.preventDefault();
-      selectedIndex = (selectedIndex - 1 + filteredCommands.length) % filteredCommands.length;
-      updateSelection();
-      return;
-    }
-    if (event.key === "Enter" && document.activeElement === cmdInput && filteredCommands[selectedIndex]) {
-      event.preventDefault();
-      const target = filteredCommands[selectedIndex];
+    if (e.key === "Escape") { e.preventDefault(); closePalette(); return; }
+    if (e.key === "ArrowDown" && filtered.length) { e.preventDefault(); selectedIdx = (selectedIdx + 1) % filtered.length; renderPalette(); return; }
+    if (e.key === "ArrowUp" && filtered.length) { e.preventDefault(); selectedIdx = (selectedIdx - 1 + filtered.length) % filtered.length; renderPalette(); return; }
+    if (e.key === "Enter" && document.activeElement === cmdInput && filtered[selectedIdx]) {
+      e.preventDefault();
+      const target = filtered[selectedIdx];
       closePalette();
       target.action();
       return;
     }
-    if (event.key === "Tab") {
-      const focusable = Array.from(
-        cmdDialog.querySelectorAll('input, button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-      );
-      if (focusable.length === 0) return;
+    if (e.key === "Tab") {
+      const focusable = Array.from(cmdDialog.querySelectorAll("input, button:not([disabled])"));
+      if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-
-  document.querySelectorAll("[data-open-palette]").forEach((trigger) => {
-    trigger.addEventListener("click", openPalette);
-  });
-
-  // =========================================================================
-  // Stage 4: Cached GitHub API Repo Loader (30-min sessionStorage TTL + Fallback)
-  // =========================================================================
-  const reposGrid = document.getElementById("repos-grid");
-  const reposStatus = document.getElementById("repos-status");
-
-  if (reposGrid && reposStatus) {
-    const CACHE_KEY = "ak_elshamy_repos_v1";
-    const TTL_MS = 30 * 60 * 1000;
-    const API_URL = "https://api.github.com/users/AK-Elshamy/repos?sort=updated&per_page=6";
-
-    const renderRepos = (repos, sourceLabel) => {
-      if (!Array.isArray(repos) || repos.length === 0) return;
-      reposGrid.innerHTML = "";
-      repos.slice(0, 6).forEach((repo) => {
-        const a = document.createElement("a");
-        a.className = "repo-mini";
-        a.href = repo.html_url || "https://github.com/AK-Elshamy";
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-
-        const desc = repo.description || "Public repository on GitHub.";
-        const lang = repo.language || "Code";
-        const stars = typeof repo.stargazers_count === "number" ? `★ ${repo.stargazers_count}` : "GitHub ↗";
-
-        a.innerHTML = `
-          <div>
-            <p class="repo-mini-name">${escapeHtml(repo.name || "repository")}</p>
-            <p class="repo-mini-desc">${escapeHtml(desc)}</p>
-          </div>
-          <div class="repo-mini-meta"><span>${escapeHtml(lang)}</span><span>${escapeHtml(stars)}</span></div>
-        `;
-        reposGrid.appendChild(a);
-      });
-      reposStatus.textContent = sourceLabel;
-    };
-
-    const loadRepos = async () => {
-      try {
-        const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-        if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw);
-          if (cached && Date.now() - cached.ts < TTL_MS && Array.isArray(cached.data)) {
-            renderRepos(cached.data, "Cached · GitHub API (30m TTL)");
-            return;
-          }
-        }
-      } catch {
-        // Ignore cache read error
-      }
-
-      const staticFallbackHtml = reposGrid.innerHTML;
-      reposStatus.textContent = "Fetching live repos...";
-      reposGrid.innerHTML = '<div class="repo-skeleton"></div><div class="repo-skeleton"></div><div class="repo-skeleton"></div>';
-
-      try {
-        const res = await fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        const data = await res.json();
-        const filtered = Array.isArray(data) ? data.filter((r) => !r.fork).slice(0, 6) : [];
-        if (filtered.length === 0) throw new Error("Empty repository list");
-
-        try {
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: filtered }));
-        } catch {
-          // Ignore storage quota
-        }
-        renderRepos(filtered, "Live · GitHub API");
-      } catch {
-        reposGrid.innerHTML = staticFallbackHtml;
-        reposStatus.textContent = "Static fallback · github.com/AK-Elshamy";
-      }
-    };
-
-    loadRepos();
-  }
 })();

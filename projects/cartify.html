@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../styles.css" />
@@ -51,36 +51,25 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="../index.html" aria-label="Ahmed Elshamy home">
-        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <span>Ahmed Elshamy</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
         <ul class="nav-list">
-          <li><a class="nav-link" href="../index.html#client">01·Client</a></li>
-          <li><a class="nav-link" href="../index.html#controller">02·Controller</a></li>
-          <li><a class="nav-link" href="../index.html#service">03·Service</a></li>
-          <li><a class="nav-link is-active" href="../index.html#repository">04·Repository</a></li>
-          <li><a class="nav-link" href="../index.html#database">05·Database</a></li>
+          <li><a class="nav-link is-active" href="../index.html#work">Work</a></li>
+          <li><a class="nav-link" href="../index.html#approach">Approach</a></li>
+          <li><a class="nav-link" href="../index.html#about">About</a></li>
+          <li><a class="nav-link" href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
         <button
           type="button"
-          class="cmd-trigger js-only"
-          data-open-palette
-          aria-label="Open command palette (Ctrl+K)"
-        >
-          <span>Command</span>
-          <kbd class="cmd-kbd">Ctrl K</kbd>
-        </button>
-
-        <button
-          type="button"
           class="icon-btn js-only"
           id="theme-toggle"
-          aria-label="Toggle light and dark theme"
+          aria-label="Toggle dark and light theme"
           title="Toggle theme"
         >
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -116,11 +105,10 @@
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="container mobile-nav-inner">
-        <a class="mobile-nav-link" href="../index.html#client">01 · Client</a>
-        <a class="mobile-nav-link" href="../index.html#controller">02 · Controller</a>
-        <a class="mobile-nav-link" href="../index.html#service">03 · Service</a>
-        <a class="mobile-nav-link" href="../index.html#repository">04 · Repository</a>
-        <a class="mobile-nav-link" href="../index.html#database">05 · Database</a>
+        <a class="mobile-nav-link" href="../index.html#work">Work</a>
+        <a class="mobile-nav-link" href="../index.html#approach">Approach</a>
+        <a class="mobile-nav-link" href="../index.html#about">About</a>
+        <a class="mobile-nav-link" href="../index.html#contact">Contact</a>
         <a
           class="btn btn-primary mobile-cv-btn"
           href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view"
@@ -138,7 +126,7 @@
   <main id="main-content">
     <section class="case-header">
       <div class="container container-narrow">
-        <a class="breadcrumb" href="../index.html#repository">← Back to Repository</a>
+        <a class="breadcrumb" href="../index.html#work">← Back to Work</a>
         <p class="eyebrow">Case Study 01 / E-Commerce Backend</p>
         <h1 class="case-title">Cartify</h1>
         <p class="case-lead">
@@ -213,42 +201,42 @@
 
         <div class="arch-diagram-box">
           <svg viewBox="0 0 760 156" role="img" aria-label="Cartify checkout concurrency and idempotency pipeline: Request with Idempotency-Key, UNIQUE constraint check, Ordered PESSIMISTIC_WRITE locks with SELECT FOR UPDATE, Payment strategy CARD or COD, Atomic commit">
-            <rect x="6" y="26" width="128" height="96" rx="6" fill="#0D1119" stroke="#232B3A" stroke-width="1.5"/>
-            <text x="70" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 01</text>
-            <text x="70" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Request</text>
-            <text x="70" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">Idempotency-Key</text>
+            <rect x="6" y="26" width="128" height="96" rx="6" fill="#150B25" stroke="#432B68" stroke-width="1.5"/>
+            <text x="70" y="56" text-anchor="middle" fill="#FFB627" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 01</text>
+            <text x="70" y="77" text-anchor="middle" fill="#F7F1FF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Request</text>
+            <text x="70" y="96" text-anchor="middle" fill="#B7A8CF" font-family="JetBrains Mono, monospace" font-size="9.5">Idempotency-Key</text>
 
-            <path class="svg-flow" d="M134 74H154" stroke="#818CF8" stroke-width="1.6"/>
-            <polygon points="154,69 162,74 154,79" fill="#818CF8"/>
+            <path class="svg-flow" d="M134 74H154" stroke="#FFB627" stroke-width="1.6"/>
+            <polygon points="154,69 162,74 154,79" fill="#FFB627"/>
 
-            <rect x="162" y="26" width="128" height="96" rx="6" fill="#0D1119" stroke="#818CF8" stroke-width="1.5"/>
-            <text x="226" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 02</text>
-            <text x="226" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">UNIQUE Check</text>
-            <text x="226" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">payments.idem_key</text>
+            <rect x="162" y="26" width="128" height="96" rx="6" fill="#150B25" stroke="#FFB627" stroke-width="1.5"/>
+            <text x="226" y="56" text-anchor="middle" fill="#FFB627" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 02</text>
+            <text x="226" y="77" text-anchor="middle" fill="#F7F1FF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">UNIQUE Check</text>
+            <text x="226" y="96" text-anchor="middle" fill="#B7A8CF" font-family="JetBrains Mono, monospace" font-size="9.5">payments.idem_key</text>
 
-            <path class="svg-flow" d="M290 74H310" stroke="#818CF8" stroke-width="1.6"/>
-            <polygon points="310,69 318,74 310,79" fill="#818CF8"/>
+            <path class="svg-flow" d="M290 74H310" stroke="#FFB627" stroke-width="1.6"/>
+            <polygon points="310,69 318,74 310,79" fill="#FFB627"/>
 
-            <rect x="318" y="26" width="144" height="96" rx="6" fill="#0D1119" stroke="#818CF8" stroke-width="1.5"/>
-            <text x="390" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 03</text>
-            <text x="390" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">SELECT FOR UPDATE</text>
-            <text x="390" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">Ordered Product Locks</text>
+            <rect x="318" y="26" width="144" height="96" rx="6" fill="#150B25" stroke="#FFB627" stroke-width="1.5"/>
+            <text x="390" y="56" text-anchor="middle" fill="#FFB627" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 03</text>
+            <text x="390" y="77" text-anchor="middle" fill="#F7F1FF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">SELECT FOR UPDATE</text>
+            <text x="390" y="96" text-anchor="middle" fill="#B7A8CF" font-family="JetBrains Mono, monospace" font-size="9.5">Ordered Product Locks</text>
 
-            <path class="svg-flow" d="M462 74H482" stroke="#818CF8" stroke-width="1.6"/>
-            <polygon points="482,69 490,74 482,79" fill="#818CF8"/>
+            <path class="svg-flow" d="M462 74H482" stroke="#FFB627" stroke-width="1.6"/>
+            <polygon points="482,69 490,74 482,79" fill="#FFB627"/>
 
-            <rect x="490" y="26" width="128" height="96" rx="6" fill="#0D1119" stroke="#232B3A" stroke-width="1.5"/>
-            <text x="554" y="56" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 04</text>
-            <text x="554" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Payment Strategy</text>
-            <text x="554" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">CARD | COD</text>
+            <rect x="490" y="26" width="128" height="96" rx="6" fill="#150B25" stroke="#432B68" stroke-width="1.5"/>
+            <text x="554" y="56" text-anchor="middle" fill="#FFB627" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 04</text>
+            <text x="554" y="77" text-anchor="middle" fill="#F7F1FF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Payment Strategy</text>
+            <text x="554" y="96" text-anchor="middle" fill="#B7A8CF" font-family="JetBrains Mono, monospace" font-size="9.5">CARD | COD</text>
 
-            <path class="svg-flow" d="M618 74H636" stroke="#34D399" stroke-width="1.6"/>
-            <polygon points="636,69 644,74 636,79" fill="#34D399"/>
+            <path class="svg-flow" d="M618 74H636" stroke="#3DDC97" stroke-width="1.6"/>
+            <polygon points="636,69 644,74 636,79" fill="#3DDC97"/>
 
-            <rect x="644" y="26" width="110" height="96" rx="6" fill="#0D1119" stroke="#34D399" stroke-width="1.5"/>
-            <text x="699" y="56" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 05</text>
-            <text x="699" y="77" text-anchor="middle" fill="#F3F6FA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Atomic Commit</text>
-            <text x="699" y="96" text-anchor="middle" fill="#B4C0D2" font-family="JetBrains Mono, monospace" font-size="9.5">PostgreSQL 17</text>
+            <rect x="644" y="26" width="110" height="96" rx="6" fill="#150B25" stroke="#3DDC97" stroke-width="1.5"/>
+            <text x="699" y="56" text-anchor="middle" fill="#3DDC97" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 05</text>
+            <text x="699" y="77" text-anchor="middle" fill="#F7F1FF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Atomic Commit</text>
+            <text x="699" y="96" text-anchor="middle" fill="#B7A8CF" font-family="JetBrains Mono, monospace" font-size="9.5">PostgreSQL 17</text>
           </svg>
           <p class="arch-diagram-caption">
             Modular monolith in layered Spring Boot 4 modules · Stateless JWT + RBAC at the API edge.
@@ -500,19 +488,16 @@ docker compose up --build -d
     </section>
 
     <div class="container container-narrow case-nav-footer">
-      <a class="text-link" href="../index.html#projects">← All Projects</a>
+      <a class="text-link" href="../index.html#work">← All Work</a>
       <a class="case-study-link" href="payflow.html">Next: PayFlow Case Study →</a>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">AE</span>
-        <span>&copy; <span id="year">2026</span> Ahmed Elshamy</span>
-      </div>
+      <span>&copy; <span id="year">2026</span> Ahmed Elshamy · Cairo, Egypt</span>
       <div class="footer-links">
-        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#work">Work</a>
         <a href="https://github.com/AK-Elshamy" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/a-elshamy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:eng.aalshami@gmail.com">Email</a>
