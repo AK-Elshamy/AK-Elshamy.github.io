@@ -1,0 +1,95 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate JavaScript syntax
+        run: node --check script.js
+
+      - name: Validate HTML structure, internal links, and local assets
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          root = Path(".")
+          html_files = sorted(root.rglob("*.html"))
+          assert html_files, "No HTML files found"
+
+          errors = []
+
+          class LinkAndImgChecker(HTMLParser):
+              def __init__(self, current_file: Path):
+                  super().__init__()
+                  self.current_file = current_file
+                  self.has_title = False
+                  self.has_main = False
+
+              def handle_starttag(self, tag, attrs):
+                  attr_map = dict(attrs)
+                  if tag == "title":
+                      self.has_title = True
+                  if tag == "main":
+                      self.has_main = True
+                  if tag == "img":
+                      if "alt" not in attr_map:
+                          errors.append(f"{self.current_file}: <img> missing alt attribute")
+                      src = attr_map.get("src", "")
+                      if src and not src.startswith(("http://", "https://", "data:")):
+                          resolved = (self.current_file.parent / src).resolve()
+                          if not resolved.exists():
+                              errors.append(f"{self.current_file}: missing local image {src}")
+                  if tag in ("a", "link", "script"):
+                      ref = attr_map.get("href") or attr_map.get("src") or ""
+                      if not ref or ref.startswith(("http://", "https://", "mailto:", "tel:", "#", "data:")):
+                          return
+                      path_only = ref.split("#", 1)[0].split("?", 1)[0]
+                      if path_only:
+                          resolved = (self.current_file.parent / path_only).resolve()
+                          if not resolved.exists():
+                              errors.append(f"{self.current_file}: broken local reference {ref}")
+
+          for html_file in html_files:
+              content = html_file.read_text(encoding="utf-8")
+              if not content.lstrip().lower().startswith("<!doctype html>"):
+                  errors.append(f"{html_file}: missing <!DOCTYPE html>")
+              parser = LinkAndImgChecker(html_file)
+              parser.feed(content)
+              if not parser.has_title:
+                  errors.append(f"{html_file}: missing <title>")
+              if not parser.has_main:
+                  errors.append(f"{html_file}: missing <main>")
+
+          for required in ("sitemap.xml", "robots.txt", "assets/og-card.png", "assets/ahmed-portrait.png"):
+              if not (root / required).exists():
+                  errors.append(f"Missing required file: {required}")
+
+          if errors:
+              for err in errors:
+                  print("ERROR:", err)
+              raise SystemExit(1)
+
+          print(f"Validated {len(html_files)} HTML files, internal links, and local assets cleanly.")
+          PY

@@ -1,197 +1,18 @@
 (() => {
   "use strict";
 
-  // Enable progressive-enhancement UI only when JS runs
   document.documentElement.classList.add("js-enabled");
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // Keep footer year accurate
+  // Footer year
   const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // 1. Scroll Progress Hairline
-  const progressBar = document.createElement("div");
-  progressBar.className = "scroll-progress";
-  progressBar.setAttribute("aria-hidden", "true");
-  document.body.prepend(progressBar);
-
-  const updateScrollProgress = () => {
-    const docEl = document.documentElement;
-    const maxScroll = docEl.scrollHeight - window.innerHeight;
-    const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
-    progressBar.style.transform = `scaleX(${ratio})`;
-  };
-
-  window.addEventListener("scroll", updateScrollProgress, { passive: true });
-  window.addEventListener("resize", updateScrollProgress, { passive: true });
-  updateScrollProgress();
-
-  // 2. Silky-Smooth Mouse Wheel & Inertia Scrolling (Lenis with graceful fallback)
-  let lenis = null;
-  if (!prefersReducedMotion && typeof window.Lenis === "function") {
-    try {
-      lenis = new window.Lenis({
-        lerp: 0.085,
-        smoothWheel: true,
-        wheelMultiplier: 0.95
-      });
-
-      lenis.on("scroll", updateScrollProgress);
-
-      const rafLoop = (time) => {
-        lenis.raf(time);
-        window.requestAnimationFrame(rafLoop);
-      };
-      window.requestAnimationFrame(rafLoop);
-    } catch {
-      lenis = null;
-    }
-  }
-
-  const pauseScroll = () => {
-    if (lenis) lenis.stop();
-  };
-
-  const resumeScroll = () => {
-    if (lenis) lenis.start();
-  };
-
-  // Wire Lenis smoothly to all same-page internal anchor links
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (event) => {
-      const href = anchor.getAttribute("href");
-      if (!href || href === "#") return;
-      const target = document.querySelector(href);
-      if (!target) return;
-      if (lenis) {
-        event.preventDefault();
-        lenis.scrollTo(target, { offset: -76 });
-      }
-    });
-  });
-
-  // 3. Mouse-Reactive Spotlight Cards (rAF-throttled)
-  if (hasFinePointer && !prefersReducedMotion) {
-    const spotlightSelectors = [
-      ".project-card",
-      ".principle-card",
-      ".journey-item",
-      ".timeline-step",
-      ".portrait-card",
-      ".dossier-card",
-      ".diagram-frame",
-      ".arch-diagram-box",
-      ".decision-card",
-      ".panel",
-      ".contact-box"
-    ].join(", ");
-
-    document.querySelectorAll(spotlightSelectors).forEach((card) => {
-      let framePending = false;
-      let latestX = 0;
-      let latestY = 0;
-
-      card.addEventListener("pointermove", (event) => {
-        const rect = card.getBoundingClientRect();
-        latestX = event.clientX - rect.left;
-        latestY = event.clientY - rect.top;
-
-        if (!framePending) {
-          framePending = true;
-          window.requestAnimationFrame(() => {
-            card.style.setProperty("--mouse-x", `${latestX}px`);
-            card.style.setProperty("--mouse-y", `${latestY}px`);
-            framePending = false;
-          });
-        }
-      }, { passive: true });
-    });
-
-    // 4. Minimalist Cursor Follower Ring (Desktop Fine Pointer Only)
-    const ring = document.createElement("div");
-    ring.className = "cursor-ring";
-    ring.setAttribute("aria-hidden", "true");
-    document.body.appendChild(ring);
-
-    let targetX = -100;
-    let targetY = -100;
-    let currentX = -100;
-    let currentY = -100;
-    let currentScale = 1;
-    let targetScale = 1;
-    let ringVisible = false;
-
-    const interactiveSelector =
-      'a, button, [role="tab"], .project-card, .dossier-card, .timeline-step, .decision-card, .chip';
-
-    document.addEventListener("pointermove", (event) => {
-      targetX = event.clientX;
-      targetY = event.clientY;
-      if (!ringVisible) {
-        currentX = targetX;
-        currentY = targetY;
-        ringVisible = true;
-        ring.classList.add("is-visible");
-      }
-      const hoveringInteractive = Boolean(event.target && event.target.closest(interactiveSelector));
-      ring.classList.toggle("is-hovering", hoveringInteractive);
-      targetScale = hoveringInteractive ? 1.5 : 1;
-    }, { passive: true });
-
-    document.addEventListener("pointerleave", () => {
-      ringVisible = false;
-      ring.classList.remove("is-visible");
-    });
-
-    const animateRing = () => {
-      if (ringVisible) {
-        currentX += (targetX - currentX) * 0.18;
-        currentY += (targetY - currentY) * 0.18;
-        currentScale += (targetScale - currentScale) * 0.18;
-        ring.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(${currentScale.toFixed(3)})`;
-      }
-      window.requestAnimationFrame(animateRing);
-    };
-    window.requestAnimationFrame(animateRing);
-  }
-
-  // 5. Smooth Scroll-Triggered Stagger Reveals (JS-enabled only, reduced-motion safe)
-  const revealTargets = Array.from(
-    document.querySelectorAll(
-      ".section-header, .project-card, .principle-row, .timeline-step, .panel, .contact-box, .case-section, .decision-card"
-    )
-  );
-
-  if (!prefersReducedMotion && "IntersectionObserver" in window && revealTargets.length > 0) {
-    revealTargets.forEach((el) => {
-      el.classList.add("reveal");
-      const parent = el.parentElement;
-      if (parent && (parent.matches(".projects-grid, .timeline, .principles-list, .decision-grid, .about-grid"))) {
-        const idx = Array.from(parent.children).indexOf(el);
-        el.style.setProperty("--reveal-delay", `${Math.min(idx * 70, 280)}ms`);
-      }
-    });
-
-    const revealObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
-    );
-
-    revealTargets.forEach((el) => revealObserver.observe(el));
-  }
-
-  // Toast notification helper
+  // =========================================================================
+  // Toast Notifications
+  // =========================================================================
   let toastEl = document.getElementById("site-toast");
   if (!toastEl) {
     toastEl = document.createElement("div");
@@ -220,27 +41,280 @@
         return true;
       }
     } catch {
-      // Fall through to legacy copy fallback
+      // Fallback below
     }
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.setAttribute("readonly", "");
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
-    textarea.select();
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
     let ok = false;
     try {
       ok = document.execCommand("copy");
     } catch {
       ok = false;
     } finally {
-      document.body.removeChild(textarea);
+      document.body.removeChild(ta);
     }
     return ok;
   };
 
-  // Mobile navigation toggle & backdrop scrim
+  // =========================================================================
+  // Stage 1: Dark / Light Theme Toggle (persisted in localStorage)
+  // =========================================================================
+  const toggleTheme = () => {
+    const current = document.documentElement.getAttribute("data-theme") || "dark";
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Ignore storage restrictions
+    }
+    showToast(`200 OK · Theme switched to ${next}`);
+  };
+
+  const themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", toggleTheme);
+  }
+
+  // =========================================================================
+  // Stage 2: Synchronized Lenis + GSAP ScrollTrigger + SVG Request Spine
+  // =========================================================================
+  const hasGSAP = typeof window.gsap !== "undefined";
+  const hasScrollTrigger = typeof window.ScrollTrigger !== "undefined";
+  if (hasGSAP && hasScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+  }
+
+  const spineProgress = document.getElementById("spine-progress");
+  const spinePacket = document.getElementById("spine-packet");
+  const railPct = document.getElementById("rail-pct");
+  const railBtns = Array.from(document.querySelectorAll(".rail-btn"));
+  const spineNodes = Array.from(document.querySelectorAll("[data-spine-stop]"));
+  const navLinks = Array.from(document.querySelectorAll(".site-nav .nav-link"));
+
+  const updateRequestProgress = () => {
+    const docEl = document.documentElement;
+    const maxScroll = docEl.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+
+    if (spineProgress) {
+      const totalLen = 328;
+      spineProgress.style.strokeDashoffset = String((totalLen * (1 - ratio)).toFixed(2));
+    }
+    if (spinePacket) {
+      const cy = 16 + 328 * ratio;
+      spinePacket.setAttribute("cy", cy.toFixed(1));
+    }
+    if (railPct) {
+      railPct.textContent = `${Math.round(ratio * 100)}%`;
+    }
+  };
+
+  let lenis = null;
+  if (!prefersReducedMotion && typeof window.Lenis === "function") {
+    try {
+      lenis = new window.Lenis({
+        lerp: 0.085,
+        smoothWheel: true,
+        wheelMultiplier: 0.95
+      });
+
+      lenis.on("scroll", () => {
+        updateRequestProgress();
+        if (hasScrollTrigger) window.ScrollTrigger.update();
+      });
+
+      if (hasGSAP) {
+        window.gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        window.gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (time) => {
+          lenis.raf(time);
+          window.requestAnimationFrame(raf);
+        };
+        window.requestAnimationFrame(raf);
+      }
+    } catch {
+      lenis = null;
+    }
+  }
+
+  window.addEventListener("scroll", updateRequestProgress, { passive: true });
+  window.addEventListener("resize", updateRequestProgress, { passive: true });
+  updateRequestProgress();
+
+  const pauseScroll = () => { if (lenis) lenis.stop(); };
+  const resumeScroll = () => { if (lenis) lenis.start(); };
+
+  const scrollToTarget = (selector) => {
+    const target = document.querySelector(selector);
+    if (!target) return;
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -74 });
+    } else {
+      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    }
+  };
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#") return;
+      if (document.querySelector(href)) {
+        event.preventDefault();
+        scrollToTarget(href);
+      }
+    });
+  });
+
+  railBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-jump");
+      if (target) scrollToTarget(target);
+    });
+  });
+
+  // Active Stop Highlighting (Spine + Rail + Header Nav)
+  const stopSections = Array.from(document.querySelectorAll("[data-stop]"));
+  const setActiveStop = (stopId) => {
+    spineNodes.forEach((n) => n.classList.toggle("is-active", n.getAttribute("data-spine-stop") === stopId));
+    railBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-jump") === `#${stopId}`));
+    navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === `#${stopId}`));
+  };
+
+  if ("IntersectionObserver" in window && stopSections.length > 0) {
+    const stopObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveStop(entry.target.getAttribute("data-stop"));
+          }
+        });
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
+    );
+    stopSections.forEach((sec) => stopObserver.observe(sec));
+  }
+
+  // GSAP ScrollTrigger subtle section reveals (GPU-composited only)
+  if (!prefersReducedMotion && hasGSAP && hasScrollTrigger) {
+    window.gsap.utils.toArray(".lifecycle-section, .case-section").forEach((sec) => {
+      window.gsap.fromTo(
+        sec,
+        { opacity: 0.25, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sec,
+            start: "top 88%",
+            once: true
+          }
+        }
+      );
+    });
+  }
+
+  // =========================================================================
+  // Stage 2: Zero-Lag Custom Cursor (Desktop Fine Pointer Only) + Magnetic CTA
+  // =========================================================================
+  if (hasFinePointer && !prefersReducedMotion) {
+    const dot = document.createElement("div");
+    dot.className = "cursor-dot";
+    dot.setAttribute("aria-hidden", "true");
+
+    const ring = document.createElement("div");
+    ring.className = "cursor-ring";
+    ring.setAttribute("aria-hidden", "true");
+
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+
+    let pointerX = -100;
+    let pointerY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let cursorVisible = false;
+
+    const interactiveSel = 'a, button, input, [role="tab"]';
+
+    document.addEventListener("pointermove", (event) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+
+      // Instantaneous 0ms lag for inner dot
+      dot.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
+
+      if (!cursorVisible) {
+        ringX = pointerX;
+        ringY = pointerY;
+        cursorVisible = true;
+        dot.classList.add("is-visible");
+        ring.classList.add("is-visible");
+      }
+
+      const target = event.target;
+      const viewCard = target && target.closest ? target.closest('[data-cursor="view"]') : null;
+      const interactive = target && target.closest ? target.closest(interactiveSel) : null;
+
+      if (viewCard && !interactive) {
+        ring.classList.add("is-view");
+        ring.classList.remove("is-hovering");
+        ring.textContent = "View";
+        dot.classList.add("is-hidden");
+      } else {
+        ring.classList.remove("is-view");
+        ring.textContent = "";
+        dot.classList.remove("is-hidden");
+        ring.classList.toggle("is-hovering", Boolean(interactive));
+      }
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", () => {
+      cursorVisible = false;
+      dot.classList.remove("is-visible");
+      ring.classList.remove("is-visible");
+    });
+
+    const animateRing = () => {
+      if (cursorVisible) {
+        ringX += (pointerX - ringX) * 0.16;
+        ringY += (pointerY - ringY) * 0.16;
+        ring.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0)`;
+      }
+      window.requestAnimationFrame(animateRing);
+    };
+    window.requestAnimationFrame(animateRing);
+
+    // Subtle magnetic pull (max 6px) on primary CTA buttons
+    document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+      btn.addEventListener("pointermove", (event) => {
+        const rect = btn.getBoundingClientRect();
+        const relX = (event.clientX - rect.left) / rect.width - 0.5;
+        const relY = (event.clientY - rect.top) / rect.height - 0.5;
+        const dx = Math.max(-6, Math.min(6, relX * 12));
+        const dy = Math.max(-6, Math.min(6, relY * 12));
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      }, { passive: true });
+
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  // =========================================================================
+  // Mobile Navigation & Backdrop Scrim
+  // =========================================================================
   const menuToggle = document.querySelector(".menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
   const mobileScrim = document.getElementById("mobile-nav-scrim");
@@ -262,17 +336,13 @@
     };
 
     menuToggle.addEventListener("click", () => {
-      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-      if (isExpanded) {
-        closeMobileMenu();
-      } else {
-        openMobileMenu();
-      }
+      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+      if (expanded) closeMobileMenu();
+      else openMobileMenu();
     });
 
-    if (mobileScrim) {
-      mobileScrim.addEventListener("click", closeMobileMenu);
-    }
+    if (mobileScrim) mobileScrim.addEventListener("click", closeMobileMenu);
+    mobileNav.querySelectorAll("a").forEach((l) => l.addEventListener("click", closeMobileMenu));
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !mobileNav.hidden) {
@@ -281,18 +351,235 @@
       }
     });
 
-    mobileNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMobileMenu);
-    });
-
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 760 && !mobileNav.hidden) {
-        closeMobileMenu();
-      }
+      if (window.innerWidth > 760 && !mobileNav.hidden) closeMobileMenu();
     });
   }
 
-  // One-click copy email in Contact section
+  // =========================================================================
+  // Stage 3: Interactive JSON API Console (02 · CONTROLLER)
+  // =========================================================================
+  const consoleForm = document.getElementById("console-form");
+  const consoleInput = document.getElementById("console-input");
+  const consoleOutput = document.getElementById("console-output");
+  const consoleStatus = document.getElementById("console-status");
+  const consoleLatency = document.getElementById("console-latency");
+  const consoleChips = Array.from(document.querySelectorAll(".console-chip"));
+
+  const apiRoutes = {
+    "GET /projects": {
+      status: "200 OK",
+      ok: true,
+      body: {
+        count: 3,
+        projects: [
+          {
+            name: "Cartify",
+            repo: "github.com/AK-Elshamy/cartify-ecommerce-backend",
+            liveSwagger: "https://cartify-api-jizl.onrender.com/swagger-ui/index.html",
+            stack: ["Java 25", "Spring Boot 4", "PostgreSQL 17", "Docker", "JUnit 5"],
+            highlight: "SELECT FOR UPDATE ordered locks + unique idempotency_key + 8-thread CI test"
+          },
+          {
+            name: "PayFlow",
+            repo: "github.com/AK-Elshamy/payflow-wallet-system",
+            stack: ["Java 25", "Spring Boot 4", "Spring Data JPA", "MySQL 8"],
+            highlight: "Double-entry DEBIT/CREDIT ledger + min/max PESSIMISTIC_WRITE wallet locks"
+          },
+          {
+            name: "WorkFlow",
+            repo: "github.com/AK-Elshamy/workflow-backend",
+            stack: ["Java 25", "Spring Boot 4", "Spring Security (JWT)", "MySQL 8", "JaCoCo"],
+            highlight: "Membership-based authorization + 15 JUnit & Mockito unit tests"
+          }
+        ]
+      }
+    },
+    "GET /skills": {
+      status: "200 OK",
+      ok: true,
+      body: {
+        backend: ["Java 25", "Spring Boot 4", "Spring Security (JWT & RBAC)", "Spring Data JPA", "Hibernate", "OpenAPI 3"],
+        databases: ["PostgreSQL 17", "MySQL 8", "Pessimistic Locking", "CHECK & UNIQUE Constraints"],
+        delivery: ["Docker", "Docker Compose", "GitHub Actions", "Maven", "JUnit 5", "Mockito", "JaCoCo"]
+      }
+    },
+    "GET /about": {
+      status: "200 OK",
+      ok: true,
+      body: {
+        name: "Ahmed Elshamy",
+        role: "Software Engineer | Java & Spring Boot",
+        education: "B.Sc. Information Systems, Benha University (FCAI), expected June 2027 (Very Good)",
+        location: "Cairo, Egypt (open to relocating)",
+        credentials: {
+          ecpc2024: "61st place",
+          codeforcesMaxRating: 1564,
+          leetcodeSolved: "300+",
+          english: "Upper-Intermediate"
+        }
+      }
+    },
+    "GET /availability": {
+      status: "200 OK",
+      ok: true,
+      body: {
+        status: "Available for freelance projects now, and open to full-time roles from September 2027.",
+        location: "Cairo, Egypt",
+        willingToRelocate: true,
+        contact: {
+          email: "eng.aalshami@gmail.com",
+          phone: "+20 102 409 0273"
+        }
+      }
+    },
+    help: {
+      status: "200 OK",
+      ok: true,
+      body: {
+        commands: ["GET /projects", "GET /skills", "GET /about", "GET /availability", "help", "clear"]
+      }
+    }
+  };
+
+  const escapeHtml = (str) =>
+    str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const highlightJson = (obj) => {
+    const raw = escapeHtml(JSON.stringify(obj, null, 2));
+    return raw.replace(
+      /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)/g,
+      (match) => {
+        if (/^"/.test(match)) {
+          return /:$/.test(match)
+            ? `<span class="json-key">${match}</span>`
+            : `<span class="json-str">${match}</span>`;
+        }
+        if (/true|false|null/.test(match)) {
+          return `<span class="json-bool">${match}</span>`;
+        }
+        return `<span class="json-num">${match}</span>`;
+      }
+    );
+  };
+
+  const runConsoleCommand = (rawCmd) => {
+    if (!consoleOutput || !consoleStatus || !consoleLatency) return;
+    const trimmed = rawCmd.trim();
+    const normalized = trimmed.toLowerCase();
+
+    consoleChips.forEach((c) => {
+      c.classList.toggle("is-active", (c.getAttribute("data-cmd") || "").toLowerCase() === normalized);
+    });
+
+    if (normalized === "clear") {
+      consoleOutput.innerHTML = "<code>// Console cleared. Try GET /projects or help</code>";
+      consoleStatus.textContent = "200 OK";
+      consoleStatus.classList.remove("is-error");
+      consoleLatency.textContent = "1ms";
+      return;
+    }
+
+    const key = Object.keys(apiRoutes).find((k) => k.toLowerCase() === normalized);
+    const route = key ? apiRoutes[key] : null;
+    const latency = `${9 + Math.floor(Math.random() * 6)}ms`;
+
+    if (route) {
+      consoleStatus.textContent = route.status;
+      consoleStatus.classList.remove("is-error");
+      consoleLatency.textContent = latency;
+      consoleOutput.innerHTML = `<code>${highlightJson(route.body)}</code>`;
+    } else {
+      consoleStatus.textContent = "404 Not Found";
+      consoleStatus.classList.add("is-error");
+      consoleLatency.textContent = latency;
+      consoleOutput.innerHTML = `<code>${highlightJson({
+        status: 404,
+        error: "Not Found",
+        message: `No handler for '${trimmed || "(empty)"}'`,
+        hint: "Try GET /projects, GET /skills, GET /about, GET /availability, or help"
+      })}</code>`;
+    }
+  };
+
+  if (consoleForm && consoleInput) {
+    runConsoleCommand("GET /projects");
+    consoleForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      runConsoleCommand(consoleInput.value);
+    });
+    consoleChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const cmd = chip.getAttribute("data-cmd") || "help";
+        consoleInput.value = cmd;
+        runConsoleCommand(cmd);
+      });
+    });
+  }
+
+  // =========================================================================
+  // Stage 3: Animated Project Tech Filtering (FLIP)
+  // =========================================================================
+  const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
+  const projectCards = Array.from(document.querySelectorAll("#projects-grid .project-card"));
+
+  if (filterPills.length > 0 && projectCards.length > 0) {
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const filter = pill.getAttribute("data-filter") || "all";
+        filterPills.forEach((p) => p.classList.toggle("is-active", p === pill));
+
+        // First: capture current positions
+        const firstRects = new Map();
+        projectCards.forEach((card) => {
+          if (!card.classList.contains("is-filtered-out")) {
+            firstRects.set(card, card.getBoundingClientRect());
+          }
+        });
+
+        // Last: toggle visibility
+        projectCards.forEach((card) => {
+          const tags = (card.getAttribute("data-tags") || "").split(/\s+/);
+          const match = filter === "all" || tags.includes(filter);
+          card.classList.toggle("is-filtered-out", !match);
+        });
+
+        if (prefersReducedMotion) return;
+
+        // Invert & Play
+        projectCards.forEach((card) => {
+          if (card.classList.contains("is-filtered-out")) return;
+          const prev = firstRects.get(card);
+          const next = card.getBoundingClientRect();
+          if (prev) {
+            const dx = prev.left - next.left;
+            const dy = prev.top - next.top;
+            if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+              card.animate(
+                [
+                  { transform: `translate3d(${dx}px, ${dy}px, 0)` },
+                  { transform: "translate3d(0, 0, 0)" }
+                ],
+                { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+              );
+            }
+          } else {
+            card.animate(
+              [
+                { opacity: 0, transform: "translate3d(0, 12px, 0)" },
+                { opacity: 1, transform: "translate3d(0, 0, 0)" }
+              ],
+              { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+            );
+          }
+        });
+      });
+    });
+  }
+
+  // =========================================================================
+  // One-Click Copy Email & Code Block Copy Buttons
+  // =========================================================================
   const copyEmailBtn = document.getElementById("copy-email-btn");
   const copyFeedback = document.getElementById("copy-feedback");
 
@@ -307,20 +594,18 @@
         copyEmailBtn.classList.add("is-copied");
         if (labelEl) labelEl.textContent = "Copied";
         if (copyFeedback) copyFeedback.textContent = "Copied eng.aalshami@gmail.com to clipboard.";
-        showToast("Copied eng.aalshami@gmail.com");
+        showToast("200 OK · Email copied");
         if (resetTimer) window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(() => {
           copyEmailBtn.classList.remove("is-copied");
           if (labelEl) labelEl.textContent = "Copy Email";
           if (copyFeedback) copyFeedback.textContent = "";
         }, 2500);
-      } else if (copyFeedback) {
-        copyFeedback.textContent = "Copy unavailable — please copy eng.aalshami@gmail.com manually.";
       }
     });
   }
 
-  // Tabbed Code & Payload Inspector (progressive enhancement)
+  // Tabbed Code & Payload Inspector on Case Study Pages
   document.querySelectorAll(".inspector").forEach((inspector) => {
     const tabs = Array.from(inspector.querySelectorAll('[role="tab"]'));
     const panels = Array.from(inspector.querySelectorAll('[role="tabpanel"]'));
@@ -363,7 +648,6 @@
     });
   });
 
-  // One-click Copy buttons on code blocks
   document.querySelectorAll(".copy-code-btn").forEach((btn) => {
     let timer = null;
     btn.addEventListener("click", async () => {
@@ -374,6 +658,7 @@
       if (ok) {
         btn.classList.add("is-copied");
         btn.textContent = "Copied";
+        showToast("200 OK · Snippet copied");
         if (timer) window.clearTimeout(timer);
         timer = window.setTimeout(() => {
           btn.classList.remove("is-copied");
@@ -383,70 +668,35 @@
     });
   });
 
-  // Command Palette (Ctrl+K / Cmd+K + navbar trigger, focus trapped)
+  // =========================================================================
+  // Stage 3: Command Palette (Ctrl+K / Cmd+K + Focus Trap)
+  // =========================================================================
   const isProjectPage = window.location.pathname.includes("/projects/");
   const rootPrefix = isProjectPage ? "../" : "";
 
   const commands = [
-    {
-      label: "Cartify — Case Study",
-      meta: "Project",
-      keywords: "cartify ecommerce locking idempotency postgresql",
-      action: () => { window.location.href = `${rootPrefix}projects/cartify.html`; }
-    },
-    {
-      label: "PayFlow — Case Study",
-      meta: "Project",
-      keywords: "payflow wallet ledger transfer mysql",
-      action: () => { window.location.href = `${rootPrefix}projects/payflow.html`; }
-    },
-    {
-      label: "WorkFlow — Case Study",
-      meta: "Project",
-      keywords: "workflow tasks jwt rbac security authorization",
-      action: () => { window.location.href = `${rootPrefix}projects/workflow.html`; }
-    },
-    {
-      label: "Cartify Live Swagger UI",
-      meta: "External · Render",
-      keywords: "swagger openapi api live docs cartify render",
-      action: () => {
-        window.open("https://cartify-api-jizl.onrender.com/swagger-ui/index.html", "_blank", "noopener,noreferrer");
-      }
-    },
-    {
-      label: "Download CV (PDF)",
-      meta: "Google Drive",
-      keywords: "cv resume pdf download",
-      action: () => {
-        window.open("https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view", "_blank", "noopener,noreferrer");
-      }
-    },
+    { label: "01 · Client (Hero)", meta: "Stop", keywords: "client hero top home", action: () => isProjectPage ? (window.location.href = "../index.html#client") : scrollToTarget("#client") },
+    { label: "02 · Controller (API Console)", meta: "Stop", keywords: "controller api console skills stack", action: () => isProjectPage ? (window.location.href = "../index.html#controller") : scrollToTarget("#controller") },
+    { label: "03 · Service (Principles)", meta: "Stop", keywords: "service principles journey backend", action: () => isProjectPage ? (window.location.href = "../index.html#service") : scrollToTarget("#service") },
+    { label: "04 · Repository (Projects)", meta: "Stop", keywords: "repository projects repos github", action: () => isProjectPage ? (window.location.href = "../index.html#repository") : scrollToTarget("#repository") },
+    { label: "05 · Database (About & Contact)", meta: "Stop", keywords: "database about contact education", action: () => isProjectPage ? (window.location.href = "../index.html#database") : scrollToTarget("#database") },
+    { label: "Cartify — Case Study", meta: "Case Study", keywords: "cartify ecommerce locking postgresql", action: () => { window.location.href = `${rootPrefix}projects/cartify.html`; } },
+    { label: "PayFlow — Case Study", meta: "Case Study", keywords: "payflow wallet ledger transfer mysql", action: () => { window.location.href = `${rootPrefix}projects/payflow.html`; } },
+    { label: "WorkFlow — Case Study", meta: "Case Study", keywords: "workflow tasks jwt rbac security", action: () => { window.location.href = `${rootPrefix}projects/workflow.html`; } },
+    { label: "Toggle Dark / Light Theme", meta: "Theme", keywords: "theme dark light mode switch", action: toggleTheme },
     {
       label: "Copy Email (eng.aalshami@gmail.com)",
       meta: "Clipboard",
-      keywords: "email contact copy mail eng.aalshami",
+      keywords: "email contact copy mail",
       action: async () => {
         const ok = await copyText("eng.aalshami@gmail.com");
-        showToast(ok ? "Copied eng.aalshami@gmail.com" : "eng.aalshami@gmail.com");
+        showToast(ok ? "200 OK · Email copied" : "eng.aalshami@gmail.com");
       }
     },
-    {
-      label: "GitHub — AK-Elshamy",
-      meta: "External",
-      keywords: "github repos code",
-      action: () => {
-        window.open("https://github.com/AK-Elshamy", "_blank", "noopener,noreferrer");
-      }
-    },
-    {
-      label: "LinkedIn — a-elshamy",
-      meta: "External",
-      keywords: "linkedin profile",
-      action: () => {
-        window.open("https://www.linkedin.com/in/a-elshamy", "_blank", "noopener,noreferrer");
-      }
-    }
+    { label: "Cartify Live Swagger UI", meta: "External · Render", keywords: "swagger openapi live api docs", action: () => { window.open("https://cartify-api-jizl.onrender.com/swagger-ui/index.html", "_blank", "noopener,noreferrer"); } },
+    { label: "View CV (PDF)", meta: "Google Drive", keywords: "cv resume pdf download", action: () => { window.open("https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view", "_blank", "noopener,noreferrer"); } },
+    { label: "GitHub — AK-Elshamy", meta: "External", keywords: "github profile code", action: () => { window.open("https://github.com/AK-Elshamy", "_blank", "noopener,noreferrer"); } },
+    { label: "LinkedIn — a-elshamy", meta: "External", keywords: "linkedin profile", action: () => { window.open("https://www.linkedin.com/in/a-elshamy", "_blank", "noopener,noreferrer"); } }
   ];
 
   const backdrop = document.createElement("div");
@@ -460,7 +710,7 @@
           type="text"
           class="cmd-input"
           id="cmd-input"
-          placeholder="Jump to a case study, Swagger UI, CV, or copy email..."
+          placeholder="Jump to a stop, case study, toggle theme, or copy email..."
           aria-label="Filter commands"
           autocomplete="off"
         />
@@ -483,6 +733,27 @@
   let selectedIndex = 0;
   let lastFocusedEl = null;
 
+  const fuzzyMatch = (text, query) => {
+    if (!query) return true;
+    const hay = text.toLowerCase();
+    if (hay.includes(query)) return true;
+    let qi = 0;
+    for (let i = 0; i < hay.length && qi < query.length; i++) {
+      if (hay[i] === query[qi]) qi++;
+    }
+    return qi === query.length;
+  };
+
+  const updateSelection = () => {
+    const items = Array.from(cmdList.querySelectorAll(".cmd-item"));
+    items.forEach((btn, idx) => {
+      const isSelected = idx === selectedIndex;
+      btn.classList.toggle("is-selected", isSelected);
+      if (btn.parentElement) btn.parentElement.setAttribute("aria-selected", String(isSelected));
+      if (isSelected) btn.scrollIntoView({ block: "nearest" });
+    });
+  };
+
   const renderCommands = () => {
     cmdList.innerHTML = "";
     if (filteredCommands.length === 0) {
@@ -501,7 +772,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `cmd-item${idx === selectedIndex ? " is-selected" : ""}`;
-      btn.innerHTML = `<span>${cmd.label}</span><span class="cmd-item-meta">${cmd.meta}</span>`;
+      btn.innerHTML = `<span>${escapeHtml(cmd.label)}</span><span class="cmd-item-meta">${escapeHtml(cmd.meta)}</span>`;
       btn.addEventListener("click", () => {
         closePalette();
         cmd.action();
@@ -513,20 +784,6 @@
 
       li.appendChild(btn);
       cmdList.appendChild(li);
-    });
-  };
-
-  const updateSelection = () => {
-    const items = Array.from(cmdList.querySelectorAll(".cmd-item"));
-    items.forEach((btn, idx) => {
-      const isSelected = idx === selectedIndex;
-      btn.classList.toggle("is-selected", isSelected);
-      if (btn.parentElement) {
-        btn.parentElement.setAttribute("aria-selected", String(isSelected));
-      }
-      if (isSelected) {
-        btn.scrollIntoView({ block: "nearest" });
-      }
     });
   };
 
@@ -554,7 +811,7 @@
   cmdInput.addEventListener("input", () => {
     const q = cmdInput.value.trim().toLowerCase();
     filteredCommands = commands.filter(
-      (cmd) => cmd.label.toLowerCase().includes(q) || cmd.keywords.includes(q)
+      (cmd) => fuzzyMatch(`${cmd.label} ${cmd.keywords}`, q)
     );
     selectedIndex = 0;
     renderCommands();
@@ -565,15 +822,11 @@
     if (event.target === backdrop) closePalette();
   });
 
-  // Keyboard shortcuts + strict focus trap inside Command Palette
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
-      if (backdrop.hidden) {
-        openPalette();
-      } else {
-        closePalette();
-      }
+      if (backdrop.hidden) openPalette();
+      else closePalette();
       return;
     }
 
@@ -584,21 +837,18 @@
       closePalette();
       return;
     }
-
     if (event.key === "ArrowDown" && filteredCommands.length > 0) {
       event.preventDefault();
       selectedIndex = (selectedIndex + 1) % filteredCommands.length;
       updateSelection();
       return;
     }
-
     if (event.key === "ArrowUp" && filteredCommands.length > 0) {
       event.preventDefault();
       selectedIndex = (selectedIndex - 1 + filteredCommands.length) % filteredCommands.length;
       updateSelection();
       return;
     }
-
     if (event.key === "Enter" && document.activeElement === cmdInput && filteredCommands[selectedIndex]) {
       event.preventDefault();
       const target = filteredCommands[selectedIndex];
@@ -606,7 +856,6 @@
       target.action();
       return;
     }
-
     if (event.key === "Tab") {
       const focusable = Array.from(
         cmdDialog.querySelectorAll('input, button:not([disabled]), [tabindex]:not([tabindex="-1"])')
@@ -628,33 +877,82 @@
     trigger.addEventListener("click", openPalette);
   });
 
-  // Highlight active section in sticky navigation on landing page
-  const navLinks = Array.from(document.querySelectorAll(".site-nav .nav-link"));
-  const sections = navLinks
-    .map((link) => {
-      const href = link.getAttribute("href");
-      return href && href.startsWith("#") ? document.querySelector(href) : null;
-    })
-    .filter(Boolean);
+  // =========================================================================
+  // Stage 4: Cached GitHub API Repo Loader (30-min sessionStorage TTL + Fallback)
+  // =========================================================================
+  const reposGrid = document.getElementById("repos-grid");
+  const reposStatus = document.getElementById("repos-status");
 
-  if ("IntersectionObserver" in window && sections.length > 0) {
-    const setActive = (id) => {
-      navLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+  if (reposGrid && reposStatus) {
+    const CACHE_KEY = "ak_elshamy_repos_v1";
+    const TTL_MS = 30 * 60 * 1000;
+    const API_URL = "https://api.github.com/users/AK-Elshamy/repos?sort=updated&per_page=6";
+
+    const renderRepos = (repos, sourceLabel) => {
+      if (!Array.isArray(repos) || repos.length === 0) return;
+      reposGrid.innerHTML = "";
+      repos.slice(0, 6).forEach((repo) => {
+        const a = document.createElement("a");
+        a.className = "repo-mini";
+        a.href = repo.html_url || "https://github.com/AK-Elshamy";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        const desc = repo.description || "Public repository on GitHub.";
+        const lang = repo.language || "Code";
+        const stars = typeof repo.stargazers_count === "number" ? `★ ${repo.stargazers_count}` : "GitHub ↗";
+
+        a.innerHTML = `
+          <div>
+            <p class="repo-mini-name">${escapeHtml(repo.name || "repository")}</p>
+            <p class="repo-mini-desc">${escapeHtml(desc)}</p>
+          </div>
+          <div class="repo-mini-meta"><span>${escapeHtml(lang)}</span><span>${escapeHtml(stars)}</span></div>
+        `;
+        reposGrid.appendChild(a);
       });
+      reposStatus.textContent = sourceLabel;
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
+    const loadRepos = async () => {
+      try {
+        const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && Date.now() - cached.ts < TTL_MS && Array.isArray(cached.data)) {
+            renderRepos(cached.data, "Cached · GitHub API (30m TTL)");
+            return;
           }
-        });
-      },
-      { rootMargin: "-25% 0px -65% 0px", threshold: 0 }
-    );
+        }
+      } catch {
+        // Ignore cache read error
+      }
 
-    sections.forEach((section) => observer.observe(section));
+      const staticFallbackHtml = reposGrid.innerHTML;
+      reposStatus.textContent = "Fetching live repos...";
+      reposGrid.innerHTML = '<div class="repo-skeleton"></div><div class="repo-skeleton"></div><div class="repo-skeleton"></div>';
+
+      try {
+        const res = await fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const filtered = Array.isArray(data) ? data.filter((r) => !r.fork).slice(0, 6) : [];
+        if (filtered.length === 0) throw new Error("Empty repository list");
+
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: filtered }));
+        } catch {
+          // Ignore storage quota
+        }
+        renderRepos(filtered, "Live · GitHub API");
+      } catch {
+        reposGrid.innerHTML = staticFallbackHtml;
+        reposStatus.textContent = "Static fallback · github.com/AK-Elshamy";
+      }
+    };
+
+    loadRepos();
   }
 })();

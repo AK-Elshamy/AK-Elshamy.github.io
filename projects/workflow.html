@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,10 +22,18 @@
   <meta property="og:image:height" content="630" />
 
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../styles.css" />
@@ -42,11 +50,11 @@
 
       <nav class="site-nav" aria-label="Primary navigation">
         <ul class="nav-list">
-          <li><a class="nav-link is-active" href="../index.html#projects">Projects</a></li>
-          <li><a class="nav-link" href="../index.html#principles">Principles</a></li>
-          <li><a class="nav-link" href="../index.html#journey">Journey</a></li>
-          <li><a class="nav-link" href="../index.html#about">About</a></li>
-          <li><a class="nav-link" href="../index.html#contact">Contact</a></li>
+          <li><a class="nav-link" href="../index.html#client">01·Client</a></li>
+          <li><a class="nav-link" href="../index.html#controller">02·Controller</a></li>
+          <li><a class="nav-link" href="../index.html#service">03·Service</a></li>
+          <li><a class="nav-link is-active" href="../index.html#repository">04·Repository</a></li>
+          <li><a class="nav-link" href="../index.html#database">05·Database</a></li>
         </ul>
       </nav>
 
@@ -57,8 +65,21 @@
           data-open-palette
           aria-label="Open command palette (Ctrl+K)"
         >
-          <span>Quick jump</span>
+          <span>Command</span>
           <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn js-only"
+          id="theme-toggle"
+          aria-label="Toggle light and dark theme"
+          title="Toggle theme"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2.5V5M12 19V21.5M4.5 12H2M22 12H19.5M5.6 5.6L7.4 7.4M16.6 16.6L18.4 18.4M18.4 5.6L16.6 7.4M7.4 16.6L5.6 18.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
         </button>
 
         <a
@@ -88,11 +109,11 @@
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="container mobile-nav-inner">
-        <a class="mobile-nav-link" href="../index.html#projects">Projects</a>
-        <a class="mobile-nav-link" href="../index.html#principles">Principles</a>
-        <a class="mobile-nav-link" href="../index.html#journey">Journey</a>
-        <a class="mobile-nav-link" href="../index.html#about">About</a>
-        <a class="mobile-nav-link" href="../index.html#contact">Contact</a>
+        <a class="mobile-nav-link" href="../index.html#client">01 · Client</a>
+        <a class="mobile-nav-link" href="../index.html#controller">02 · Controller</a>
+        <a class="mobile-nav-link" href="../index.html#service">03 · Service</a>
+        <a class="mobile-nav-link" href="../index.html#repository">04 · Repository</a>
+        <a class="mobile-nav-link" href="../index.html#database">05 · Database</a>
         <a
           class="btn btn-primary mobile-cv-btn"
           href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view"
@@ -110,7 +131,7 @@
   <main id="main-content">
     <section class="case-header">
       <div class="container container-narrow">
-        <a class="breadcrumb" href="../index.html#projects">← Back to Projects</a>
+        <a class="breadcrumb" href="../index.html#repository">← Back to Repository</a>
         <p class="eyebrow">Case Study 03 / Access Control &amp; Task API</p>
         <h1 class="case-title">WorkFlow</h1>
         <p class="case-lead">
@@ -439,6 +460,8 @@ docker run --name workflow-mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=w
   </footer>
 
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="../script.js" defer></script>
 </body>
 </html>
