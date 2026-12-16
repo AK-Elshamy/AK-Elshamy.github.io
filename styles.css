@@ -2185,10 +2185,10 @@ html.js-enabled .request-rail {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .site-nav,
   .header-actions .btn,
-  .header-actions .cmd-trigger {
+  html.js-enabled .header-actions .cmd-trigger {
     display: none !important;
   }
 
@@ -2196,6 +2196,12 @@ html.js-enabled .request-rail {
     display: inline-flex;
   }
 
+  html.js-enabled .request-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
   .hero {
     padding: 46px 0 54px;
   }

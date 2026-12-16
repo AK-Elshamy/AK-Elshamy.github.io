@@ -352,7 +352,7 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 760 && !mobileNav.hidden) closeMobileMenu();
+      if (window.innerWidth > 960 && !mobileNav.hidden) closeMobileMenu();
     });
   }
 
