@@ -433,13 +433,13 @@ private String idempotencyKey;</code></pre>
         </div>
 
         <div class="limit-callout">
-          <p class="limit-callout-title">Known Limit — What Still Breaks</p>
+          <p class="limit-callout-title">Known Limit — Now Fixed</p>
           <p>
-            If two identical payment initiation requests arrive simultaneously with the same
-            <code>idempotency_key</code>, the second transaction hits the PostgreSQL unique
-            constraint violation and currently surfaces as an HTTP <code>500</code> instead of
-            catching the constraint exception and returning the existing payment response. The
-            database constraint is the real guard preventing duplicate rows.
+            Two identical payment initiation requests arriving at the same instant used to make the
+            second one surface as an HTTP <code>500</code>. The losing insert is now caught, re-read in
+            a fresh transaction, and answered with the winning payment.
+            <code>PaymentIdempotencyConcurrencyTest</code> proves that against real PostgreSQL: one
+            payment row, both callers answered with it.
           </p>
         </div>
       </div>
