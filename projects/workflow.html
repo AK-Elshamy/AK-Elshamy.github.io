@@ -155,6 +155,31 @@
           <li class="tag">JUnit &amp; Mockito</li>
           <li class="tag">JaCoCo</li>
         </ul>
+
+        <div class="tldr-strip" aria-label="10-second executive summary">
+          <p class="tldr-heading">10-Second Summary</p>
+          <dl class="tldr-grid">
+            <div class="tldr-item">
+              <dt>Core Problem</dt>
+              <dd>Global role checks alone allow authenticated users to read other teams' projects or assign tasks to non-members.</dd>
+            </div>
+            <div class="tldr-item">
+              <dt>Key Mechanism</dt>
+              <dd>Stateless JWT filter with <code>USER</code>/<code>ADMIN</code> RBAC plus service-layer project ownership and membership enforcement.</dd>
+            </div>
+            <div class="tldr-item">
+              <dt>Verification</dt>
+              <dd>15 JUnit and Mockito unit tests covering access-denied paths alongside owner, member, and admin paths, with JaCoCo coverage reporting.</dd>
+            </div>
+            <div class="tldr-item">
+              <dt>Links</dt>
+              <dd class="tldr-links">
+                <a class="case-study-link" href="https://github.com/AK-Elshamy/workflow-backend" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+                <a class="case-study-link" href="../index.html#work">Interactive Role Demo</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -182,6 +207,7 @@
         <h2>Security and project ownership pipeline</h2>
 
         <div class="arch-diagram-box">
+          <div class="arch-diagram-scroll">
           <svg viewBox="0 0 760 156" role="img" aria-label="WorkFlow security and ownership pipeline: HTTP Request, Stateless JWT Auth Filter, RBAC Role Guard, Project Membership Ownership Check, Service and JPA Layer">
             <rect x="6" y="26" width="124" height="96" rx="6" fill="#150B25" stroke="#432B68" stroke-width="1.5"/>
             <text x="68" y="56" text-anchor="middle" fill="#FFB627" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">STEP 01</text>
@@ -220,6 +246,7 @@
             <text x="696" y="77" text-anchor="middle" fill="#F7F1FF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Service &amp; JPA</text>
             <text x="696" y="96" text-anchor="middle" fill="#B7A8CF" font-family="JetBrains Mono, monospace" font-size="9.5">MySQL 8</text>
           </svg>
+          </div>
           <p class="arch-diagram-caption">
             Unauthorized callers receive 401 from SecurityConfig; non-members receive 403 AccessDeniedException from the service layer.
           </p>

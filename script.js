@@ -204,27 +204,28 @@
   }
 
   // =========================================================================
-  // Stage 2: Hero Concurrency Simulation + Synced OrderServiceImpl.java Code
+  // Home-Only Initializers (Guarded so project pages & 404 skip this work)
   // =========================================================================
-  const modeUnlockedBtn = document.getElementById("mode-unlocked");
-  const modeLockedBtn = document.getElementById("mode-locked");
-  const buyerBtns = Array.from(document.querySelectorAll("[data-buyers]"));
   const runBtn = document.getElementById("sim-run");
-  const resetBtn = document.getElementById("sim-reset");
-  const buyersLabel = document.getElementById("buyers-label");
-  const buyersGrid = document.getElementById("buyers-grid");
-  const lockGate = document.getElementById("lock-gate");
-  const lockGateTitle = document.getElementById("lock-gate-title");
-  const lockGateSub = document.getElementById("lock-gate-sub");
-  const stockVault = document.getElementById("stock-vault");
-  const stockCount = document.getElementById("stock-count");
-  const stockStatus = document.getElementById("stock-status");
-  const pillSucceeded = document.getElementById("pill-succeeded");
-  const pillRejected = document.getElementById("pill-rejected");
-  const simVerdict = document.getElementById("sim-verdict");
-  const codeLines = Array.from(document.querySelectorAll("#hero-code-panel .code-line"));
+  if (runBtn) {
+    const modeUnlockedBtn = document.getElementById("mode-unlocked");
+    const modeLockedBtn = document.getElementById("mode-locked");
+    const buyerBtns = Array.from(document.querySelectorAll("[data-buyers]"));
+    const resetBtn = document.getElementById("sim-reset");
+    const buyersLabel = document.getElementById("buyers-label");
+    const buyersGrid = document.getElementById("buyers-grid");
+    const lockGate = document.getElementById("lock-gate");
+    const lockGateTitle = document.getElementById("lock-gate-title");
+    const lockGateSub = document.getElementById("lock-gate-sub");
+    const stockVault = document.getElementById("stock-vault");
+    const stockCount = document.getElementById("stock-count");
+    const stockStatus = document.getElementById("stock-status");
+    const pillSucceeded = document.getElementById("pill-succeeded");
+    const pillRejected = document.getElementById("pill-rejected");
+    const simVerdict = document.getElementById("sim-verdict");
+    const codeLines = Array.from(document.querySelectorAll("#hero-code-panel .code-line"));
 
-  if (runBtn && resetBtn && buyersGrid && stockCount) {
+    if (resetBtn && buyersGrid && stockCount) {
     let lockedMode = false;
     let totalBuyers = 8;
     let timers = [];
@@ -465,13 +466,9 @@
     runBtn.addEventListener("click", runSimulation);
     resetBtn.addEventListener("click", resetSim);
     resetSim();
-  }
+    }
 
-  // =========================================================================
-  // Stage 3: Work Section Interactions (Cartify Replay, PayFlow Lock, WorkFlow RBAC)
-  // =========================================================================
-
-  // 3a. Cartify Idempotency Replay
+    // 3a. Cartify Idempotency Replay
   const replayBtn = document.getElementById("cartify-replay-btn");
   const replayLog = document.getElementById("cartify-replay-log");
   if (replayBtn && replayLog) {
@@ -558,6 +555,7 @@
       });
     });
   }
+  } // End Home-Only Initializers
 
   // =========================================================================
   // Stage 4: Copy Email + Case Study Inspector Tabs & Code Copy
@@ -651,15 +649,15 @@
   const rootPrefix = isProjectPage ? "../" : "";
 
   const commands = [
-    { label: "Cartify — Case Study", meta: "Case Study", action: () => { window.location.href = `${rootPrefix}projects/cartify.html`; } },
-    { label: "PayFlow — Case Study", meta: "Case Study", action: () => { window.location.href = `${rootPrefix}projects/payflow.html`; } },
-    { label: "WorkFlow — Case Study", meta: "Case Study", action: () => { window.location.href = `${rootPrefix}projects/workflow.html`; } },
+    { label: "Cartify - Case Study", meta: "Case Study", action: () => { window.location.href = `${rootPrefix}projects/cartify.html`; } },
+    { label: "PayFlow - Case Study", meta: "Case Study", action: () => { window.location.href = `${rootPrefix}projects/payflow.html`; } },
+    { label: "WorkFlow - Case Study", meta: "Case Study", action: () => { window.location.href = `${rootPrefix}projects/workflow.html`; } },
     { label: "Cartify Live Swagger UI", meta: "Render", action: () => { window.open("https://cartify-api-jizl.onrender.com/swagger-ui/index.html", "_blank", "noopener,noreferrer"); } },
     { label: "Toggle Dark / Light Theme", meta: "Theme", action: toggleTheme },
     { label: "Copy Email (eng.aalshami@gmail.com)", meta: "Clipboard", action: () => copyText("eng.aalshami@gmail.com") },
     { label: "Download CV (PDF)", meta: "Google Drive", action: () => { window.open("https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view", "_blank", "noopener,noreferrer"); } },
-    { label: "GitHub — AK-Elshamy", meta: "External", action: () => { window.open("https://github.com/AK-Elshamy", "_blank", "noopener,noreferrer"); } },
-    { label: "LinkedIn — a-elshamy", meta: "External", action: () => { window.open("https://www.linkedin.com/in/a-elshamy", "_blank", "noopener,noreferrer"); } }
+    { label: "GitHub - AK-Elshamy", meta: "External", action: () => { window.open("https://github.com/AK-Elshamy", "_blank", "noopener,noreferrer"); } },
+    { label: "LinkedIn - a-elshamy", meta: "External", action: () => { window.open("https://www.linkedin.com/in/a-elshamy", "_blank", "noopener,noreferrer"); } }
   ];
 
   const backdrop = document.createElement("div");

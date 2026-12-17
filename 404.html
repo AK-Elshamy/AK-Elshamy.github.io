@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
+  <title>404 Route Not Found - Ahmed Elshamy</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta
+    name="description"
+    content="HTTP 404 Route Not Found on ak-elshamy.github.io. Navigate back to the portfolio or project case studies."
+  />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ahmed Elshamy home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Ahmed Elshamy</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html#work">Work</a></li>
+          <li><a class="nav-link" href="index.html#approach">Approach</a></li>
+          <li><a class="nav-link" href="index.html#about">About</a></li>
+          <li><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn js-only"
+          id="theme-toggle"
+          aria-label="Toggle dark and light theme"
+          title="Toggle theme"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2.5V5M12 19V21.5M4.5 12H2M22 12H19.5M5.6 5.6L7.4 7.4M16.6 16.6L18.4 18.4M18.4 5.6L16.6 7.4M7.4 16.6L5.6 18.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-sm btn-outline"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Download CV</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link" href="index.html#work">Work</a>
+        <a class="mobile-nav-link" href="index.html#approach">Approach</a>
+        <a class="mobile-nav-link" href="index.html#about">About</a>
+        <a class="mobile-nav-link" href="index.html#contact">Contact</a>
+        <a
+          class="btn btn-primary mobile-cv-btn"
+          href="https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-scrim" id="mobile-nav-scrim" aria-hidden="true"></div>
+
+  <main id="main-content" class="error-page">
+    <div class="container">
+      <section class="error-card" aria-labelledby="error-title">
+        <span class="error-code-badge">HTTP 404</span>
+        <h1 id="error-title" class="case-title">Route Not Found</h1>
+        <p class="case-lead">
+          No handler matched the requested path on this server. Jump back to the home page or open
+          one of the three backend case studies below.
+        </p>
+
+        <div class="code-shell">
+          <div class="code-header">
+            <span class="code-label">404 Not Found · application/json</span>
+          </div>
+          <pre class="code-block"><code>{
+  "status": 404,
+  "error": "Not Found",
+  "message": "No static resource or route matched this path",
+  "availableRoutes": [
+    "/",
+    "/projects/cartify.html",
+    "/projects/payflow.html",
+    "/projects/workflow.html"
+  ]
+}</code></pre>
+        </div>
+
+        <div class="error-actions">
+          <a class="btn btn-primary" href="index.html">Back to Home</a>
+          <a class="btn btn-outline" href="projects/cartify.html">Cartify</a>
+          <a class="btn btn-outline" href="projects/payflow.html">PayFlow</a>
+          <a class="btn btn-outline" href="projects/workflow.html">WorkFlow</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> Ahmed Elshamy · Cairo, Egypt</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/AK-Elshamy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/a-elshamy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:eng.aalshami@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
