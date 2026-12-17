@@ -558,25 +558,52 @@
   } // End Home-Only Initializers
 
   // =========================================================================
-  // Stage 4: Copy Email + Case Study Inspector Tabs & Code Copy
+  // Stage 4: Copy Email Chip + Toast + Case Study Inspector Tabs & Code Copy
   // =========================================================================
+  let toastEl = null;
+  let toastTimer = null;
+  const showToast = (message) => {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "toast-banner";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = message;
+    toastEl.classList.add("is-visible");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+    }, 2200);
+  };
+
   const copyEmailBtn = document.getElementById("copy-email-btn");
   const copyStatus = document.getElementById("copy-status");
 
   if (copyEmailBtn) {
     const labelEl = copyEmailBtn.querySelector(".copy-label");
+    const iconCopy = copyEmailBtn.querySelector(".icon-copy");
+    const iconCheck = copyEmailBtn.querySelector(".icon-check");
     let resetTimer = null;
     copyEmailBtn.addEventListener("click", async () => {
       const email = copyEmailBtn.getAttribute("data-email") || "eng.aalshami@gmail.com";
       const ok = await copyText(email);
       if (ok) {
-        if (labelEl) labelEl.textContent = "✓ Copied email";
+        copyEmailBtn.classList.add("is-copied");
+        if (iconCopy) iconCopy.setAttribute("hidden", "");
+        if (iconCheck) iconCheck.removeAttribute("hidden");
+        if (labelEl) labelEl.textContent = "Copied!";
         if (copyStatus) copyStatus.textContent = "Copied eng.aalshami@gmail.com to clipboard.";
+        showToast("Copied eng.aalshami@gmail.com");
         if (resetTimer) window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(() => {
-          if (labelEl) labelEl.textContent = "Copy eng.aalshami@gmail.com";
+          copyEmailBtn.classList.remove("is-copied");
+          if (iconCopy) iconCopy.removeAttribute("hidden");
+          if (iconCheck) iconCheck.setAttribute("hidden", "");
+          if (labelEl) labelEl.textContent = "Copy";
           if (copyStatus) copyStatus.textContent = "";
-        }, 2500);
+        }, 2000);
       }
     });
   }
@@ -654,7 +681,7 @@
     { label: "WorkFlow - Case Study", meta: "Case Study", action: () => { window.location.href = `${rootPrefix}projects/workflow.html`; } },
     { label: "Cartify Live Swagger UI", meta: "Render", action: () => { window.open("https://cartify-api-jizl.onrender.com/swagger-ui/index.html", "_blank", "noopener,noreferrer"); } },
     { label: "Toggle Dark / Light Theme", meta: "Theme", action: toggleTheme },
-    { label: "Copy Email (eng.aalshami@gmail.com)", meta: "Clipboard", action: () => copyText("eng.aalshami@gmail.com") },
+    { label: "Copy Email (eng.aalshami@gmail.com)", meta: "Clipboard", action: async () => { if (await copyText("eng.aalshami@gmail.com")) showToast("Copied eng.aalshami@gmail.com"); } },
     { label: "Download CV (PDF)", meta: "Google Drive", action: () => { window.open("https://drive.google.com/file/d/1iVeqgBYILhu2Z1srJO-H15Vs2WQBSg6Z/view", "_blank", "noopener,noreferrer"); } },
     { label: "GitHub - AK-Elshamy", meta: "External", action: () => { window.open("https://github.com/AK-Elshamy", "_blank", "noopener,noreferrer"); } },
     { label: "LinkedIn - a-elshamy", meta: "External", action: () => { window.open("https://www.linkedin.com/in/a-elshamy", "_blank", "noopener,noreferrer"); } }
