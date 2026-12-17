@@ -96,6 +96,12 @@
     anchor.addEventListener("click", (event) => {
       const href = anchor.getAttribute("href");
       if (!href || href === "#") return;
+      if (href === "#top") {
+        event.preventDefault();
+        if (lenis) lenis.scrollTo(0);
+        else window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+        return;
+      }
       const target = document.querySelector(href);
       if (!target) return;
       if (lenis) {
