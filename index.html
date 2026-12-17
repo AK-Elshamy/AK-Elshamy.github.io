@@ -256,6 +256,7 @@ productRepository.save(lockedProduct);</span></code></pre>
 
           <!-- Static No-JS Before/After Diagram -->
           <div class="no-js-diagram">
+            <h2 class="visually-hidden">Checkout simulation: with and without a row lock</h2>
             <div class="no-js-card">
               <h3>Without lock (Failure illustration)</h3>
               <p>All 8 buyers read stock = 1 concurrently, multiple checkouts succeed, and inventory drops below zero.</p>
@@ -507,8 +508,8 @@ productRepository.save(lockedProduct);</span></code></pre>
               <p class="habit-desc">Knowing where a system breaks is part of engineering it honestly.</p>
             </div>
             <p class="habit-example">
-              Every case study documents its real limits—like Cartify's HTTP 500 on simultaneous
-              duplicate idempotency keys, PayFlow's single-DB scope, and WorkFlow's reliance on OSIV.
+              Every case study documents its real limits—like Cartify's simulated card gateway,
+              PayFlow's single-DB scope, and WorkFlow's reliance on OSIV.
             </p>
           </li>
         </ol>

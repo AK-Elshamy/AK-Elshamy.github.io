@@ -29,9 +29,9 @@
   --sim-ok: #3DDC97;
   --sim-ok-soft: rgba(61, 220, 151, 0.14);
   --sim-ok-border: rgba(61, 220, 151, 0.42);
-  --sim-fail: #FF4D6D;
-  --sim-fail-soft: rgba(255, 77, 109, 0.16);
-  --sim-fail-border: rgba(255, 77, 109, 0.48);
+  --sim-fail: #FF7A92;
+  --sim-fail-soft: rgba(255, 122, 146, 0.16);
+  --sim-fail-border: rgba(255, 122, 146, 0.48);
 
   --scrim: rgba(14, 7, 24, 0.78);
   --shadow-stage: 0 24px 60px -20px rgba(8, 3, 16, 0.72);
@@ -885,7 +885,7 @@ html.js-enabled .js-only {
 }
 
 .code-comment {
-  color: #8E7BA8;
+  color: #A08FBA;
 }
 
 .code-kw {
@@ -893,6 +893,19 @@ html.js-enabled .js-only {
 }
 
 /* No-JS Static Before/After Fallback */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 .no-js-diagram {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
